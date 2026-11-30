@@ -43,6 +43,18 @@ var metadata []byte
 
 // Provider returns additional overlaid schema and metadata associated with the provider.
 func Provider() tfbridge.ProviderInfo {
+	return providerWithAccess(nil)
+}
+
+func RuntimeProvider() (tfbridge.ProviderInfo, func()) {
+	start, cleanup := trackAccessProxies(newAccessProxy)
+	return providerWithAccess(start), cleanup
+}
+
+func providerWithAccess(start accessProxyStarter) tfbridge.ProviderInfo {
+	p := litellm.Provider()
+	wrapAccessConfigure(p, start)
+
 	// Create a Pulumi provider mapping
 	prov := tfbridge.ProviderInfo{
 		// Instantiate the Terraform provider
@@ -105,7 +117,7 @@ func Provider() tfbridge.ProviderInfo {
 		// - "github.com/hashicorp/terraform-plugin-framework/provider".Provider (for plugin-framework)
 		//
 		//nolint:lll
-		P: shimv2.NewProvider(litellm.Provider()),
+		P: shimv2.NewProvider(p),
 
 		Name:    "litellm",
 		Version: version.Version,
