@@ -18,19 +18,20 @@ var errAccessSetup = errors.New("provider configuration failed")
 
 func wrapAccessConfigure(p *schema.Provider, start accessProxyStarter) {
 	const idField = "cloudflare_access_client_id"
-	const secretField = "cloudflare_access_client_secret"
+	const proofField = "cloudflare_access_client_secret"
 	p.Schema[idField] = &schema.Schema{
 		Type: schema.TypeString, Optional: true, Sensitive: true,
 		Description: "The Cloudflare Access service token client ID.",
 	}
-	p.Schema[secretField] = &schema.Schema{
+	p.Schema[proofField] = &schema.Schema{
 		Type: schema.TypeString, Optional: true, Sensitive: true,
 		Description: "The Cloudflare Access service token client secret.",
 	}
 
+	//nolint:staticcheck // Upstream registers the legacy callback.
 	configure := p.ConfigureFunc
-	p.ConfigureFunc = func(d *schema.ResourceData) (interface{}, error) {
-		id, secret := d.Get(idField).(string), d.Get(secretField).(string)
+	p.ConfigureFunc = func(d *schema.ResourceData) (interface{}, error) { //nolint:staticcheck
+		id, secret := d.Get(idField).(string), d.Get(proofField).(string)
 		if id == "" && secret == "" {
 			return configure(d)
 		}

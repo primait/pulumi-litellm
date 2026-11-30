@@ -19,7 +19,9 @@ type accessProxy struct {
 	server   *http.Server
 }
 
-func newAccessProxy(target *url.URL, transport *http.Transport, apiKey, accessID, accessSecret string) (*accessProxy, error) {
+func newAccessProxy(
+	target *url.URL, transport *http.Transport, apiKey, accessID, accessSecret string,
+) (*accessProxy, error) {
 	if target == nil || transport == nil {
 		return nil, errors.New("access proxy requires a target and transport")
 	}
@@ -73,7 +75,9 @@ func newAccessProxy(target *url.URL, transport *http.Transport, apiKey, accessID
 	if err != nil {
 		return nil, err
 	}
-	go server.Serve(listener)
+	go func() {
+		_ = server.Serve(listener)
+	}()
 	return &accessProxy{
 		baseURL:  "http://" + listener.Addr().String(),
 		localKey: localKey,

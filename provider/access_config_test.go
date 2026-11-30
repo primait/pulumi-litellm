@@ -22,6 +22,7 @@ func TestAccessConfigure(t *testing.T) {
 		apiKey       = "fixture-api-key"
 		accessID     = "fixture-access-id"
 		accessSecret = "fixture-access-secret"
+		httpsBase    = "https://example.test"
 	)
 	t.Run("validation", func(t *testing.T) {
 		for _, tc := range []struct {
@@ -29,8 +30,8 @@ func TestAccessConfigure(t *testing.T) {
 			insecure, valid        bool
 		}{
 			{"disabled", "http://example.test", "", "", true, true},
-			{"missing ID", "https://example.test", "", accessSecret, false, false},
-			{"missing secret", "https://example.test", accessID, "", false, false},
+			{"missing ID", httpsBase, "", accessSecret, false, false},
+			{"missing secret", httpsBase, accessID, "", false, false},
 			{"HTTP", "http://example.test", accessID, accessSecret, false, false},
 			{"no host", "https:///prefix", accessID, accessSecret, false, false},
 			{"relative", "/prefix", accessID, accessSecret, false, false},
@@ -41,7 +42,7 @@ func TestAccessConfigure(t *testing.T) {
 			{"empty query", "https://example.test/?", accessID, accessSecret, false, false},
 			{"fragment", "https://example.test/#" + accessSecret, accessID, accessSecret, false, false},
 			{"empty fragment", "https://example.test/#", accessID, accessSecret, false, false},
-			{"insecure", "https://example.test", accessID, accessSecret, true, false},
+			{"insecure", httpsBase, accessID, accessSecret, true, false},
 		} {
 			t.Run(tc.name, func(t *testing.T) {
 				p := upstream.Provider()
@@ -50,7 +51,7 @@ func TestAccessConfigure(t *testing.T) {
 					started = true
 					return nil, errors.New("unexpected proxy start")
 				})
-				meta, err := p.ConfigureFunc(accessConfigData(t, p, tc.base, apiKey, tc.id, tc.secret, tc.insecure))
+				meta, err := configureAccessTestProvider(p, accessConfigData(t, p, tc.base, apiKey, tc.id, tc.secret, tc.insecure))
 				if started {
 					t.Fatal("proxy starter was called")
 				}
@@ -75,7 +76,7 @@ func TestAccessConfigure(t *testing.T) {
 		wrapAccessConfigure(p, func(*url.URL, *http.Transport, string, string, string) (*accessProxy, error) {
 			return nil, errors.New(accessSecret)
 		})
-		_, err := p.ConfigureFunc(accessConfigData(t, p, "https://example.test", apiKey, accessID, accessSecret, false))
+		_, err := configureAccessTestProvider(p, accessConfigData(t, p, httpsBase, apiKey, accessID, accessSecret, false))
 		if err == nil || strings.Contains(err.Error(), accessSecret) {
 			t.Fatal("proxy startup error was missing or exposed sensitive input")
 		}
@@ -84,7 +85,7 @@ func TestAccessConfigure(t *testing.T) {
 	t.Run("codegen does not start a proxy", func(t *testing.T) {
 		p := upstream.Provider()
 		wrapAccessConfigure(p, nil)
-		_, err := p.ConfigureFunc(accessConfigData(t, p, "https://example.test", apiKey, accessID, accessSecret, false))
+		_, err := configureAccessTestProvider(p, accessConfigData(t, p, httpsBase, apiKey, accessID, accessSecret, false))
 		if err == nil {
 			t.Fatal("Access configuration unexpectedly succeeded without a runtime starter")
 		}
@@ -118,14 +119,16 @@ func TestAccessConfigure(t *testing.T) {
 				}
 			}))
 			t.Cleanup(origin.Close)
-			start, cleanup := trackAccessProxies(func(target *url.URL, transport *http.Transport, key, id, secret string) (*accessProxy, error) {
+			starter := func(target *url.URL, transport *http.Transport, key, id, secret string) (*accessProxy, error) {
 				transport.TLSClientConfig = origin.Client().Transport.(*http.Transport).TLSClientConfig.Clone()
 				return newAccessProxy(target, transport, key, id, secret)
-			})
+			}
+			start, cleanup := trackAccessProxies(starter)
 			t.Cleanup(cleanup)
 			p := upstream.Provider()
 			wrapAccessConfigure(p, start)
-			meta, err := p.ConfigureFunc(accessConfigData(t, p, origin.URL+"/"+prefix, prefix+apiKey, prefix+accessID, prefix+accessSecret, false))
+			data := accessConfigData(t, p, origin.URL+"/"+prefix, prefix+apiKey, prefix+accessID, prefix+accessSecret, false)
+			meta, err := configureAccessTestProvider(p, data)
 			if err != nil {
 				t.Fatal("could not configure Access provider")
 			}
@@ -161,7 +164,7 @@ func TestAccessConfigure(t *testing.T) {
 			t.Helper()
 			teams := p.DataSourcesMap["litellm_teams"]
 			td := schema.TestResourceDataRaw(t, teams.Schema, map[string]interface{}{"user_id": "a+b"})
-			if err := teams.Read(td, c); err != nil {
+			if err := teams.Read(td, c); err != nil { //nolint:staticcheck // Upstream registers the legacy callback.
 				t.Fatal("teams read failed")
 			}
 			if ids := td.Get("ids").([]interface{}); !slices.Equal(ids, []interface{}{"fixture-team"}) {
@@ -188,7 +191,13 @@ func TestAccessConfigure(t *testing.T) {
 	})
 }
 
-func accessConfigData(t *testing.T, p *schema.Provider, base, key, id, secret string, insecure bool) *schema.ResourceData {
+func configureAccessTestProvider(p *schema.Provider, d *schema.ResourceData) (interface{}, error) {
+	return p.ConfigureFunc(d) //nolint:staticcheck // Exercise the upstream callback wrapped by the shim.
+}
+
+func accessConfigData(
+	t *testing.T, p *schema.Provider, base, key, id, secret string, insecure bool,
+) *schema.ResourceData {
 	t.Helper()
 	return schema.TestResourceDataRaw(t, p.Schema, map[string]interface{}{
 		"api_base": base, "api_key": key, "insecure_skip_verify": insecure,
