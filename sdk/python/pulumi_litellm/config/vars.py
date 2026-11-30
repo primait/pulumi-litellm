@@ -35,6 +35,20 @@ class _ExportableConfig(types.ModuleType):
         return __config__.get('apiKey')
 
     @_builtins.property
+    def cloudflare_access_client_id(self) -> Optional[str]:
+        """
+        The Cloudflare Access service token client ID.
+        """
+        return __config__.get('cloudflareAccessClientId')
+
+    @_builtins.property
+    def cloudflare_access_client_secret(self) -> Optional[str]:
+        """
+        The Cloudflare Access service token client secret.
+        """
+        return __config__.get('cloudflareAccessClientSecret')
+
+    @_builtins.property
     def insecure_skip_verify(self) -> Optional[bool]:
         """
         Skip TLS certificate verification. Only use for development or when using self-signed certificates

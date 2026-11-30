@@ -21,18 +21,26 @@ class ProviderArgs:
     def __init__(__self__, *,
                  api_base: pulumi.Input[Optional[_builtins.str]] = None,
                  api_key: pulumi.Input[Optional[_builtins.str]] = None,
+                 cloudflare_access_client_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 cloudflare_access_client_secret: pulumi.Input[Optional[_builtins.str]] = None,
                  insecure_skip_verify: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         The set of arguments for constructing a Provider resource.
 
         :param pulumi.Input[_builtins.str] api_base: The base URL of the LiteLLM API
         :param pulumi.Input[_builtins.str] api_key: The API key for authenticating with LiteLLM
+        :param pulumi.Input[_builtins.str] cloudflare_access_client_id: The Cloudflare Access service token client ID.
+        :param pulumi.Input[_builtins.str] cloudflare_access_client_secret: The Cloudflare Access service token client secret.
         :param pulumi.Input[_builtins.bool] insecure_skip_verify: Skip TLS certificate verification. Only use for development or when using self-signed certificates
         """
         if api_base is not None:
             pulumi.set(__self__, "api_base", api_base)
         if api_key is not None:
             pulumi.set(__self__, "api_key", api_key)
+        if cloudflare_access_client_id is not None:
+            pulumi.set(__self__, "cloudflare_access_client_id", cloudflare_access_client_id)
+        if cloudflare_access_client_secret is not None:
+            pulumi.set(__self__, "cloudflare_access_client_secret", cloudflare_access_client_secret)
         if insecure_skip_verify is not None:
             pulumi.set(__self__, "insecure_skip_verify", insecure_skip_verify)
 
@@ -61,6 +69,30 @@ class ProviderArgs:
         pulumi.set(self, "api_key", value)
 
     @_builtins.property
+    @pulumi.getter(name="cloudflareAccessClientId")
+    def cloudflare_access_client_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The Cloudflare Access service token client ID.
+        """
+        return pulumi.get(self, "cloudflare_access_client_id")
+
+    @cloudflare_access_client_id.setter
+    def cloudflare_access_client_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "cloudflare_access_client_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="cloudflareAccessClientSecret")
+    def cloudflare_access_client_secret(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The Cloudflare Access service token client secret.
+        """
+        return pulumi.get(self, "cloudflare_access_client_secret")
+
+    @cloudflare_access_client_secret.setter
+    def cloudflare_access_client_secret(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "cloudflare_access_client_secret", value)
+
+    @_builtins.property
     @pulumi.getter(name="insecureSkipVerify")
     def insecure_skip_verify(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
@@ -81,6 +113,8 @@ class Provider(pulumi.ProviderResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  api_base: pulumi.Input[Optional[_builtins.str]] = None,
                  api_key: pulumi.Input[Optional[_builtins.str]] = None,
+                 cloudflare_access_client_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 cloudflare_access_client_secret: pulumi.Input[Optional[_builtins.str]] = None,
                  insecure_skip_verify: pulumi.Input[Optional[_builtins.bool]] = None,
                  __props__=None):
         """
@@ -94,6 +128,8 @@ class Provider(pulumi.ProviderResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] api_base: The base URL of the LiteLLM API
         :param pulumi.Input[_builtins.str] api_key: The API key for authenticating with LiteLLM
+        :param pulumi.Input[_builtins.str] cloudflare_access_client_id: The Cloudflare Access service token client ID.
+        :param pulumi.Input[_builtins.str] cloudflare_access_client_secret: The Cloudflare Access service token client secret.
         :param pulumi.Input[_builtins.bool] insecure_skip_verify: Skip TLS certificate verification. Only use for development or when using self-signed certificates
         """
         ...
@@ -126,6 +162,8 @@ class Provider(pulumi.ProviderResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  api_base: pulumi.Input[Optional[_builtins.str]] = None,
                  api_key: pulumi.Input[Optional[_builtins.str]] = None,
+                 cloudflare_access_client_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 cloudflare_access_client_secret: pulumi.Input[Optional[_builtins.str]] = None,
                  insecure_skip_verify: pulumi.Input[Optional[_builtins.bool]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
@@ -138,8 +176,10 @@ class Provider(pulumi.ProviderResource):
 
             __props__.__dict__["api_base"] = api_base
             __props__.__dict__["api_key"] = None if api_key is None else pulumi.Output.secret(api_key)
+            __props__.__dict__["cloudflare_access_client_id"] = None if cloudflare_access_client_id is None else pulumi.Output.secret(cloudflare_access_client_id)
+            __props__.__dict__["cloudflare_access_client_secret"] = None if cloudflare_access_client_secret is None else pulumi.Output.secret(cloudflare_access_client_secret)
             __props__.__dict__["insecure_skip_verify"] = pulumi.Output.from_input(insecure_skip_verify).apply(pulumi.runtime.to_json) if insecure_skip_verify is not None else None
-        secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["apiKey"])
+        secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["apiKey", "cloudflareAccessClientId", "cloudflareAccessClientSecret"])
         opts = pulumi.ResourceOptions.merge(opts, secret_opts)
         super(Provider, __self__).__init__(
             'litellm',
@@ -162,6 +202,22 @@ class Provider(pulumi.ProviderResource):
         The API key for authenticating with LiteLLM
         """
         return pulumi.get(self, "api_key")
+
+    @_builtins.property
+    @pulumi.getter(name="cloudflareAccessClientId")
+    def cloudflare_access_client_id(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        The Cloudflare Access service token client ID.
+        """
+        return pulumi.get(self, "cloudflare_access_client_id")
+
+    @_builtins.property
+    @pulumi.getter(name="cloudflareAccessClientSecret")
+    def cloudflare_access_client_secret(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        The Cloudflare Access service token client secret.
+        """
+        return pulumi.get(self, "cloudflare_access_client_secret")
 
     @pulumi.output_type
     class TerraformConfigResult:

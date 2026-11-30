@@ -22,6 +22,10 @@ type Provider struct {
 	ApiBase pulumi.StringPtrOutput `pulumi:"apiBase"`
 	// The API key for authenticating with LiteLLM
 	ApiKey pulumi.StringPtrOutput `pulumi:"apiKey"`
+	// The Cloudflare Access service token client ID.
+	CloudflareAccessClientId pulumi.StringPtrOutput `pulumi:"cloudflareAccessClientId"`
+	// The Cloudflare Access service token client secret.
+	CloudflareAccessClientSecret pulumi.StringPtrOutput `pulumi:"cloudflareAccessClientSecret"`
 }
 
 // NewProvider registers a new resource with the given unique name, arguments, and options.
@@ -34,8 +38,16 @@ func NewProvider(ctx *pulumi.Context,
 	if args.ApiKey != nil {
 		args.ApiKey = pulumi.ToSecret(args.ApiKey).(pulumi.StringPtrInput)
 	}
+	if args.CloudflareAccessClientId != nil {
+		args.CloudflareAccessClientId = pulumi.ToSecret(args.CloudflareAccessClientId).(pulumi.StringPtrInput)
+	}
+	if args.CloudflareAccessClientSecret != nil {
+		args.CloudflareAccessClientSecret = pulumi.ToSecret(args.CloudflareAccessClientSecret).(pulumi.StringPtrInput)
+	}
 	secrets := pulumi.AdditionalSecretOutputs([]string{
 		"apiKey",
+		"cloudflareAccessClientId",
+		"cloudflareAccessClientSecret",
 	})
 	opts = append(opts, secrets)
 	opts = internal.PkgResourceDefaultOpts(opts)
@@ -52,6 +64,10 @@ type providerArgs struct {
 	ApiBase *string `pulumi:"apiBase"`
 	// The API key for authenticating with LiteLLM
 	ApiKey *string `pulumi:"apiKey"`
+	// The Cloudflare Access service token client ID.
+	CloudflareAccessClientId *string `pulumi:"cloudflareAccessClientId"`
+	// The Cloudflare Access service token client secret.
+	CloudflareAccessClientSecret *string `pulumi:"cloudflareAccessClientSecret"`
 	// Skip TLS certificate verification. Only use for development or when using self-signed certificates
 	InsecureSkipVerify *bool `pulumi:"insecureSkipVerify"`
 }
@@ -62,6 +78,10 @@ type ProviderArgs struct {
 	ApiBase pulumi.StringPtrInput
 	// The API key for authenticating with LiteLLM
 	ApiKey pulumi.StringPtrInput
+	// The Cloudflare Access service token client ID.
+	CloudflareAccessClientId pulumi.StringPtrInput
+	// The Cloudflare Access service token client secret.
+	CloudflareAccessClientSecret pulumi.StringPtrInput
 	// Skip TLS certificate verification. Only use for development or when using self-signed certificates
 	InsecureSkipVerify pulumi.BoolPtrInput
 }
@@ -134,6 +154,16 @@ func (o ProviderOutput) ApiBase() pulumi.StringPtrOutput {
 // The API key for authenticating with LiteLLM
 func (o ProviderOutput) ApiKey() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Provider) pulumi.StringPtrOutput { return v.ApiKey }).(pulumi.StringPtrOutput)
+}
+
+// The Cloudflare Access service token client ID.
+func (o ProviderOutput) CloudflareAccessClientId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Provider) pulumi.StringPtrOutput { return v.CloudflareAccessClientId }).(pulumi.StringPtrOutput)
+}
+
+// The Cloudflare Access service token client secret.
+func (o ProviderOutput) CloudflareAccessClientSecret() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Provider) pulumi.StringPtrOutput { return v.CloudflareAccessClientSecret }).(pulumi.StringPtrOutput)
 }
 
 func init() {

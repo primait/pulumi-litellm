@@ -30,6 +30,18 @@ namespace Pulumi.Litellm
         [Output("apiKey")]
         public Output<string?> ApiKey { get; private set; } = null!;
 
+        /// <summary>
+        /// The Cloudflare Access service token client ID.
+        /// </summary>
+        [Output("cloudflareAccessClientId")]
+        public Output<string?> CloudflareAccessClientId { get; private set; } = null!;
+
+        /// <summary>
+        /// The Cloudflare Access service token client secret.
+        /// </summary>
+        [Output("cloudflareAccessClientSecret")]
+        public Output<string?> CloudflareAccessClientSecret { get; private set; } = null!;
+
 
         /// <summary>
         /// Create a Provider resource with the given unique name, arguments, and options.
@@ -52,6 +64,8 @@ namespace Pulumi.Litellm
                 AdditionalSecretOutputs =
                 {
                     "apiKey",
+                    "cloudflareAccessClientId",
+                    "cloudflareAccessClientSecret",
                 },
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
@@ -88,6 +102,38 @@ namespace Pulumi.Litellm
             {
                 var emptySecret = Output.CreateSecret(0);
                 _apiKey = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        [Input("cloudflareAccessClientId")]
+        private Input<string>? _cloudflareAccessClientId;
+
+        /// <summary>
+        /// The Cloudflare Access service token client ID.
+        /// </summary>
+        public Input<string>? CloudflareAccessClientId
+        {
+            get => _cloudflareAccessClientId;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _cloudflareAccessClientId = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        [Input("cloudflareAccessClientSecret")]
+        private Input<string>? _cloudflareAccessClientSecret;
+
+        /// <summary>
+        /// The Cloudflare Access service token client secret.
+        /// </summary>
+        public Input<string>? CloudflareAccessClientSecret
+        {
+            get => _cloudflareAccessClientSecret;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _cloudflareAccessClientSecret = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
             }
         }
 
