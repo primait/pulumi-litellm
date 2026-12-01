@@ -27,6 +27,7 @@ import (
 var pulumiSchema []byte
 
 func main() {
-	// Modify the path to point to the new provider
-	tfbridge.Main("litellm", version.Version, litellm.Provider(), pulumiSchema)
+	provider, cleanup := litellm.RuntimeProvider()
+	defer cleanup()
+	tfbridge.Main("litellm", version.Version, provider, pulumiSchema)
 }

@@ -24,6 +24,16 @@ apiKey: Optional[str]
 The API key for authenticating with LiteLLM
 """
 
+cloudflareAccessClientId: Optional[str]
+"""
+The Cloudflare Access service token client ID.
+"""
+
+cloudflareAccessClientSecret: Optional[str]
+"""
+The Cloudflare Access service token client secret.
+"""
+
 insecureSkipVerify: Optional[bool]
 """
 Skip TLS certificate verification. Only use for development or when using self-signed certificates

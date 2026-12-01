@@ -30,6 +30,28 @@ Object.defineProperty(exports, "apiKey", {
 });
 
 /**
+ * The Cloudflare Access service token client ID.
+ */
+export declare const cloudflareAccessClientId: string | undefined;
+Object.defineProperty(exports, "cloudflareAccessClientId", {
+    get() {
+        return __config.get("cloudflareAccessClientId");
+    },
+    enumerable: true,
+});
+
+/**
+ * The Cloudflare Access service token client secret.
+ */
+export declare const cloudflareAccessClientSecret: string | undefined;
+Object.defineProperty(exports, "cloudflareAccessClientSecret", {
+    get() {
+        return __config.get("cloudflareAccessClientSecret");
+    },
+    enumerable: true,
+});
+
+/**
  * Skip TLS certificate verification. Only use for development or when using self-signed certificates
  */
 export declare const insecureSkipVerify: boolean | undefined;

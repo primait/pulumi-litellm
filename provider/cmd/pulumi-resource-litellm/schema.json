@@ -55,6 +55,16 @@
                 "description": "The API key for authenticating with LiteLLM",
                 "secret": true
             },
+            "cloudflareAccessClientId": {
+                "type": "string",
+                "description": "The Cloudflare Access service token client ID.",
+                "secret": true
+            },
+            "cloudflareAccessClientSecret": {
+                "type": "string",
+                "description": "The Cloudflare Access service token client secret.",
+                "secret": true
+            },
             "insecureSkipVerify": {
                 "type": "boolean",
                 "description": "Skip TLS certificate verification. Only use for development or when using self-signed certificates"
@@ -1128,6 +1138,16 @@
                 "description": "The API key for authenticating with LiteLLM",
                 "secret": true
             },
+            "cloudflareAccessClientId": {
+                "type": "string",
+                "description": "The Cloudflare Access service token client ID.",
+                "secret": true
+            },
+            "cloudflareAccessClientSecret": {
+                "type": "string",
+                "description": "The Cloudflare Access service token client secret.",
+                "secret": true
+            },
             "insecureSkipVerify": {
                 "type": "boolean",
                 "description": "Skip TLS certificate verification. Only use for development or when using self-signed certificates"
@@ -1141,6 +1161,16 @@
             "apiKey": {
                 "type": "string",
                 "description": "The API key for authenticating with LiteLLM",
+                "secret": true
+            },
+            "cloudflareAccessClientId": {
+                "type": "string",
+                "description": "The Cloudflare Access service token client ID.",
+                "secret": true
+            },
+            "cloudflareAccessClientSecret": {
+                "type": "string",
+                "description": "The Cloudflare Access service token client secret.",
                 "secret": true
             },
             "insecureSkipVerify": {

@@ -52,6 +52,26 @@ namespace Pulumi.Litellm
             set => _apiKey.Set(value);
         }
 
+        private static readonly __Value<string?> _cloudflareAccessClientId = new __Value<string?>(() => __config.Get("cloudflareAccessClientId"));
+        /// <summary>
+        /// The Cloudflare Access service token client ID.
+        /// </summary>
+        public static string? CloudflareAccessClientId
+        {
+            get => _cloudflareAccessClientId.Get();
+            set => _cloudflareAccessClientId.Set(value);
+        }
+
+        private static readonly __Value<string?> _cloudflareAccessClientSecret = new __Value<string?>(() => __config.Get("cloudflareAccessClientSecret"));
+        /// <summary>
+        /// The Cloudflare Access service token client secret.
+        /// </summary>
+        public static string? CloudflareAccessClientSecret
+        {
+            get => _cloudflareAccessClientSecret.Get();
+            set => _cloudflareAccessClientSecret.Set(value);
+        }
+
         private static readonly __Value<bool?> _insecureSkipVerify = new __Value<bool?>(() => __config.GetBoolean("insecureSkipVerify"));
         /// <summary>
         /// Skip TLS certificate verification. Only use for development or when using self-signed certificates

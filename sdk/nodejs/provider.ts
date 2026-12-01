@@ -33,6 +33,14 @@ export class Provider extends pulumi.ProviderResource {
      * The API key for authenticating with LiteLLM
      */
     declare public readonly apiKey: pulumi.Output<string | undefined>;
+    /**
+     * The Cloudflare Access service token client ID.
+     */
+    declare public readonly cloudflareAccessClientId: pulumi.Output<string | undefined>;
+    /**
+     * The Cloudflare Access service token client secret.
+     */
+    declare public readonly cloudflareAccessClientSecret: pulumi.Output<string | undefined>;
 
     /**
      * Create a Provider resource with the given unique name, arguments, and options.
@@ -47,10 +55,12 @@ export class Provider extends pulumi.ProviderResource {
         {
             resourceInputs["apiBase"] = args?.apiBase;
             resourceInputs["apiKey"] = args?.apiKey ? pulumi.secret(args.apiKey) : undefined;
+            resourceInputs["cloudflareAccessClientId"] = args?.cloudflareAccessClientId ? pulumi.secret(args.cloudflareAccessClientId) : undefined;
+            resourceInputs["cloudflareAccessClientSecret"] = args?.cloudflareAccessClientSecret ? pulumi.secret(args.cloudflareAccessClientSecret) : undefined;
             resourceInputs["insecureSkipVerify"] = pulumi.output(args?.insecureSkipVerify).apply(JSON.stringify);
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const secretOpts = { additionalSecretOutputs: ["apiKey"] };
+        const secretOpts = { additionalSecretOutputs: ["apiKey", "cloudflareAccessClientId", "cloudflareAccessClientSecret"] };
         opts = pulumi.mergeOptions(opts, secretOpts);
         super(Provider.__pulumiType, name, resourceInputs, opts);
     }
@@ -77,6 +87,14 @@ export interface ProviderArgs {
      * The API key for authenticating with LiteLLM
      */
     apiKey?: pulumi.Input<string | undefined>;
+    /**
+     * The Cloudflare Access service token client ID.
+     */
+    cloudflareAccessClientId?: pulumi.Input<string | undefined>;
+    /**
+     * The Cloudflare Access service token client secret.
+     */
+    cloudflareAccessClientSecret?: pulumi.Input<string | undefined>;
     /**
      * Skip TLS certificate verification. Only use for development or when using self-signed certificates
      */

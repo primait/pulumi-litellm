@@ -21,6 +21,16 @@ func GetApiKey(ctx *pulumi.Context) string {
 	return config.Get(ctx, "litellm:apiKey")
 }
 
+// The Cloudflare Access service token client ID.
+func GetCloudflareAccessClientId(ctx *pulumi.Context) string {
+	return config.Get(ctx, "litellm:cloudflareAccessClientId")
+}
+
+// The Cloudflare Access service token client secret.
+func GetCloudflareAccessClientSecret(ctx *pulumi.Context) string {
+	return config.Get(ctx, "litellm:cloudflareAccessClientSecret")
+}
+
 // Skip TLS certificate verification. Only use for development or when using self-signed certificates
 func GetInsecureSkipVerify(ctx *pulumi.Context) bool {
 	return config.GetBool(ctx, "litellm:insecureSkipVerify")
