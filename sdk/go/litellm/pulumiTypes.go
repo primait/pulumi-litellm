@@ -13,6 +13,127 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type KeyLoggingCallback struct {
+	CallbackName string  `pulumi:"callbackName"`
+	CallbackType *string `pulumi:"callbackType"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// JSON object of string values. Use jsonencode to supply it. Never stored in plan or state.
+	CallbackVarsWo string `pulumi:"callbackVarsWo"`
+	// Change this number whenever callbackVarsWo changes to send the new values.
+	CallbackVarsWoVersion int `pulumi:"callbackVarsWoVersion"`
+}
+
+// KeyLoggingCallbackInput is an input type that accepts KeyLoggingCallbackArgs and KeyLoggingCallbackOutput values.
+// You can construct a concrete instance of `KeyLoggingCallbackInput` via:
+//
+//	KeyLoggingCallbackArgs{...}
+type KeyLoggingCallbackInput interface {
+	pulumi.Input
+
+	ToKeyLoggingCallbackOutput() KeyLoggingCallbackOutput
+	ToKeyLoggingCallbackOutputWithContext(context.Context) KeyLoggingCallbackOutput
+}
+
+type KeyLoggingCallbackArgs struct {
+	CallbackName pulumi.StringInput    `pulumi:"callbackName"`
+	CallbackType pulumi.StringPtrInput `pulumi:"callbackType"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// JSON object of string values. Use jsonencode to supply it. Never stored in plan or state.
+	CallbackVarsWo pulumi.StringInput `pulumi:"callbackVarsWo"`
+	// Change this number whenever callbackVarsWo changes to send the new values.
+	CallbackVarsWoVersion pulumi.IntInput `pulumi:"callbackVarsWoVersion"`
+}
+
+func (KeyLoggingCallbackArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*KeyLoggingCallback)(nil)).Elem()
+}
+
+func (i KeyLoggingCallbackArgs) ToKeyLoggingCallbackOutput() KeyLoggingCallbackOutput {
+	return i.ToKeyLoggingCallbackOutputWithContext(context.Background())
+}
+
+func (i KeyLoggingCallbackArgs) ToKeyLoggingCallbackOutputWithContext(ctx context.Context) KeyLoggingCallbackOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KeyLoggingCallbackOutput)
+}
+
+// KeyLoggingCallbackArrayInput is an input type that accepts KeyLoggingCallbackArray and KeyLoggingCallbackArrayOutput values.
+// You can construct a concrete instance of `KeyLoggingCallbackArrayInput` via:
+//
+//	KeyLoggingCallbackArray{ KeyLoggingCallbackArgs{...} }
+type KeyLoggingCallbackArrayInput interface {
+	pulumi.Input
+
+	ToKeyLoggingCallbackArrayOutput() KeyLoggingCallbackArrayOutput
+	ToKeyLoggingCallbackArrayOutputWithContext(context.Context) KeyLoggingCallbackArrayOutput
+}
+
+type KeyLoggingCallbackArray []KeyLoggingCallbackInput
+
+func (KeyLoggingCallbackArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]KeyLoggingCallback)(nil)).Elem()
+}
+
+func (i KeyLoggingCallbackArray) ToKeyLoggingCallbackArrayOutput() KeyLoggingCallbackArrayOutput {
+	return i.ToKeyLoggingCallbackArrayOutputWithContext(context.Background())
+}
+
+func (i KeyLoggingCallbackArray) ToKeyLoggingCallbackArrayOutputWithContext(ctx context.Context) KeyLoggingCallbackArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KeyLoggingCallbackArrayOutput)
+}
+
+type KeyLoggingCallbackOutput struct{ *pulumi.OutputState }
+
+func (KeyLoggingCallbackOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*KeyLoggingCallback)(nil)).Elem()
+}
+
+func (o KeyLoggingCallbackOutput) ToKeyLoggingCallbackOutput() KeyLoggingCallbackOutput {
+	return o
+}
+
+func (o KeyLoggingCallbackOutput) ToKeyLoggingCallbackOutputWithContext(ctx context.Context) KeyLoggingCallbackOutput {
+	return o
+}
+
+func (o KeyLoggingCallbackOutput) CallbackName() pulumi.StringOutput {
+	return o.ApplyT(func(v KeyLoggingCallback) string { return v.CallbackName }).(pulumi.StringOutput)
+}
+
+func (o KeyLoggingCallbackOutput) CallbackType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v KeyLoggingCallback) *string { return v.CallbackType }).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// JSON object of string values. Use jsonencode to supply it. Never stored in plan or state.
+func (o KeyLoggingCallbackOutput) CallbackVarsWo() pulumi.StringOutput {
+	return o.ApplyT(func(v KeyLoggingCallback) string { return v.CallbackVarsWo }).(pulumi.StringOutput)
+}
+
+// Change this number whenever callbackVarsWo changes to send the new values.
+func (o KeyLoggingCallbackOutput) CallbackVarsWoVersion() pulumi.IntOutput {
+	return o.ApplyT(func(v KeyLoggingCallback) int { return v.CallbackVarsWoVersion }).(pulumi.IntOutput)
+}
+
+type KeyLoggingCallbackArrayOutput struct{ *pulumi.OutputState }
+
+func (KeyLoggingCallbackArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]KeyLoggingCallback)(nil)).Elem()
+}
+
+func (o KeyLoggingCallbackArrayOutput) ToKeyLoggingCallbackArrayOutput() KeyLoggingCallbackArrayOutput {
+	return o
+}
+
+func (o KeyLoggingCallbackArrayOutput) ToKeyLoggingCallbackArrayOutputWithContext(ctx context.Context) KeyLoggingCallbackArrayOutput {
+	return o
+}
+
+func (o KeyLoggingCallbackArrayOutput) Index(i pulumi.IntInput) KeyLoggingCallbackOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) KeyLoggingCallback {
+		return vs[0].([]KeyLoggingCallback)[vs[1].(int)]
+	}).(KeyLoggingCallbackOutput)
+}
+
 type McpServerMcpInfo struct {
 	// Description in MCP info.
 	Description *string `pulumi:"description"`
@@ -467,6 +588,127 @@ func (o OrganizationMemberAddMemberArrayOutput) Index(i pulumi.IntInput) Organiz
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) OrganizationMemberAddMember {
 		return vs[0].([]OrganizationMemberAddMember)[vs[1].(int)]
 	}).(OrganizationMemberAddMemberOutput)
+}
+
+type TeamLoggingCallback struct {
+	CallbackName string  `pulumi:"callbackName"`
+	CallbackType *string `pulumi:"callbackType"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// JSON object of string values. Use jsonencode to supply it. Never stored in plan or state.
+	CallbackVarsWo string `pulumi:"callbackVarsWo"`
+	// Change this number whenever callbackVarsWo changes to send the new values.
+	CallbackVarsWoVersion int `pulumi:"callbackVarsWoVersion"`
+}
+
+// TeamLoggingCallbackInput is an input type that accepts TeamLoggingCallbackArgs and TeamLoggingCallbackOutput values.
+// You can construct a concrete instance of `TeamLoggingCallbackInput` via:
+//
+//	TeamLoggingCallbackArgs{...}
+type TeamLoggingCallbackInput interface {
+	pulumi.Input
+
+	ToTeamLoggingCallbackOutput() TeamLoggingCallbackOutput
+	ToTeamLoggingCallbackOutputWithContext(context.Context) TeamLoggingCallbackOutput
+}
+
+type TeamLoggingCallbackArgs struct {
+	CallbackName pulumi.StringInput    `pulumi:"callbackName"`
+	CallbackType pulumi.StringPtrInput `pulumi:"callbackType"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// JSON object of string values. Use jsonencode to supply it. Never stored in plan or state.
+	CallbackVarsWo pulumi.StringInput `pulumi:"callbackVarsWo"`
+	// Change this number whenever callbackVarsWo changes to send the new values.
+	CallbackVarsWoVersion pulumi.IntInput `pulumi:"callbackVarsWoVersion"`
+}
+
+func (TeamLoggingCallbackArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TeamLoggingCallback)(nil)).Elem()
+}
+
+func (i TeamLoggingCallbackArgs) ToTeamLoggingCallbackOutput() TeamLoggingCallbackOutput {
+	return i.ToTeamLoggingCallbackOutputWithContext(context.Background())
+}
+
+func (i TeamLoggingCallbackArgs) ToTeamLoggingCallbackOutputWithContext(ctx context.Context) TeamLoggingCallbackOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TeamLoggingCallbackOutput)
+}
+
+// TeamLoggingCallbackArrayInput is an input type that accepts TeamLoggingCallbackArray and TeamLoggingCallbackArrayOutput values.
+// You can construct a concrete instance of `TeamLoggingCallbackArrayInput` via:
+//
+//	TeamLoggingCallbackArray{ TeamLoggingCallbackArgs{...} }
+type TeamLoggingCallbackArrayInput interface {
+	pulumi.Input
+
+	ToTeamLoggingCallbackArrayOutput() TeamLoggingCallbackArrayOutput
+	ToTeamLoggingCallbackArrayOutputWithContext(context.Context) TeamLoggingCallbackArrayOutput
+}
+
+type TeamLoggingCallbackArray []TeamLoggingCallbackInput
+
+func (TeamLoggingCallbackArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]TeamLoggingCallback)(nil)).Elem()
+}
+
+func (i TeamLoggingCallbackArray) ToTeamLoggingCallbackArrayOutput() TeamLoggingCallbackArrayOutput {
+	return i.ToTeamLoggingCallbackArrayOutputWithContext(context.Background())
+}
+
+func (i TeamLoggingCallbackArray) ToTeamLoggingCallbackArrayOutputWithContext(ctx context.Context) TeamLoggingCallbackArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TeamLoggingCallbackArrayOutput)
+}
+
+type TeamLoggingCallbackOutput struct{ *pulumi.OutputState }
+
+func (TeamLoggingCallbackOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TeamLoggingCallback)(nil)).Elem()
+}
+
+func (o TeamLoggingCallbackOutput) ToTeamLoggingCallbackOutput() TeamLoggingCallbackOutput {
+	return o
+}
+
+func (o TeamLoggingCallbackOutput) ToTeamLoggingCallbackOutputWithContext(ctx context.Context) TeamLoggingCallbackOutput {
+	return o
+}
+
+func (o TeamLoggingCallbackOutput) CallbackName() pulumi.StringOutput {
+	return o.ApplyT(func(v TeamLoggingCallback) string { return v.CallbackName }).(pulumi.StringOutput)
+}
+
+func (o TeamLoggingCallbackOutput) CallbackType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TeamLoggingCallback) *string { return v.CallbackType }).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// JSON object of string values. Use jsonencode to supply it. Never stored in plan or state.
+func (o TeamLoggingCallbackOutput) CallbackVarsWo() pulumi.StringOutput {
+	return o.ApplyT(func(v TeamLoggingCallback) string { return v.CallbackVarsWo }).(pulumi.StringOutput)
+}
+
+// Change this number whenever callbackVarsWo changes to send the new values.
+func (o TeamLoggingCallbackOutput) CallbackVarsWoVersion() pulumi.IntOutput {
+	return o.ApplyT(func(v TeamLoggingCallback) int { return v.CallbackVarsWoVersion }).(pulumi.IntOutput)
+}
+
+type TeamLoggingCallbackArrayOutput struct{ *pulumi.OutputState }
+
+func (TeamLoggingCallbackArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]TeamLoggingCallback)(nil)).Elem()
+}
+
+func (o TeamLoggingCallbackArrayOutput) ToTeamLoggingCallbackArrayOutput() TeamLoggingCallbackArrayOutput {
+	return o
+}
+
+func (o TeamLoggingCallbackArrayOutput) ToTeamLoggingCallbackArrayOutputWithContext(ctx context.Context) TeamLoggingCallbackArrayOutput {
+	return o
+}
+
+func (o TeamLoggingCallbackArrayOutput) Index(i pulumi.IntInput) TeamLoggingCallbackOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) TeamLoggingCallback {
+		return vs[0].([]TeamLoggingCallback)[vs[1].(int)]
+	}).(TeamLoggingCallbackOutput)
 }
 
 type TeamMemberAddMember struct {
@@ -3246,12 +3488,16 @@ func (o GetUsersUserArrayOutput) Index(i pulumi.IntInput) GetUsersUserOutput {
 }
 
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*KeyLoggingCallbackInput)(nil)).Elem(), KeyLoggingCallbackArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*KeyLoggingCallbackArrayInput)(nil)).Elem(), KeyLoggingCallbackArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*McpServerMcpInfoInput)(nil)).Elem(), McpServerMcpInfoArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*McpServerMcpInfoPtrInput)(nil)).Elem(), McpServerMcpInfoArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*McpServerMcpInfoMcpServerCostInfoInput)(nil)).Elem(), McpServerMcpInfoMcpServerCostInfoArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*McpServerMcpInfoMcpServerCostInfoPtrInput)(nil)).Elem(), McpServerMcpInfoMcpServerCostInfoArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OrganizationMemberAddMemberInput)(nil)).Elem(), OrganizationMemberAddMemberArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OrganizationMemberAddMemberArrayInput)(nil)).Elem(), OrganizationMemberAddMemberArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TeamLoggingCallbackInput)(nil)).Elem(), TeamLoggingCallbackArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TeamLoggingCallbackArrayInput)(nil)).Elem(), TeamLoggingCallbackArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TeamMemberAddMemberInput)(nil)).Elem(), TeamMemberAddMemberArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TeamMemberAddMemberArrayInput)(nil)).Elem(), TeamMemberAddMemberArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAccessGroupsAccessGroupInput)(nil)).Elem(), GetAccessGroupsAccessGroupArgs{})
@@ -3284,12 +3530,16 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetUnifiedAccessGroupsAccessGroupArrayInput)(nil)).Elem(), GetUnifiedAccessGroupsAccessGroupArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetUsersUserInput)(nil)).Elem(), GetUsersUserArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetUsersUserArrayInput)(nil)).Elem(), GetUsersUserArray{})
+	pulumi.RegisterOutputType(KeyLoggingCallbackOutput{})
+	pulumi.RegisterOutputType(KeyLoggingCallbackArrayOutput{})
 	pulumi.RegisterOutputType(McpServerMcpInfoOutput{})
 	pulumi.RegisterOutputType(McpServerMcpInfoPtrOutput{})
 	pulumi.RegisterOutputType(McpServerMcpInfoMcpServerCostInfoOutput{})
 	pulumi.RegisterOutputType(McpServerMcpInfoMcpServerCostInfoPtrOutput{})
 	pulumi.RegisterOutputType(OrganizationMemberAddMemberOutput{})
 	pulumi.RegisterOutputType(OrganizationMemberAddMemberArrayOutput{})
+	pulumi.RegisterOutputType(TeamLoggingCallbackOutput{})
+	pulumi.RegisterOutputType(TeamLoggingCallbackArrayOutput{})
 	pulumi.RegisterOutputType(TeamMemberAddMemberOutput{})
 	pulumi.RegisterOutputType(TeamMemberAddMemberArrayOutput{})
 	pulumi.RegisterOutputType(GetAccessGroupsAccessGroupOutput{})

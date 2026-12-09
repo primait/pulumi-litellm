@@ -13,6 +13,8 @@ if sys.version_info >= (3, 11):
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from . import _utilities
+from . import outputs
+from ._inputs import *
 
 __all__ = ['KeyArgs', 'Key']
 
@@ -33,6 +35,7 @@ class KeyArgs:
                  key: pulumi.Input[Optional[_builtins.str]] = None,
                  key_alias: pulumi.Input[Optional[_builtins.str]] = None,
                  key_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 logging_callbacks: pulumi.Input[Optional[Sequence[pulumi.Input['KeyLoggingCallbackArgs']]]] = None,
                  max_budget: pulumi.Input[Optional[_builtins.float]] = None,
                  max_parallel_requests: pulumi.Input[Optional[_builtins.int]] = None,
                  metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -70,6 +73,7 @@ class KeyArgs:
                The generated API key. This is the actual key value that will be used for authentication.
         :param pulumi.Input[_builtins.str] key_alias: Alias for this key. This provides a human-readable identifier for the key.
         :param pulumi.Input[_builtins.str] key_type: Type of key that determines its default allowed routes. Changing it creates a new key
+        :param pulumi.Input[Sequence[pulumi.Input['KeyLoggingCallbackArgs']]] logging_callbacks: Logging callback managed by Terraform. Requires Terraform 1.11 or later.
         :param pulumi.Input[_builtins.float] max_budget: Maximum budget for this key. This sets an upper limit on the total spend allowed for this key.
         :param pulumi.Input[_builtins.int] max_parallel_requests: Maximum number of parallel requests allowed for this key. This helps in controlling concurrent usage.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metadata: Metadata associated with this key. This can be used to store additional, custom information about the key.
@@ -118,6 +122,8 @@ class KeyArgs:
             pulumi.set(__self__, "key_alias", key_alias)
         if key_type is not None:
             pulumi.set(__self__, "key_type", key_type)
+        if logging_callbacks is not None:
+            pulumi.set(__self__, "logging_callbacks", logging_callbacks)
         if max_budget is not None:
             pulumi.set(__self__, "max_budget", max_budget)
         if max_parallel_requests is not None:
@@ -325,6 +331,18 @@ class KeyArgs:
     @key_type.setter
     def key_type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "key_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="loggingCallbacks")
+    def logging_callbacks(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['KeyLoggingCallbackArgs']]]]:
+        """
+        Logging callback managed by Terraform. Requires Terraform 1.11 or later.
+        """
+        return pulumi.get(self, "logging_callbacks")
+
+    @logging_callbacks.setter
+    def logging_callbacks(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['KeyLoggingCallbackArgs']]]]):
+        pulumi.set(self, "logging_callbacks", value)
 
     @_builtins.property
     @pulumi.getter(name="maxBudget")
@@ -572,6 +590,7 @@ class _KeyState:
                  key: pulumi.Input[Optional[_builtins.str]] = None,
                  key_alias: pulumi.Input[Optional[_builtins.str]] = None,
                  key_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 logging_callbacks: pulumi.Input[Optional[Sequence[pulumi.Input['KeyLoggingCallbackArgs']]]] = None,
                  max_budget: pulumi.Input[Optional[_builtins.float]] = None,
                  max_parallel_requests: pulumi.Input[Optional[_builtins.int]] = None,
                  metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -612,6 +631,7 @@ class _KeyState:
                The generated API key. This is the actual key value that will be used for authentication.
         :param pulumi.Input[_builtins.str] key_alias: Alias for this key. This provides a human-readable identifier for the key.
         :param pulumi.Input[_builtins.str] key_type: Type of key that determines its default allowed routes. Changing it creates a new key
+        :param pulumi.Input[Sequence[pulumi.Input['KeyLoggingCallbackArgs']]] logging_callbacks: Logging callback managed by Terraform. Requires Terraform 1.11 or later.
         :param pulumi.Input[_builtins.float] max_budget: Maximum budget for this key. This sets an upper limit on the total spend allowed for this key.
         :param pulumi.Input[_builtins.int] max_parallel_requests: Maximum number of parallel requests allowed for this key. This helps in controlling concurrent usage.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metadata: Metadata associated with this key. This can be used to store additional, custom information about the key.
@@ -625,7 +645,7 @@ class _KeyState:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] prompts: List of prompt IDs this key is allowed to use.
         :param pulumi.Input[_builtins.int] rpm_limit: Requests per minute limit for this key. This sets a rate limit based on the number of API calls.
         :param pulumi.Input[_builtins.str] rpm_limit_type: How the RPM limit is enforced. One of `guaranteed_throughput`, `best_effort_throughput` or `dynamic`.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] server_metadata: Map of every metadata entry the proxy stores for this key, including entries not declared in `metadata`, so drift on them is visible on refresh. Entries already exposed as their own attributes (`model_rpm_limit`, `model_tpm_limit`, `tags`, `guardrails`, `enforced_params`, `allowed_passthrough_routes`, `rpm_limit_type`, `tpm_limit_type`, `prompts`) are omitted and non-string values are JSON encoded. Terraform never writes it; `metadata` still tracks only the entries declared in the configuration.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] server_metadata: Read-only map of metadata stored by the proxy, including entries not declared in `metadata`. Entries already exposed as their own attributes are omitted and non-string values are JSON encoded. Callback variable values and legacy string-valued callback configurations are omitted.
         :param pulumi.Input[_builtins.float] soft_budget: Soft budget limit for this key. This can be used to set a warning threshold before reaching the `max_budget`.
         :param pulumi.Input[_builtins.float] spend: The current spend for this key. This reflects the total amount spent using this key so far.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: List of tags associated with this key. This can be used for organization and filtering of keys.
@@ -662,6 +682,8 @@ class _KeyState:
             pulumi.set(__self__, "key_alias", key_alias)
         if key_type is not None:
             pulumi.set(__self__, "key_type", key_type)
+        if logging_callbacks is not None:
+            pulumi.set(__self__, "logging_callbacks", logging_callbacks)
         if max_budget is not None:
             pulumi.set(__self__, "max_budget", max_budget)
         if max_parallel_requests is not None:
@@ -877,6 +899,18 @@ class _KeyState:
         pulumi.set(self, "key_type", value)
 
     @_builtins.property
+    @pulumi.getter(name="loggingCallbacks")
+    def logging_callbacks(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['KeyLoggingCallbackArgs']]]]:
+        """
+        Logging callback managed by Terraform. Requires Terraform 1.11 or later.
+        """
+        return pulumi.get(self, "logging_callbacks")
+
+    @logging_callbacks.setter
+    def logging_callbacks(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['KeyLoggingCallbackArgs']]]]):
+        pulumi.set(self, "logging_callbacks", value)
+
+    @_builtins.property
     @pulumi.getter(name="maxBudget")
     def max_budget(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
@@ -1036,7 +1070,7 @@ class _KeyState:
     @pulumi.getter(name="serverMetadata")
     def server_metadata(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        Map of every metadata entry the proxy stores for this key, including entries not declared in `metadata`, so drift on them is visible on refresh. Entries already exposed as their own attributes (`model_rpm_limit`, `model_tpm_limit`, `tags`, `guardrails`, `enforced_params`, `allowed_passthrough_routes`, `rpm_limit_type`, `tpm_limit_type`, `prompts`) are omitted and non-string values are JSON encoded. Terraform never writes it; `metadata` still tracks only the entries declared in the configuration.
+        Read-only map of metadata stored by the proxy, including entries not declared in `metadata`. Entries already exposed as their own attributes are omitted and non-string values are JSON encoded. Callback variable values and legacy string-valued callback configurations are omitted.
         """
         return pulumi.get(self, "server_metadata")
 
@@ -1158,6 +1192,7 @@ class Key(pulumi.CustomResource):
                  key: pulumi.Input[Optional[_builtins.str]] = None,
                  key_alias: pulumi.Input[Optional[_builtins.str]] = None,
                  key_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 logging_callbacks: pulumi.Input[Optional[Sequence[pulumi.Input[Union['KeyLoggingCallbackArgs', 'KeyLoggingCallbackArgsDict', 'outputs.KeyLoggingCallback']]]]] = None,
                  max_budget: pulumi.Input[Optional[_builtins.float]] = None,
                  max_parallel_requests: pulumi.Input[Optional[_builtins.int]] = None,
                  metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -1244,6 +1279,32 @@ class Key(pulumi.CustomResource):
             ])
         ```
 
+        ## Logging callbacks
+
+        ```python
+        import pulumi
+        import json
+        import pulumi_litellm as litellm
+
+        example = litellm.Key("example",
+            logging_callbacks=[{
+                "callback_name": "langfuse",
+                "callback_type": "success_and_failure",
+                "callback_vars_wo": json.dumps({
+                    "langfuse_public_key": langfuse_public_key,
+                    "langfuse_secret_key": langfuse_secret_key,
+                }),
+                "callback_vars_wo_version": 1,
+            }],
+            key_alias="logging-example")
+        ```
+
+        Set `callback_name` to the proxy callback name. `callback_type` accepts `success`, `failure`, or `success_and_failure` (the default). `callback_vars_wo` is a write-only JSON object with string values. Use `jsonencode({})` for callbacks without variables. Terraform does not save the value in plans or state. Bump `callback_vars_wo_version` when the values change, since Terraform cannot detect changes to the variables themselves. Use sensitive, ephemeral Terraform variables for secret inputs rather than hardcoding values.
+
+        Terraform manages only the key callbacks you declare, matching them by name and type. Refresh does not add other callbacks to the managed blocks, and rotating or removing managed callbacks leaves the others on the key. If you remove every block, Terraform removes only the callbacks it managed. The key can inherit team logging again only when no key callbacks remain.
+
+        To migrate, remove `metadata.logging` from your configuration and declare the blocks instead. If you previously stored secret values in metadata, rotate them and review access to old plans, state, and logs.
+
         ## State Management
 
         Recent updates have improved how the Key resource manages its state. The provider now ensures that all non-zero and non-empty values are correctly persisted in the Terraform state file. This means that any value you set will be accurately reflected in your state, preventing unnecessary updates and ensuring consistency between your configuration and the actual resource state.
@@ -1276,6 +1337,7 @@ class Key(pulumi.CustomResource):
                The generated API key. This is the actual key value that will be used for authentication.
         :param pulumi.Input[_builtins.str] key_alias: Alias for this key. This provides a human-readable identifier for the key.
         :param pulumi.Input[_builtins.str] key_type: Type of key that determines its default allowed routes. Changing it creates a new key
+        :param pulumi.Input[Sequence[pulumi.Input[Union['KeyLoggingCallbackArgs', 'KeyLoggingCallbackArgsDict', 'outputs.KeyLoggingCallback']]]] logging_callbacks: Logging callback managed by Terraform. Requires Terraform 1.11 or later.
         :param pulumi.Input[_builtins.float] max_budget: Maximum budget for this key. This sets an upper limit on the total spend allowed for this key.
         :param pulumi.Input[_builtins.int] max_parallel_requests: Maximum number of parallel requests allowed for this key. This helps in controlling concurrent usage.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metadata: Metadata associated with this key. This can be used to store additional, custom information about the key.
@@ -1368,6 +1430,32 @@ class Key(pulumi.CustomResource):
             ])
         ```
 
+        ## Logging callbacks
+
+        ```python
+        import pulumi
+        import json
+        import pulumi_litellm as litellm
+
+        example = litellm.Key("example",
+            logging_callbacks=[{
+                "callback_name": "langfuse",
+                "callback_type": "success_and_failure",
+                "callback_vars_wo": json.dumps({
+                    "langfuse_public_key": langfuse_public_key,
+                    "langfuse_secret_key": langfuse_secret_key,
+                }),
+                "callback_vars_wo_version": 1,
+            }],
+            key_alias="logging-example")
+        ```
+
+        Set `callback_name` to the proxy callback name. `callback_type` accepts `success`, `failure`, or `success_and_failure` (the default). `callback_vars_wo` is a write-only JSON object with string values. Use `jsonencode({})` for callbacks without variables. Terraform does not save the value in plans or state. Bump `callback_vars_wo_version` when the values change, since Terraform cannot detect changes to the variables themselves. Use sensitive, ephemeral Terraform variables for secret inputs rather than hardcoding values.
+
+        Terraform manages only the key callbacks you declare, matching them by name and type. Refresh does not add other callbacks to the managed blocks, and rotating or removing managed callbacks leaves the others on the key. If you remove every block, Terraform removes only the callbacks it managed. The key can inherit team logging again only when no key callbacks remain.
+
+        To migrate, remove `metadata.logging` from your configuration and declare the blocks instead. If you previously stored secret values in metadata, rotate them and review access to old plans, state, and logs.
+
         ## State Management
 
         Recent updates have improved how the Key resource manages its state. The provider now ensures that all non-zero and non-empty values are correctly persisted in the Terraform state file. This means that any value you set will be accurately reflected in your state, preventing unnecessary updates and ensuring consistency between your configuration and the actual resource state.
@@ -1412,6 +1500,7 @@ class Key(pulumi.CustomResource):
                  key: pulumi.Input[Optional[_builtins.str]] = None,
                  key_alias: pulumi.Input[Optional[_builtins.str]] = None,
                  key_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 logging_callbacks: pulumi.Input[Optional[Sequence[pulumi.Input[Union['KeyLoggingCallbackArgs', 'KeyLoggingCallbackArgsDict', 'outputs.KeyLoggingCallback']]]]] = None,
                  max_budget: pulumi.Input[Optional[_builtins.float]] = None,
                  max_parallel_requests: pulumi.Input[Optional[_builtins.int]] = None,
                  metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -1454,6 +1543,7 @@ class Key(pulumi.CustomResource):
             __props__.__dict__["key"] = None if key is None else pulumi.Output.secret(key)
             __props__.__dict__["key_alias"] = key_alias
             __props__.__dict__["key_type"] = key_type
+            __props__.__dict__["logging_callbacks"] = logging_callbacks
             __props__.__dict__["max_budget"] = max_budget
             __props__.__dict__["max_parallel_requests"] = max_parallel_requests
             __props__.__dict__["metadata"] = metadata
@@ -1502,6 +1592,7 @@ class Key(pulumi.CustomResource):
             key: pulumi.Input[Optional[_builtins.str]] = None,
             key_alias: pulumi.Input[Optional[_builtins.str]] = None,
             key_type: pulumi.Input[Optional[_builtins.str]] = None,
+            logging_callbacks: pulumi.Input[Optional[Sequence[pulumi.Input[Union['KeyLoggingCallbackArgs', 'KeyLoggingCallbackArgsDict', 'outputs.KeyLoggingCallback']]]]] = None,
             max_budget: pulumi.Input[Optional[_builtins.float]] = None,
             max_parallel_requests: pulumi.Input[Optional[_builtins.int]] = None,
             metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -1546,6 +1637,7 @@ class Key(pulumi.CustomResource):
                The generated API key. This is the actual key value that will be used for authentication.
         :param pulumi.Input[_builtins.str] key_alias: Alias for this key. This provides a human-readable identifier for the key.
         :param pulumi.Input[_builtins.str] key_type: Type of key that determines its default allowed routes. Changing it creates a new key
+        :param pulumi.Input[Sequence[pulumi.Input[Union['KeyLoggingCallbackArgs', 'KeyLoggingCallbackArgsDict', 'outputs.KeyLoggingCallback']]]] logging_callbacks: Logging callback managed by Terraform. Requires Terraform 1.11 or later.
         :param pulumi.Input[_builtins.float] max_budget: Maximum budget for this key. This sets an upper limit on the total spend allowed for this key.
         :param pulumi.Input[_builtins.int] max_parallel_requests: Maximum number of parallel requests allowed for this key. This helps in controlling concurrent usage.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metadata: Metadata associated with this key. This can be used to store additional, custom information about the key.
@@ -1559,7 +1651,7 @@ class Key(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] prompts: List of prompt IDs this key is allowed to use.
         :param pulumi.Input[_builtins.int] rpm_limit: Requests per minute limit for this key. This sets a rate limit based on the number of API calls.
         :param pulumi.Input[_builtins.str] rpm_limit_type: How the RPM limit is enforced. One of `guaranteed_throughput`, `best_effort_throughput` or `dynamic`.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] server_metadata: Map of every metadata entry the proxy stores for this key, including entries not declared in `metadata`, so drift on them is visible on refresh. Entries already exposed as their own attributes (`model_rpm_limit`, `model_tpm_limit`, `tags`, `guardrails`, `enforced_params`, `allowed_passthrough_routes`, `rpm_limit_type`, `tpm_limit_type`, `prompts`) are omitted and non-string values are JSON encoded. Terraform never writes it; `metadata` still tracks only the entries declared in the configuration.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] server_metadata: Read-only map of metadata stored by the proxy, including entries not declared in `metadata`. Entries already exposed as their own attributes are omitted and non-string values are JSON encoded. Callback variable values and legacy string-valued callback configurations are omitted.
         :param pulumi.Input[_builtins.float] soft_budget: Soft budget limit for this key. This can be used to set a warning threshold before reaching the `max_budget`.
         :param pulumi.Input[_builtins.float] spend: The current spend for this key. This reflects the total amount spent using this key so far.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: List of tags associated with this key. This can be used for organization and filtering of keys.
@@ -1586,6 +1678,7 @@ class Key(pulumi.CustomResource):
         __props__.__dict__["key"] = key
         __props__.__dict__["key_alias"] = key_alias
         __props__.__dict__["key_type"] = key_type
+        __props__.__dict__["logging_callbacks"] = logging_callbacks
         __props__.__dict__["max_budget"] = max_budget
         __props__.__dict__["max_parallel_requests"] = max_parallel_requests
         __props__.__dict__["metadata"] = metadata
@@ -1627,6 +1720,7 @@ class Key(pulumi.CustomResource):
             key: pulumi.Input[Optional[_builtins.str]] = None,
             key_alias: pulumi.Input[Optional[_builtins.str]] = None,
             key_type: pulumi.Input[Optional[_builtins.str]] = None,
+            logging_callbacks: pulumi.Input[Optional[Sequence[pulumi.Input[Union['KeyLoggingCallbackArgs', 'KeyLoggingCallbackArgsDict', 'outputs.KeyLoggingCallback']]]]] = None,
             max_budget: pulumi.Input[Optional[_builtins.float]] = None,
             max_parallel_requests: pulumi.Input[Optional[_builtins.int]] = None,
             metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -1664,6 +1758,7 @@ class Key(pulumi.CustomResource):
         __props__["key"] = key
         __props__["keyAlias"] = key_alias
         __props__["keyType"] = key_type
+        __props__["loggingCallbacks"] = logging_callbacks
         __props__["maxBudget"] = max_budget
         __props__["maxParallelRequests"] = max_parallel_requests
         __props__["metadata"] = metadata
@@ -1802,6 +1897,14 @@ class Key(pulumi.CustomResource):
         return pulumi.get(self, "key_type")
 
     @_builtins.property
+    @pulumi.getter(name="loggingCallbacks")
+    def logging_callbacks(self) -> pulumi.Output[Optional[Sequence['outputs.KeyLoggingCallback']]]:
+        """
+        Logging callback managed by Terraform. Requires Terraform 1.11 or later.
+        """
+        return pulumi.get(self, "logging_callbacks")
+
+    @_builtins.property
     @pulumi.getter(name="maxBudget")
     def max_budget(self) -> pulumi.Output[_builtins.float]:
         """
@@ -1909,7 +2012,7 @@ class Key(pulumi.CustomResource):
     @pulumi.getter(name="serverMetadata")
     def server_metadata(self) -> pulumi.Output[Mapping[str, _builtins.str]]:
         """
-        Map of every metadata entry the proxy stores for this key, including entries not declared in `metadata`, so drift on them is visible on refresh. Entries already exposed as their own attributes (`model_rpm_limit`, `model_tpm_limit`, `tags`, `guardrails`, `enforced_params`, `allowed_passthrough_routes`, `rpm_limit_type`, `tpm_limit_type`, `prompts`) are omitted and non-string values are JSON encoded. Terraform never writes it; `metadata` still tracks only the entries declared in the configuration.
+        Read-only map of metadata stored by the proxy, including entries not declared in `metadata`. Entries already exposed as their own attributes are omitted and non-string values are JSON encoded. Callback variable values and legacy string-valued callback configurations are omitted.
         """
         return pulumi.get(self, "server_metadata")
 

@@ -26,18 +26,40 @@ class McpServerArgs:
                  url: pulumi.Input[_builtins.str],
                  alias: pulumi.Input[Optional[_builtins.str]] = None,
                  args: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 audience: pulumi.Input[Optional[_builtins.str]] = None,
                  auth_type: pulumi.Input[Optional[_builtins.str]] = None,
                  auth_value_wo: pulumi.Input[Optional[_builtins.str]] = None,
                  auth_value_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
+                 authorization_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 client_assertion_signing_alg: pulumi.Input[Optional[_builtins.str]] = None,
                  client_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 client_private_key_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 client_private_key_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 client_private_key_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  client_secret_wo: pulumi.Input[Optional[_builtins.str]] = None,
                  client_secret_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  command: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  env: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 id_jag_resource: pulumi.Input[Optional[_builtins.str]] = None,
+                 id_jag_resource_client_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 id_jag_resource_client_secret_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 id_jag_resource_client_secret_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
+                 id_jag_resource_token_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
+                 id_jag_subject_source: pulumi.Input[Optional[_builtins.str]] = None,
+                 issuer: pulumi.Input[Optional[_builtins.str]] = None,
                  mcp_access_groups: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  mcp_info: pulumi.Input[Optional['McpServerMcpInfoArgs']] = None,
-                 spec_version: pulumi.Input[Optional[_builtins.str]] = None):
+                 oauth2_flow: pulumi.Input[Optional[_builtins.str]] = None,
+                 registration_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 scopes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 spec_version: pulumi.Input[Optional[_builtins.str]] = None,
+                 subject_token_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 token_endpoint_auth_method: pulumi.Input[Optional[_builtins.str]] = None,
+                 token_exchange_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
+                 token_exchange_profile: pulumi.Input[Optional[_builtins.str]] = None,
+                 token_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 upstream_resource: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a McpServer resource.
 
@@ -51,12 +73,14 @@ class McpServerArgs:
                Write-only credential for api_key, bearer_token, basic and authorization auth types (the token or user:password). Sent to the proxy on every apply and never written to plan or state. Requires Terraform 1.11 or later. Bump auth_value_wo_version to push a new value.
         :param pulumi.Input[_builtins.int] auth_value_wo_version: Version of auth_value_wo. Change it whenever auth_value_wo changes to trigger an update.
         :param pulumi.Input[_builtins.str] client_id: OAuth 2.0 client id the proxy presents to the server's token endpoint (oauth2 auth types)
+        :param pulumi.Input[_builtins.str] client_private_key_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
         :param pulumi.Input[_builtins.str] client_secret_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Write-only OAuth 2.0 client secret paired with client_id. Sent to the proxy on every apply and never written to plan or state. Requires Terraform 1.11 or later. Bump client_secret_wo_version to push a new value.
         :param pulumi.Input[_builtins.int] client_secret_wo_version: Version of client_secret_wo. Change it whenever client_secret_wo changes to trigger an update.
         :param pulumi.Input[_builtins.str] command: Command to run for stdio transport
         :param pulumi.Input[_builtins.str] description: Description of the MCP server
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] env: Environment variables for the command (stdio transport)
+        :param pulumi.Input[_builtins.str] id_jag_resource_client_secret_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] mcp_access_groups: List of access groups for the MCP server
         :param pulumi.Input['McpServerMcpInfoArgs'] mcp_info: MCP server information and configuration
         :param pulumi.Input[_builtins.str] spec_version: MCP specification version
@@ -68,14 +92,26 @@ class McpServerArgs:
             pulumi.set(__self__, "alias", alias)
         if args is not None:
             pulumi.set(__self__, "args", args)
+        if audience is not None:
+            pulumi.set(__self__, "audience", audience)
         if auth_type is not None:
             pulumi.set(__self__, "auth_type", auth_type)
         if auth_value_wo is not None:
             pulumi.set(__self__, "auth_value_wo", auth_value_wo)
         if auth_value_wo_version is not None:
             pulumi.set(__self__, "auth_value_wo_version", auth_value_wo_version)
+        if authorization_url is not None:
+            pulumi.set(__self__, "authorization_url", authorization_url)
+        if client_assertion_signing_alg is not None:
+            pulumi.set(__self__, "client_assertion_signing_alg", client_assertion_signing_alg)
         if client_id is not None:
             pulumi.set(__self__, "client_id", client_id)
+        if client_private_key_id is not None:
+            pulumi.set(__self__, "client_private_key_id", client_private_key_id)
+        if client_private_key_wo is not None:
+            pulumi.set(__self__, "client_private_key_wo", client_private_key_wo)
+        if client_private_key_wo_version is not None:
+            pulumi.set(__self__, "client_private_key_wo_version", client_private_key_wo_version)
         if client_secret_wo is not None:
             pulumi.set(__self__, "client_secret_wo", client_secret_wo)
         if client_secret_wo_version is not None:
@@ -86,12 +122,44 @@ class McpServerArgs:
             pulumi.set(__self__, "description", description)
         if env is not None:
             pulumi.set(__self__, "env", env)
+        if id_jag_resource is not None:
+            pulumi.set(__self__, "id_jag_resource", id_jag_resource)
+        if id_jag_resource_client_id is not None:
+            pulumi.set(__self__, "id_jag_resource_client_id", id_jag_resource_client_id)
+        if id_jag_resource_client_secret_wo is not None:
+            pulumi.set(__self__, "id_jag_resource_client_secret_wo", id_jag_resource_client_secret_wo)
+        if id_jag_resource_client_secret_wo_version is not None:
+            pulumi.set(__self__, "id_jag_resource_client_secret_wo_version", id_jag_resource_client_secret_wo_version)
+        if id_jag_resource_token_endpoint is not None:
+            pulumi.set(__self__, "id_jag_resource_token_endpoint", id_jag_resource_token_endpoint)
+        if id_jag_subject_source is not None:
+            pulumi.set(__self__, "id_jag_subject_source", id_jag_subject_source)
+        if issuer is not None:
+            pulumi.set(__self__, "issuer", issuer)
         if mcp_access_groups is not None:
             pulumi.set(__self__, "mcp_access_groups", mcp_access_groups)
         if mcp_info is not None:
             pulumi.set(__self__, "mcp_info", mcp_info)
+        if oauth2_flow is not None:
+            pulumi.set(__self__, "oauth2_flow", oauth2_flow)
+        if registration_url is not None:
+            pulumi.set(__self__, "registration_url", registration_url)
+        if scopes is not None:
+            pulumi.set(__self__, "scopes", scopes)
         if spec_version is not None:
             pulumi.set(__self__, "spec_version", spec_version)
+        if subject_token_type is not None:
+            pulumi.set(__self__, "subject_token_type", subject_token_type)
+        if token_endpoint_auth_method is not None:
+            pulumi.set(__self__, "token_endpoint_auth_method", token_endpoint_auth_method)
+        if token_exchange_endpoint is not None:
+            pulumi.set(__self__, "token_exchange_endpoint", token_exchange_endpoint)
+        if token_exchange_profile is not None:
+            pulumi.set(__self__, "token_exchange_profile", token_exchange_profile)
+        if token_url is not None:
+            pulumi.set(__self__, "token_url", token_url)
+        if upstream_resource is not None:
+            pulumi.set(__self__, "upstream_resource", upstream_resource)
 
     @_builtins.property
     @pulumi.getter(name="serverName")
@@ -154,6 +222,15 @@ class McpServerArgs:
         pulumi.set(self, "args", value)
 
     @_builtins.property
+    @pulumi.getter
+    def audience(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "audience")
+
+    @audience.setter
+    def audience(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "audience", value)
+
+    @_builtins.property
     @pulumi.getter(name="authType")
     def auth_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -191,6 +268,24 @@ class McpServerArgs:
         pulumi.set(self, "auth_value_wo_version", value)
 
     @_builtins.property
+    @pulumi.getter(name="authorizationUrl")
+    def authorization_url(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "authorization_url")
+
+    @authorization_url.setter
+    def authorization_url(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "authorization_url", value)
+
+    @_builtins.property
+    @pulumi.getter(name="clientAssertionSigningAlg")
+    def client_assertion_signing_alg(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "client_assertion_signing_alg")
+
+    @client_assertion_signing_alg.setter
+    def client_assertion_signing_alg(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "client_assertion_signing_alg", value)
+
+    @_builtins.property
     @pulumi.getter(name="clientId")
     def client_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -201,6 +296,36 @@ class McpServerArgs:
     @client_id.setter
     def client_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "client_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="clientPrivateKeyId")
+    def client_private_key_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "client_private_key_id")
+
+    @client_private_key_id.setter
+    def client_private_key_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "client_private_key_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="clientPrivateKeyWo")
+    def client_private_key_wo(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        """
+        return pulumi.get(self, "client_private_key_wo")
+
+    @client_private_key_wo.setter
+    def client_private_key_wo(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "client_private_key_wo", value)
+
+    @_builtins.property
+    @pulumi.getter(name="clientPrivateKeyWoVersion")
+    def client_private_key_wo_version(self) -> pulumi.Input[Optional[_builtins.int]]:
+        return pulumi.get(self, "client_private_key_wo_version")
+
+    @client_private_key_wo_version.setter
+    def client_private_key_wo_version(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "client_private_key_wo_version", value)
 
     @_builtins.property
     @pulumi.getter(name="clientSecretWo")
@@ -264,6 +389,72 @@ class McpServerArgs:
         pulumi.set(self, "env", value)
 
     @_builtins.property
+    @pulumi.getter(name="idJagResource")
+    def id_jag_resource(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "id_jag_resource")
+
+    @id_jag_resource.setter
+    def id_jag_resource(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "id_jag_resource", value)
+
+    @_builtins.property
+    @pulumi.getter(name="idJagResourceClientId")
+    def id_jag_resource_client_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "id_jag_resource_client_id")
+
+    @id_jag_resource_client_id.setter
+    def id_jag_resource_client_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "id_jag_resource_client_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="idJagResourceClientSecretWo")
+    def id_jag_resource_client_secret_wo(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        """
+        return pulumi.get(self, "id_jag_resource_client_secret_wo")
+
+    @id_jag_resource_client_secret_wo.setter
+    def id_jag_resource_client_secret_wo(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "id_jag_resource_client_secret_wo", value)
+
+    @_builtins.property
+    @pulumi.getter(name="idJagResourceClientSecretWoVersion")
+    def id_jag_resource_client_secret_wo_version(self) -> pulumi.Input[Optional[_builtins.int]]:
+        return pulumi.get(self, "id_jag_resource_client_secret_wo_version")
+
+    @id_jag_resource_client_secret_wo_version.setter
+    def id_jag_resource_client_secret_wo_version(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "id_jag_resource_client_secret_wo_version", value)
+
+    @_builtins.property
+    @pulumi.getter(name="idJagResourceTokenEndpoint")
+    def id_jag_resource_token_endpoint(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "id_jag_resource_token_endpoint")
+
+    @id_jag_resource_token_endpoint.setter
+    def id_jag_resource_token_endpoint(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "id_jag_resource_token_endpoint", value)
+
+    @_builtins.property
+    @pulumi.getter(name="idJagSubjectSource")
+    def id_jag_subject_source(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "id_jag_subject_source")
+
+    @id_jag_subject_source.setter
+    def id_jag_subject_source(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "id_jag_subject_source", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def issuer(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "issuer")
+
+    @issuer.setter
+    def issuer(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "issuer", value)
+
+    @_builtins.property
     @pulumi.getter(name="mcpAccessGroups")
     def mcp_access_groups(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
@@ -288,6 +479,33 @@ class McpServerArgs:
         pulumi.set(self, "mcp_info", value)
 
     @_builtins.property
+    @pulumi.getter(name="oauth2Flow")
+    def oauth2_flow(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "oauth2_flow")
+
+    @oauth2_flow.setter
+    def oauth2_flow(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "oauth2_flow", value)
+
+    @_builtins.property
+    @pulumi.getter(name="registrationUrl")
+    def registration_url(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "registration_url")
+
+    @registration_url.setter
+    def registration_url(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "registration_url", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def scopes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        return pulumi.get(self, "scopes")
+
+    @scopes.setter
+    def scopes(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "scopes", value)
+
+    @_builtins.property
     @pulumi.getter(name="specVersion")
     def spec_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -299,16 +517,76 @@ class McpServerArgs:
     def spec_version(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "spec_version", value)
 
+    @_builtins.property
+    @pulumi.getter(name="subjectTokenType")
+    def subject_token_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "subject_token_type")
+
+    @subject_token_type.setter
+    def subject_token_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "subject_token_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tokenEndpointAuthMethod")
+    def token_endpoint_auth_method(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "token_endpoint_auth_method")
+
+    @token_endpoint_auth_method.setter
+    def token_endpoint_auth_method(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "token_endpoint_auth_method", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tokenExchangeEndpoint")
+    def token_exchange_endpoint(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "token_exchange_endpoint")
+
+    @token_exchange_endpoint.setter
+    def token_exchange_endpoint(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "token_exchange_endpoint", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tokenExchangeProfile")
+    def token_exchange_profile(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "token_exchange_profile")
+
+    @token_exchange_profile.setter
+    def token_exchange_profile(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "token_exchange_profile", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tokenUrl")
+    def token_url(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "token_url")
+
+    @token_url.setter
+    def token_url(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "token_url", value)
+
+    @_builtins.property
+    @pulumi.getter(name="upstreamResource")
+    def upstream_resource(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "upstream_resource")
+
+    @upstream_resource.setter
+    def upstream_resource(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "upstream_resource", value)
+
 
 @pulumi.input_type
 class _McpServerState:
     def __init__(__self__, *,
                  alias: pulumi.Input[Optional[_builtins.str]] = None,
                  args: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 audience: pulumi.Input[Optional[_builtins.str]] = None,
                  auth_type: pulumi.Input[Optional[_builtins.str]] = None,
                  auth_value_wo: pulumi.Input[Optional[_builtins.str]] = None,
                  auth_value_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
+                 authorization_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 client_assertion_signing_alg: pulumi.Input[Optional[_builtins.str]] = None,
                  client_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 client_private_key_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 client_private_key_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 client_private_key_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  client_secret_wo: pulumi.Input[Optional[_builtins.str]] = None,
                  client_secret_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  command: pulumi.Input[Optional[_builtins.str]] = None,
@@ -317,16 +595,32 @@ class _McpServerState:
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  env: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  health_check_error: pulumi.Input[Optional[_builtins.str]] = None,
+                 id_jag_resource: pulumi.Input[Optional[_builtins.str]] = None,
+                 id_jag_resource_client_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 id_jag_resource_client_secret_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 id_jag_resource_client_secret_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
+                 id_jag_resource_token_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
+                 id_jag_subject_source: pulumi.Input[Optional[_builtins.str]] = None,
+                 issuer: pulumi.Input[Optional[_builtins.str]] = None,
                  last_health_check: pulumi.Input[Optional[_builtins.str]] = None,
                  mcp_access_groups: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  mcp_info: pulumi.Input[Optional['McpServerMcpInfoArgs']] = None,
+                 oauth2_flow: pulumi.Input[Optional[_builtins.str]] = None,
+                 registration_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 scopes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  server_id: pulumi.Input[Optional[_builtins.str]] = None,
                  server_name: pulumi.Input[Optional[_builtins.str]] = None,
                  spec_version: pulumi.Input[Optional[_builtins.str]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None,
+                 subject_token_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 token_endpoint_auth_method: pulumi.Input[Optional[_builtins.str]] = None,
+                 token_exchange_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
+                 token_exchange_profile: pulumi.Input[Optional[_builtins.str]] = None,
+                 token_url: pulumi.Input[Optional[_builtins.str]] = None,
                  transport: pulumi.Input[Optional[_builtins.str]] = None,
                  updated_at: pulumi.Input[Optional[_builtins.str]] = None,
                  updated_by: pulumi.Input[Optional[_builtins.str]] = None,
+                 upstream_resource: pulumi.Input[Optional[_builtins.str]] = None,
                  url: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering McpServer resources.
@@ -338,6 +632,7 @@ class _McpServerState:
                Write-only credential for api_key, bearer_token, basic and authorization auth types (the token or user:password). Sent to the proxy on every apply and never written to plan or state. Requires Terraform 1.11 or later. Bump auth_value_wo_version to push a new value.
         :param pulumi.Input[_builtins.int] auth_value_wo_version: Version of auth_value_wo. Change it whenever auth_value_wo changes to trigger an update.
         :param pulumi.Input[_builtins.str] client_id: OAuth 2.0 client id the proxy presents to the server's token endpoint (oauth2 auth types)
+        :param pulumi.Input[_builtins.str] client_private_key_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
         :param pulumi.Input[_builtins.str] client_secret_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Write-only OAuth 2.0 client secret paired with client_id. Sent to the proxy on every apply and never written to plan or state. Requires Terraform 1.11 or later. Bump client_secret_wo_version to push a new value.
         :param pulumi.Input[_builtins.int] client_secret_wo_version: Version of client_secret_wo. Change it whenever client_secret_wo changes to trigger an update.
@@ -347,6 +642,7 @@ class _McpServerState:
         :param pulumi.Input[_builtins.str] description: Description of the MCP server
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] env: Environment variables for the command (stdio transport)
         :param pulumi.Input[_builtins.str] health_check_error: Error message from the last health check, if any.
+        :param pulumi.Input[_builtins.str] id_jag_resource_client_secret_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
         :param pulumi.Input[_builtins.str] last_health_check: Timestamp of the last health check.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] mcp_access_groups: List of access groups for the MCP server
         :param pulumi.Input['McpServerMcpInfoArgs'] mcp_info: MCP server information and configuration
@@ -363,14 +659,26 @@ class _McpServerState:
             pulumi.set(__self__, "alias", alias)
         if args is not None:
             pulumi.set(__self__, "args", args)
+        if audience is not None:
+            pulumi.set(__self__, "audience", audience)
         if auth_type is not None:
             pulumi.set(__self__, "auth_type", auth_type)
         if auth_value_wo is not None:
             pulumi.set(__self__, "auth_value_wo", auth_value_wo)
         if auth_value_wo_version is not None:
             pulumi.set(__self__, "auth_value_wo_version", auth_value_wo_version)
+        if authorization_url is not None:
+            pulumi.set(__self__, "authorization_url", authorization_url)
+        if client_assertion_signing_alg is not None:
+            pulumi.set(__self__, "client_assertion_signing_alg", client_assertion_signing_alg)
         if client_id is not None:
             pulumi.set(__self__, "client_id", client_id)
+        if client_private_key_id is not None:
+            pulumi.set(__self__, "client_private_key_id", client_private_key_id)
+        if client_private_key_wo is not None:
+            pulumi.set(__self__, "client_private_key_wo", client_private_key_wo)
+        if client_private_key_wo_version is not None:
+            pulumi.set(__self__, "client_private_key_wo_version", client_private_key_wo_version)
         if client_secret_wo is not None:
             pulumi.set(__self__, "client_secret_wo", client_secret_wo)
         if client_secret_wo_version is not None:
@@ -387,12 +695,32 @@ class _McpServerState:
             pulumi.set(__self__, "env", env)
         if health_check_error is not None:
             pulumi.set(__self__, "health_check_error", health_check_error)
+        if id_jag_resource is not None:
+            pulumi.set(__self__, "id_jag_resource", id_jag_resource)
+        if id_jag_resource_client_id is not None:
+            pulumi.set(__self__, "id_jag_resource_client_id", id_jag_resource_client_id)
+        if id_jag_resource_client_secret_wo is not None:
+            pulumi.set(__self__, "id_jag_resource_client_secret_wo", id_jag_resource_client_secret_wo)
+        if id_jag_resource_client_secret_wo_version is not None:
+            pulumi.set(__self__, "id_jag_resource_client_secret_wo_version", id_jag_resource_client_secret_wo_version)
+        if id_jag_resource_token_endpoint is not None:
+            pulumi.set(__self__, "id_jag_resource_token_endpoint", id_jag_resource_token_endpoint)
+        if id_jag_subject_source is not None:
+            pulumi.set(__self__, "id_jag_subject_source", id_jag_subject_source)
+        if issuer is not None:
+            pulumi.set(__self__, "issuer", issuer)
         if last_health_check is not None:
             pulumi.set(__self__, "last_health_check", last_health_check)
         if mcp_access_groups is not None:
             pulumi.set(__self__, "mcp_access_groups", mcp_access_groups)
         if mcp_info is not None:
             pulumi.set(__self__, "mcp_info", mcp_info)
+        if oauth2_flow is not None:
+            pulumi.set(__self__, "oauth2_flow", oauth2_flow)
+        if registration_url is not None:
+            pulumi.set(__self__, "registration_url", registration_url)
+        if scopes is not None:
+            pulumi.set(__self__, "scopes", scopes)
         if server_id is not None:
             pulumi.set(__self__, "server_id", server_id)
         if server_name is not None:
@@ -401,12 +729,24 @@ class _McpServerState:
             pulumi.set(__self__, "spec_version", spec_version)
         if status is not None:
             pulumi.set(__self__, "status", status)
+        if subject_token_type is not None:
+            pulumi.set(__self__, "subject_token_type", subject_token_type)
+        if token_endpoint_auth_method is not None:
+            pulumi.set(__self__, "token_endpoint_auth_method", token_endpoint_auth_method)
+        if token_exchange_endpoint is not None:
+            pulumi.set(__self__, "token_exchange_endpoint", token_exchange_endpoint)
+        if token_exchange_profile is not None:
+            pulumi.set(__self__, "token_exchange_profile", token_exchange_profile)
+        if token_url is not None:
+            pulumi.set(__self__, "token_url", token_url)
         if transport is not None:
             pulumi.set(__self__, "transport", transport)
         if updated_at is not None:
             pulumi.set(__self__, "updated_at", updated_at)
         if updated_by is not None:
             pulumi.set(__self__, "updated_by", updated_by)
+        if upstream_resource is not None:
+            pulumi.set(__self__, "upstream_resource", upstream_resource)
         if url is not None:
             pulumi.set(__self__, "url", url)
 
@@ -433,6 +773,15 @@ class _McpServerState:
     @args.setter
     def args(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "args", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def audience(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "audience")
+
+    @audience.setter
+    def audience(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "audience", value)
 
     @_builtins.property
     @pulumi.getter(name="authType")
@@ -472,6 +821,24 @@ class _McpServerState:
         pulumi.set(self, "auth_value_wo_version", value)
 
     @_builtins.property
+    @pulumi.getter(name="authorizationUrl")
+    def authorization_url(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "authorization_url")
+
+    @authorization_url.setter
+    def authorization_url(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "authorization_url", value)
+
+    @_builtins.property
+    @pulumi.getter(name="clientAssertionSigningAlg")
+    def client_assertion_signing_alg(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "client_assertion_signing_alg")
+
+    @client_assertion_signing_alg.setter
+    def client_assertion_signing_alg(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "client_assertion_signing_alg", value)
+
+    @_builtins.property
     @pulumi.getter(name="clientId")
     def client_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -482,6 +849,36 @@ class _McpServerState:
     @client_id.setter
     def client_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "client_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="clientPrivateKeyId")
+    def client_private_key_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "client_private_key_id")
+
+    @client_private_key_id.setter
+    def client_private_key_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "client_private_key_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="clientPrivateKeyWo")
+    def client_private_key_wo(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        """
+        return pulumi.get(self, "client_private_key_wo")
+
+    @client_private_key_wo.setter
+    def client_private_key_wo(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "client_private_key_wo", value)
+
+    @_builtins.property
+    @pulumi.getter(name="clientPrivateKeyWoVersion")
+    def client_private_key_wo_version(self) -> pulumi.Input[Optional[_builtins.int]]:
+        return pulumi.get(self, "client_private_key_wo_version")
+
+    @client_private_key_wo_version.setter
+    def client_private_key_wo_version(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "client_private_key_wo_version", value)
 
     @_builtins.property
     @pulumi.getter(name="clientSecretWo")
@@ -581,6 +978,72 @@ class _McpServerState:
         pulumi.set(self, "health_check_error", value)
 
     @_builtins.property
+    @pulumi.getter(name="idJagResource")
+    def id_jag_resource(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "id_jag_resource")
+
+    @id_jag_resource.setter
+    def id_jag_resource(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "id_jag_resource", value)
+
+    @_builtins.property
+    @pulumi.getter(name="idJagResourceClientId")
+    def id_jag_resource_client_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "id_jag_resource_client_id")
+
+    @id_jag_resource_client_id.setter
+    def id_jag_resource_client_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "id_jag_resource_client_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="idJagResourceClientSecretWo")
+    def id_jag_resource_client_secret_wo(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        """
+        return pulumi.get(self, "id_jag_resource_client_secret_wo")
+
+    @id_jag_resource_client_secret_wo.setter
+    def id_jag_resource_client_secret_wo(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "id_jag_resource_client_secret_wo", value)
+
+    @_builtins.property
+    @pulumi.getter(name="idJagResourceClientSecretWoVersion")
+    def id_jag_resource_client_secret_wo_version(self) -> pulumi.Input[Optional[_builtins.int]]:
+        return pulumi.get(self, "id_jag_resource_client_secret_wo_version")
+
+    @id_jag_resource_client_secret_wo_version.setter
+    def id_jag_resource_client_secret_wo_version(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "id_jag_resource_client_secret_wo_version", value)
+
+    @_builtins.property
+    @pulumi.getter(name="idJagResourceTokenEndpoint")
+    def id_jag_resource_token_endpoint(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "id_jag_resource_token_endpoint")
+
+    @id_jag_resource_token_endpoint.setter
+    def id_jag_resource_token_endpoint(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "id_jag_resource_token_endpoint", value)
+
+    @_builtins.property
+    @pulumi.getter(name="idJagSubjectSource")
+    def id_jag_subject_source(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "id_jag_subject_source")
+
+    @id_jag_subject_source.setter
+    def id_jag_subject_source(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "id_jag_subject_source", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def issuer(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "issuer")
+
+    @issuer.setter
+    def issuer(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "issuer", value)
+
+    @_builtins.property
     @pulumi.getter(name="lastHealthCheck")
     def last_health_check(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -615,6 +1078,33 @@ class _McpServerState:
     @mcp_info.setter
     def mcp_info(self, value: pulumi.Input[Optional['McpServerMcpInfoArgs']]):
         pulumi.set(self, "mcp_info", value)
+
+    @_builtins.property
+    @pulumi.getter(name="oauth2Flow")
+    def oauth2_flow(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "oauth2_flow")
+
+    @oauth2_flow.setter
+    def oauth2_flow(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "oauth2_flow", value)
+
+    @_builtins.property
+    @pulumi.getter(name="registrationUrl")
+    def registration_url(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "registration_url")
+
+    @registration_url.setter
+    def registration_url(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "registration_url", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def scopes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        return pulumi.get(self, "scopes")
+
+    @scopes.setter
+    def scopes(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "scopes", value)
 
     @_builtins.property
     @pulumi.getter(name="serverId")
@@ -665,6 +1155,51 @@ class _McpServerState:
         pulumi.set(self, "status", value)
 
     @_builtins.property
+    @pulumi.getter(name="subjectTokenType")
+    def subject_token_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "subject_token_type")
+
+    @subject_token_type.setter
+    def subject_token_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "subject_token_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tokenEndpointAuthMethod")
+    def token_endpoint_auth_method(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "token_endpoint_auth_method")
+
+    @token_endpoint_auth_method.setter
+    def token_endpoint_auth_method(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "token_endpoint_auth_method", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tokenExchangeEndpoint")
+    def token_exchange_endpoint(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "token_exchange_endpoint")
+
+    @token_exchange_endpoint.setter
+    def token_exchange_endpoint(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "token_exchange_endpoint", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tokenExchangeProfile")
+    def token_exchange_profile(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "token_exchange_profile")
+
+    @token_exchange_profile.setter
+    def token_exchange_profile(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "token_exchange_profile", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tokenUrl")
+    def token_url(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "token_url")
+
+    @token_url.setter
+    def token_url(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "token_url", value)
+
+    @_builtins.property
     @pulumi.getter
     def transport(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -701,6 +1236,15 @@ class _McpServerState:
         pulumi.set(self, "updated_by", value)
 
     @_builtins.property
+    @pulumi.getter(name="upstreamResource")
+    def upstream_resource(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "upstream_resource")
+
+    @upstream_resource.setter
+    def upstream_resource(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "upstream_resource", value)
+
+    @_builtins.property
     @pulumi.getter
     def url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -721,20 +1265,42 @@ class McpServer(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  alias: pulumi.Input[Optional[_builtins.str]] = None,
                  args: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 audience: pulumi.Input[Optional[_builtins.str]] = None,
                  auth_type: pulumi.Input[Optional[_builtins.str]] = None,
                  auth_value_wo: pulumi.Input[Optional[_builtins.str]] = None,
                  auth_value_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
+                 authorization_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 client_assertion_signing_alg: pulumi.Input[Optional[_builtins.str]] = None,
                  client_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 client_private_key_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 client_private_key_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 client_private_key_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  client_secret_wo: pulumi.Input[Optional[_builtins.str]] = None,
                  client_secret_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  command: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  env: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 id_jag_resource: pulumi.Input[Optional[_builtins.str]] = None,
+                 id_jag_resource_client_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 id_jag_resource_client_secret_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 id_jag_resource_client_secret_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
+                 id_jag_resource_token_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
+                 id_jag_subject_source: pulumi.Input[Optional[_builtins.str]] = None,
+                 issuer: pulumi.Input[Optional[_builtins.str]] = None,
                  mcp_access_groups: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  mcp_info: pulumi.Input[Optional[Union['McpServerMcpInfoArgs', 'McpServerMcpInfoArgsDict', 'outputs.McpServerMcpInfo']]] = None,
+                 oauth2_flow: pulumi.Input[Optional[_builtins.str]] = None,
+                 registration_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 scopes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  server_name: pulumi.Input[Optional[_builtins.str]] = None,
                  spec_version: pulumi.Input[Optional[_builtins.str]] = None,
+                 subject_token_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 token_endpoint_auth_method: pulumi.Input[Optional[_builtins.str]] = None,
+                 token_exchange_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
+                 token_exchange_profile: pulumi.Input[Optional[_builtins.str]] = None,
+                 token_url: pulumi.Input[Optional[_builtins.str]] = None,
                  transport: pulumi.Input[Optional[_builtins.str]] = None,
+                 upstream_resource: pulumi.Input[Optional[_builtins.str]] = None,
                  url: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
@@ -878,6 +1444,9 @@ class McpServer(pulumi.CustomResource):
             url="https://mcp.example.com/mcp",
             transport="http",
             auth_type="oauth2",
+            oauth2_flow="client_credentials",
+            token_url="https://id.example.com/oauth/token",
+            scopes=["crm.read"],
             client_id=crm_client_id,
             client_secret_wo=crm_client_secret,
             client_secret_wo_version=1)
@@ -928,12 +1497,14 @@ class McpServer(pulumi.CustomResource):
                Write-only credential for api_key, bearer_token, basic and authorization auth types (the token or user:password). Sent to the proxy on every apply and never written to plan or state. Requires Terraform 1.11 or later. Bump auth_value_wo_version to push a new value.
         :param pulumi.Input[_builtins.int] auth_value_wo_version: Version of auth_value_wo. Change it whenever auth_value_wo changes to trigger an update.
         :param pulumi.Input[_builtins.str] client_id: OAuth 2.0 client id the proxy presents to the server's token endpoint (oauth2 auth types)
+        :param pulumi.Input[_builtins.str] client_private_key_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
         :param pulumi.Input[_builtins.str] client_secret_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Write-only OAuth 2.0 client secret paired with client_id. Sent to the proxy on every apply and never written to plan or state. Requires Terraform 1.11 or later. Bump client_secret_wo_version to push a new value.
         :param pulumi.Input[_builtins.int] client_secret_wo_version: Version of client_secret_wo. Change it whenever client_secret_wo changes to trigger an update.
         :param pulumi.Input[_builtins.str] command: Command to run for stdio transport
         :param pulumi.Input[_builtins.str] description: Description of the MCP server
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] env: Environment variables for the command (stdio transport)
+        :param pulumi.Input[_builtins.str] id_jag_resource_client_secret_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] mcp_access_groups: List of access groups for the MCP server
         :param pulumi.Input[Union['McpServerMcpInfoArgs', 'McpServerMcpInfoArgsDict', 'outputs.McpServerMcpInfo']] mcp_info: MCP server information and configuration
         :param pulumi.Input[_builtins.str] server_name: Name of the MCP server
@@ -1088,6 +1659,9 @@ class McpServer(pulumi.CustomResource):
             url="https://mcp.example.com/mcp",
             transport="http",
             auth_type="oauth2",
+            oauth2_flow="client_credentials",
+            token_url="https://id.example.com/oauth/token",
+            scopes=["crm.read"],
             client_id=crm_client_id,
             client_secret_wo=crm_client_secret,
             client_secret_wo_version=1)
@@ -1146,20 +1720,42 @@ class McpServer(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  alias: pulumi.Input[Optional[_builtins.str]] = None,
                  args: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 audience: pulumi.Input[Optional[_builtins.str]] = None,
                  auth_type: pulumi.Input[Optional[_builtins.str]] = None,
                  auth_value_wo: pulumi.Input[Optional[_builtins.str]] = None,
                  auth_value_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
+                 authorization_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 client_assertion_signing_alg: pulumi.Input[Optional[_builtins.str]] = None,
                  client_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 client_private_key_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 client_private_key_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 client_private_key_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  client_secret_wo: pulumi.Input[Optional[_builtins.str]] = None,
                  client_secret_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  command: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  env: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 id_jag_resource: pulumi.Input[Optional[_builtins.str]] = None,
+                 id_jag_resource_client_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 id_jag_resource_client_secret_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 id_jag_resource_client_secret_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
+                 id_jag_resource_token_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
+                 id_jag_subject_source: pulumi.Input[Optional[_builtins.str]] = None,
+                 issuer: pulumi.Input[Optional[_builtins.str]] = None,
                  mcp_access_groups: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  mcp_info: pulumi.Input[Optional[Union['McpServerMcpInfoArgs', 'McpServerMcpInfoArgsDict', 'outputs.McpServerMcpInfo']]] = None,
+                 oauth2_flow: pulumi.Input[Optional[_builtins.str]] = None,
+                 registration_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 scopes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  server_name: pulumi.Input[Optional[_builtins.str]] = None,
                  spec_version: pulumi.Input[Optional[_builtins.str]] = None,
+                 subject_token_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 token_endpoint_auth_method: pulumi.Input[Optional[_builtins.str]] = None,
+                 token_exchange_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
+                 token_exchange_profile: pulumi.Input[Optional[_builtins.str]] = None,
+                 token_url: pulumi.Input[Optional[_builtins.str]] = None,
                  transport: pulumi.Input[Optional[_builtins.str]] = None,
+                 upstream_resource: pulumi.Input[Optional[_builtins.str]] = None,
                  url: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
@@ -1172,24 +1768,46 @@ class McpServer(pulumi.CustomResource):
 
             __props__.__dict__["alias"] = alias
             __props__.__dict__["args"] = args
+            __props__.__dict__["audience"] = audience
             __props__.__dict__["auth_type"] = auth_type
             __props__.__dict__["auth_value_wo"] = None if auth_value_wo is None else pulumi.Output.secret(auth_value_wo)
             __props__.__dict__["auth_value_wo_version"] = auth_value_wo_version
+            __props__.__dict__["authorization_url"] = authorization_url
+            __props__.__dict__["client_assertion_signing_alg"] = client_assertion_signing_alg
             __props__.__dict__["client_id"] = client_id
+            __props__.__dict__["client_private_key_id"] = client_private_key_id
+            __props__.__dict__["client_private_key_wo"] = None if client_private_key_wo is None else pulumi.Output.secret(client_private_key_wo)
+            __props__.__dict__["client_private_key_wo_version"] = client_private_key_wo_version
             __props__.__dict__["client_secret_wo"] = None if client_secret_wo is None else pulumi.Output.secret(client_secret_wo)
             __props__.__dict__["client_secret_wo_version"] = client_secret_wo_version
             __props__.__dict__["command"] = command
             __props__.__dict__["description"] = description
             __props__.__dict__["env"] = None if env is None else pulumi.Output.secret(env)
+            __props__.__dict__["id_jag_resource"] = id_jag_resource
+            __props__.__dict__["id_jag_resource_client_id"] = id_jag_resource_client_id
+            __props__.__dict__["id_jag_resource_client_secret_wo"] = None if id_jag_resource_client_secret_wo is None else pulumi.Output.secret(id_jag_resource_client_secret_wo)
+            __props__.__dict__["id_jag_resource_client_secret_wo_version"] = id_jag_resource_client_secret_wo_version
+            __props__.__dict__["id_jag_resource_token_endpoint"] = id_jag_resource_token_endpoint
+            __props__.__dict__["id_jag_subject_source"] = id_jag_subject_source
+            __props__.__dict__["issuer"] = issuer
             __props__.__dict__["mcp_access_groups"] = mcp_access_groups
             __props__.__dict__["mcp_info"] = mcp_info
+            __props__.__dict__["oauth2_flow"] = oauth2_flow
+            __props__.__dict__["registration_url"] = registration_url
+            __props__.__dict__["scopes"] = scopes
             if server_name is None and not opts.urn:
                 raise TypeError("Missing required property 'server_name'")
             __props__.__dict__["server_name"] = server_name
             __props__.__dict__["spec_version"] = spec_version
+            __props__.__dict__["subject_token_type"] = subject_token_type
+            __props__.__dict__["token_endpoint_auth_method"] = token_endpoint_auth_method
+            __props__.__dict__["token_exchange_endpoint"] = token_exchange_endpoint
+            __props__.__dict__["token_exchange_profile"] = token_exchange_profile
+            __props__.__dict__["token_url"] = token_url
             if transport is None and not opts.urn:
                 raise TypeError("Missing required property 'transport'")
             __props__.__dict__["transport"] = transport
+            __props__.__dict__["upstream_resource"] = upstream_resource
             if url is None and not opts.urn:
                 raise TypeError("Missing required property 'url'")
             __props__.__dict__["url"] = url
@@ -1201,7 +1819,7 @@ class McpServer(pulumi.CustomResource):
             __props__.__dict__["status"] = None
             __props__.__dict__["updated_at"] = None
             __props__.__dict__["updated_by"] = None
-        secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["authValueWo", "clientSecretWo", "env"])
+        secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["authValueWo", "clientPrivateKeyWo", "clientSecretWo", "env", "idJagResourceClientSecretWo"])
         opts = pulumi.ResourceOptions.merge(opts, secret_opts)
         super(McpServer, __self__).__init__(
             'litellm:index/mcpServer:McpServer',
@@ -1215,10 +1833,16 @@ class McpServer(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             alias: pulumi.Input[Optional[_builtins.str]] = None,
             args: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            audience: pulumi.Input[Optional[_builtins.str]] = None,
             auth_type: pulumi.Input[Optional[_builtins.str]] = None,
             auth_value_wo: pulumi.Input[Optional[_builtins.str]] = None,
             auth_value_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
+            authorization_url: pulumi.Input[Optional[_builtins.str]] = None,
+            client_assertion_signing_alg: pulumi.Input[Optional[_builtins.str]] = None,
             client_id: pulumi.Input[Optional[_builtins.str]] = None,
+            client_private_key_id: pulumi.Input[Optional[_builtins.str]] = None,
+            client_private_key_wo: pulumi.Input[Optional[_builtins.str]] = None,
+            client_private_key_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
             client_secret_wo: pulumi.Input[Optional[_builtins.str]] = None,
             client_secret_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
             command: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1227,16 +1851,32 @@ class McpServer(pulumi.CustomResource):
             description: pulumi.Input[Optional[_builtins.str]] = None,
             env: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             health_check_error: pulumi.Input[Optional[_builtins.str]] = None,
+            id_jag_resource: pulumi.Input[Optional[_builtins.str]] = None,
+            id_jag_resource_client_id: pulumi.Input[Optional[_builtins.str]] = None,
+            id_jag_resource_client_secret_wo: pulumi.Input[Optional[_builtins.str]] = None,
+            id_jag_resource_client_secret_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
+            id_jag_resource_token_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
+            id_jag_subject_source: pulumi.Input[Optional[_builtins.str]] = None,
+            issuer: pulumi.Input[Optional[_builtins.str]] = None,
             last_health_check: pulumi.Input[Optional[_builtins.str]] = None,
             mcp_access_groups: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             mcp_info: pulumi.Input[Optional[Union['McpServerMcpInfoArgs', 'McpServerMcpInfoArgsDict', 'outputs.McpServerMcpInfo']]] = None,
+            oauth2_flow: pulumi.Input[Optional[_builtins.str]] = None,
+            registration_url: pulumi.Input[Optional[_builtins.str]] = None,
+            scopes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             server_id: pulumi.Input[Optional[_builtins.str]] = None,
             server_name: pulumi.Input[Optional[_builtins.str]] = None,
             spec_version: pulumi.Input[Optional[_builtins.str]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
+            subject_token_type: pulumi.Input[Optional[_builtins.str]] = None,
+            token_endpoint_auth_method: pulumi.Input[Optional[_builtins.str]] = None,
+            token_exchange_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
+            token_exchange_profile: pulumi.Input[Optional[_builtins.str]] = None,
+            token_url: pulumi.Input[Optional[_builtins.str]] = None,
             transport: pulumi.Input[Optional[_builtins.str]] = None,
             updated_at: pulumi.Input[Optional[_builtins.str]] = None,
             updated_by: pulumi.Input[Optional[_builtins.str]] = None,
+            upstream_resource: pulumi.Input[Optional[_builtins.str]] = None,
             url: pulumi.Input[Optional[_builtins.str]] = None) -> 'McpServer':
         """
         Get an existing McpServer resource's state with the given name, id, and optional extra
@@ -1252,6 +1892,7 @@ class McpServer(pulumi.CustomResource):
                Write-only credential for api_key, bearer_token, basic and authorization auth types (the token or user:password). Sent to the proxy on every apply and never written to plan or state. Requires Terraform 1.11 or later. Bump auth_value_wo_version to push a new value.
         :param pulumi.Input[_builtins.int] auth_value_wo_version: Version of auth_value_wo. Change it whenever auth_value_wo changes to trigger an update.
         :param pulumi.Input[_builtins.str] client_id: OAuth 2.0 client id the proxy presents to the server's token endpoint (oauth2 auth types)
+        :param pulumi.Input[_builtins.str] client_private_key_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
         :param pulumi.Input[_builtins.str] client_secret_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Write-only OAuth 2.0 client secret paired with client_id. Sent to the proxy on every apply and never written to plan or state. Requires Terraform 1.11 or later. Bump client_secret_wo_version to push a new value.
         :param pulumi.Input[_builtins.int] client_secret_wo_version: Version of client_secret_wo. Change it whenever client_secret_wo changes to trigger an update.
@@ -1261,6 +1902,7 @@ class McpServer(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] description: Description of the MCP server
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] env: Environment variables for the command (stdio transport)
         :param pulumi.Input[_builtins.str] health_check_error: Error message from the last health check, if any.
+        :param pulumi.Input[_builtins.str] id_jag_resource_client_secret_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
         :param pulumi.Input[_builtins.str] last_health_check: Timestamp of the last health check.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] mcp_access_groups: List of access groups for the MCP server
         :param pulumi.Input[Union['McpServerMcpInfoArgs', 'McpServerMcpInfoArgsDict', 'outputs.McpServerMcpInfo']] mcp_info: MCP server information and configuration
@@ -1279,10 +1921,16 @@ class McpServer(pulumi.CustomResource):
 
         __props__.__dict__["alias"] = alias
         __props__.__dict__["args"] = args
+        __props__.__dict__["audience"] = audience
         __props__.__dict__["auth_type"] = auth_type
         __props__.__dict__["auth_value_wo"] = auth_value_wo
         __props__.__dict__["auth_value_wo_version"] = auth_value_wo_version
+        __props__.__dict__["authorization_url"] = authorization_url
+        __props__.__dict__["client_assertion_signing_alg"] = client_assertion_signing_alg
         __props__.__dict__["client_id"] = client_id
+        __props__.__dict__["client_private_key_id"] = client_private_key_id
+        __props__.__dict__["client_private_key_wo"] = client_private_key_wo
+        __props__.__dict__["client_private_key_wo_version"] = client_private_key_wo_version
         __props__.__dict__["client_secret_wo"] = client_secret_wo
         __props__.__dict__["client_secret_wo_version"] = client_secret_wo_version
         __props__.__dict__["command"] = command
@@ -1291,16 +1939,32 @@ class McpServer(pulumi.CustomResource):
         __props__.__dict__["description"] = description
         __props__.__dict__["env"] = env
         __props__.__dict__["health_check_error"] = health_check_error
+        __props__.__dict__["id_jag_resource"] = id_jag_resource
+        __props__.__dict__["id_jag_resource_client_id"] = id_jag_resource_client_id
+        __props__.__dict__["id_jag_resource_client_secret_wo"] = id_jag_resource_client_secret_wo
+        __props__.__dict__["id_jag_resource_client_secret_wo_version"] = id_jag_resource_client_secret_wo_version
+        __props__.__dict__["id_jag_resource_token_endpoint"] = id_jag_resource_token_endpoint
+        __props__.__dict__["id_jag_subject_source"] = id_jag_subject_source
+        __props__.__dict__["issuer"] = issuer
         __props__.__dict__["last_health_check"] = last_health_check
         __props__.__dict__["mcp_access_groups"] = mcp_access_groups
         __props__.__dict__["mcp_info"] = mcp_info
+        __props__.__dict__["oauth2_flow"] = oauth2_flow
+        __props__.__dict__["registration_url"] = registration_url
+        __props__.__dict__["scopes"] = scopes
         __props__.__dict__["server_id"] = server_id
         __props__.__dict__["server_name"] = server_name
         __props__.__dict__["spec_version"] = spec_version
         __props__.__dict__["status"] = status
+        __props__.__dict__["subject_token_type"] = subject_token_type
+        __props__.__dict__["token_endpoint_auth_method"] = token_endpoint_auth_method
+        __props__.__dict__["token_exchange_endpoint"] = token_exchange_endpoint
+        __props__.__dict__["token_exchange_profile"] = token_exchange_profile
+        __props__.__dict__["token_url"] = token_url
         __props__.__dict__["transport"] = transport
         __props__.__dict__["updated_at"] = updated_at
         __props__.__dict__["updated_by"] = updated_by
+        __props__.__dict__["upstream_resource"] = upstream_resource
         __props__.__dict__["url"] = url
         return McpServer(resource_name, opts=opts, __props__=__props__)
 
@@ -1309,10 +1973,16 @@ class McpServer(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             alias: pulumi.Input[Optional[_builtins.str]] = None,
             args: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            audience: pulumi.Input[Optional[_builtins.str]] = None,
             auth_type: pulumi.Input[Optional[_builtins.str]] = None,
             auth_value_wo: pulumi.Input[Optional[_builtins.str]] = None,
             auth_value_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
+            authorization_url: pulumi.Input[Optional[_builtins.str]] = None,
+            client_assertion_signing_alg: pulumi.Input[Optional[_builtins.str]] = None,
             client_id: pulumi.Input[Optional[_builtins.str]] = None,
+            client_private_key_id: pulumi.Input[Optional[_builtins.str]] = None,
+            client_private_key_wo: pulumi.Input[Optional[_builtins.str]] = None,
+            client_private_key_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
             client_secret_wo: pulumi.Input[Optional[_builtins.str]] = None,
             client_secret_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
             command: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1321,24 +1991,46 @@ class McpServer(pulumi.CustomResource):
             description: pulumi.Input[Optional[_builtins.str]] = None,
             env: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             health_check_error: pulumi.Input[Optional[_builtins.str]] = None,
+            id_jag_resource: pulumi.Input[Optional[_builtins.str]] = None,
+            id_jag_resource_client_id: pulumi.Input[Optional[_builtins.str]] = None,
+            id_jag_resource_client_secret_wo: pulumi.Input[Optional[_builtins.str]] = None,
+            id_jag_resource_client_secret_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
+            id_jag_resource_token_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
+            id_jag_subject_source: pulumi.Input[Optional[_builtins.str]] = None,
+            issuer: pulumi.Input[Optional[_builtins.str]] = None,
             last_health_check: pulumi.Input[Optional[_builtins.str]] = None,
             mcp_access_groups: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             mcp_info: pulumi.Input[Optional[Union['McpServerMcpInfoArgs', 'McpServerMcpInfoArgsDict', 'outputs.McpServerMcpInfo']]] = None,
+            oauth2_flow: pulumi.Input[Optional[_builtins.str]] = None,
+            registration_url: pulumi.Input[Optional[_builtins.str]] = None,
+            scopes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             server_id: pulumi.Input[Optional[_builtins.str]] = None,
             server_name: pulumi.Input[Optional[_builtins.str]] = None,
             spec_version: pulumi.Input[Optional[_builtins.str]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
+            subject_token_type: pulumi.Input[Optional[_builtins.str]] = None,
+            token_endpoint_auth_method: pulumi.Input[Optional[_builtins.str]] = None,
+            token_exchange_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
+            token_exchange_profile: pulumi.Input[Optional[_builtins.str]] = None,
+            token_url: pulumi.Input[Optional[_builtins.str]] = None,
             transport: pulumi.Input[Optional[_builtins.str]] = None,
             updated_at: pulumi.Input[Optional[_builtins.str]] = None,
             updated_by: pulumi.Input[Optional[_builtins.str]] = None,
+            upstream_resource: pulumi.Input[Optional[_builtins.str]] = None,
             url: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["alias"] = alias
         __props__["args"] = args
+        __props__["audience"] = audience
         __props__["authType"] = auth_type
         __props__["authValueWo"] = auth_value_wo
         __props__["authValueWoVersion"] = auth_value_wo_version
+        __props__["authorizationUrl"] = authorization_url
+        __props__["clientAssertionSigningAlg"] = client_assertion_signing_alg
         __props__["clientId"] = client_id
+        __props__["clientPrivateKeyId"] = client_private_key_id
+        __props__["clientPrivateKeyWo"] = client_private_key_wo
+        __props__["clientPrivateKeyWoVersion"] = client_private_key_wo_version
         __props__["clientSecretWo"] = client_secret_wo
         __props__["clientSecretWoVersion"] = client_secret_wo_version
         __props__["command"] = command
@@ -1347,16 +2039,32 @@ class McpServer(pulumi.CustomResource):
         __props__["description"] = description
         __props__["env"] = env
         __props__["healthCheckError"] = health_check_error
+        __props__["idJagResource"] = id_jag_resource
+        __props__["idJagResourceClientId"] = id_jag_resource_client_id
+        __props__["idJagResourceClientSecretWo"] = id_jag_resource_client_secret_wo
+        __props__["idJagResourceClientSecretWoVersion"] = id_jag_resource_client_secret_wo_version
+        __props__["idJagResourceTokenEndpoint"] = id_jag_resource_token_endpoint
+        __props__["idJagSubjectSource"] = id_jag_subject_source
+        __props__["issuer"] = issuer
         __props__["lastHealthCheck"] = last_health_check
         __props__["mcpAccessGroups"] = mcp_access_groups
         __props__["mcpInfo"] = mcp_info
+        __props__["oauth2Flow"] = oauth2_flow
+        __props__["registrationUrl"] = registration_url
+        __props__["scopes"] = scopes
         __props__["serverId"] = server_id
         __props__["serverName"] = server_name
         __props__["specVersion"] = spec_version
         __props__["status"] = status
+        __props__["subjectTokenType"] = subject_token_type
+        __props__["tokenEndpointAuthMethod"] = token_endpoint_auth_method
+        __props__["tokenExchangeEndpoint"] = token_exchange_endpoint
+        __props__["tokenExchangeProfile"] = token_exchange_profile
+        __props__["tokenUrl"] = token_url
         __props__["transport"] = transport
         __props__["updatedAt"] = updated_at
         __props__["updatedBy"] = updated_by
+        __props__["upstreamResource"] = upstream_resource
         __props__["url"] = url
         return pulumi.runtime.exists_resource(None, 'litellm:index/mcpServer:McpServer', id, __props__, opts or pulumi.ResourceOptions())
 
@@ -1375,6 +2083,11 @@ class McpServer(pulumi.CustomResource):
         Arguments for the command (stdio transport)
         """
         return pulumi.get(self, "args")
+
+    @_builtins.property
+    @pulumi.getter
+    def audience(self) -> pulumi.Output[_builtins.str]:
+        return pulumi.get(self, "audience")
 
     @_builtins.property
     @pulumi.getter(name="authType")
@@ -1402,12 +2115,40 @@ class McpServer(pulumi.CustomResource):
         return pulumi.get(self, "auth_value_wo_version")
 
     @_builtins.property
+    @pulumi.getter(name="authorizationUrl")
+    def authorization_url(self) -> pulumi.Output[_builtins.str]:
+        return pulumi.get(self, "authorization_url")
+
+    @_builtins.property
+    @pulumi.getter(name="clientAssertionSigningAlg")
+    def client_assertion_signing_alg(self) -> pulumi.Output[Optional[_builtins.str]]:
+        return pulumi.get(self, "client_assertion_signing_alg")
+
+    @_builtins.property
     @pulumi.getter(name="clientId")
     def client_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         OAuth 2.0 client id the proxy presents to the server's token endpoint (oauth2 auth types)
         """
         return pulumi.get(self, "client_id")
+
+    @_builtins.property
+    @pulumi.getter(name="clientPrivateKeyId")
+    def client_private_key_id(self) -> pulumi.Output[Optional[_builtins.str]]:
+        return pulumi.get(self, "client_private_key_id")
+
+    @_builtins.property
+    @pulumi.getter(name="clientPrivateKeyWo")
+    def client_private_key_wo(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        """
+        return pulumi.get(self, "client_private_key_wo")
+
+    @_builtins.property
+    @pulumi.getter(name="clientPrivateKeyWoVersion")
+    def client_private_key_wo_version(self) -> pulumi.Output[Optional[_builtins.int]]:
+        return pulumi.get(self, "client_private_key_wo_version")
 
     @_builtins.property
     @pulumi.getter(name="clientSecretWo")
@@ -1475,6 +2216,44 @@ class McpServer(pulumi.CustomResource):
         return pulumi.get(self, "health_check_error")
 
     @_builtins.property
+    @pulumi.getter(name="idJagResource")
+    def id_jag_resource(self) -> pulumi.Output[Optional[_builtins.str]]:
+        return pulumi.get(self, "id_jag_resource")
+
+    @_builtins.property
+    @pulumi.getter(name="idJagResourceClientId")
+    def id_jag_resource_client_id(self) -> pulumi.Output[Optional[_builtins.str]]:
+        return pulumi.get(self, "id_jag_resource_client_id")
+
+    @_builtins.property
+    @pulumi.getter(name="idJagResourceClientSecretWo")
+    def id_jag_resource_client_secret_wo(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        """
+        return pulumi.get(self, "id_jag_resource_client_secret_wo")
+
+    @_builtins.property
+    @pulumi.getter(name="idJagResourceClientSecretWoVersion")
+    def id_jag_resource_client_secret_wo_version(self) -> pulumi.Output[Optional[_builtins.int]]:
+        return pulumi.get(self, "id_jag_resource_client_secret_wo_version")
+
+    @_builtins.property
+    @pulumi.getter(name="idJagResourceTokenEndpoint")
+    def id_jag_resource_token_endpoint(self) -> pulumi.Output[Optional[_builtins.str]]:
+        return pulumi.get(self, "id_jag_resource_token_endpoint")
+
+    @_builtins.property
+    @pulumi.getter(name="idJagSubjectSource")
+    def id_jag_subject_source(self) -> pulumi.Output[Optional[_builtins.str]]:
+        return pulumi.get(self, "id_jag_subject_source")
+
+    @_builtins.property
+    @pulumi.getter
+    def issuer(self) -> pulumi.Output[_builtins.str]:
+        return pulumi.get(self, "issuer")
+
+    @_builtins.property
     @pulumi.getter(name="lastHealthCheck")
     def last_health_check(self) -> pulumi.Output[_builtins.str]:
         """
@@ -1497,6 +2276,21 @@ class McpServer(pulumi.CustomResource):
         MCP server information and configuration
         """
         return pulumi.get(self, "mcp_info")
+
+    @_builtins.property
+    @pulumi.getter(name="oauth2Flow")
+    def oauth2_flow(self) -> pulumi.Output[_builtins.str]:
+        return pulumi.get(self, "oauth2_flow")
+
+    @_builtins.property
+    @pulumi.getter(name="registrationUrl")
+    def registration_url(self) -> pulumi.Output[_builtins.str]:
+        return pulumi.get(self, "registration_url")
+
+    @_builtins.property
+    @pulumi.getter
+    def scopes(self) -> pulumi.Output[Sequence[_builtins.str]]:
+        return pulumi.get(self, "scopes")
 
     @_builtins.property
     @pulumi.getter(name="serverId")
@@ -1531,6 +2325,31 @@ class McpServer(pulumi.CustomResource):
         return pulumi.get(self, "status")
 
     @_builtins.property
+    @pulumi.getter(name="subjectTokenType")
+    def subject_token_type(self) -> pulumi.Output[_builtins.str]:
+        return pulumi.get(self, "subject_token_type")
+
+    @_builtins.property
+    @pulumi.getter(name="tokenEndpointAuthMethod")
+    def token_endpoint_auth_method(self) -> pulumi.Output[Optional[_builtins.str]]:
+        return pulumi.get(self, "token_endpoint_auth_method")
+
+    @_builtins.property
+    @pulumi.getter(name="tokenExchangeEndpoint")
+    def token_exchange_endpoint(self) -> pulumi.Output[_builtins.str]:
+        return pulumi.get(self, "token_exchange_endpoint")
+
+    @_builtins.property
+    @pulumi.getter(name="tokenExchangeProfile")
+    def token_exchange_profile(self) -> pulumi.Output[_builtins.str]:
+        return pulumi.get(self, "token_exchange_profile")
+
+    @_builtins.property
+    @pulumi.getter(name="tokenUrl")
+    def token_url(self) -> pulumi.Output[_builtins.str]:
+        return pulumi.get(self, "token_url")
+
+    @_builtins.property
     @pulumi.getter
     def transport(self) -> pulumi.Output[_builtins.str]:
         """
@@ -1553,6 +2372,11 @@ class McpServer(pulumi.CustomResource):
         User who last updated the server.
         """
         return pulumi.get(self, "updated_by")
+
+    @_builtins.property
+    @pulumi.getter(name="upstreamResource")
+    def upstream_resource(self) -> pulumi.Output[_builtins.str]:
+        return pulumi.get(self, "upstream_resource")
 
     @_builtins.property
     @pulumi.getter

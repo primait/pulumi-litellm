@@ -98,6 +98,56 @@ import (
 //
 // ```
 //
+// ## Logging callbacks
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"encoding/json"
+//
+//	"github.com/primait/pulumi-litellm/sdk/go/litellm"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			tmpJSON0, err := json.Marshal(map[string]interface{}{
+//				"langfuse_public_key": langfusePublicKey,
+//				"langfuse_secret_key": langfuseSecretKey,
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			json0 := string(tmpJSON0)
+//			_, err = litellm.NewKey(ctx, "example", &litellm.KeyArgs{
+//				LoggingCallbacks: litellm.KeyLoggingCallbackArray{
+//					&litellm.KeyLoggingCallbackArgs{
+//						CallbackName:          pulumi.String("langfuse"),
+//						CallbackType:          pulumi.String("success_and_failure"),
+//						CallbackVarsWo:        pulumi.String(json0),
+//						CallbackVarsWoVersion: pulumi.Int(1),
+//					},
+//				},
+//				KeyAlias: pulumi.String("logging-example"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// Set `callbackName` to the proxy callback name. `callbackType` accepts `success`, `failure`, or `successAndFailure` (the default). `callbackVarsWo` is a write-only JSON object with string values. Use `jsonencode({})` for callbacks without variables. Terraform does not save the value in plans or state. Bump `callbackVarsWoVersion` when the values change, since Terraform cannot detect changes to the variables themselves. Use sensitive, ephemeral Terraform variables for secret inputs rather than hardcoding values.
+//
+// Terraform manages only the key callbacks you declare, matching them by name and type. Refresh does not add other callbacks to the managed blocks, and rotating or removing managed callbacks leaves the others on the key. If you remove every block, Terraform removes only the callbacks it managed. The key can inherit team logging again only when no key callbacks remain.
+//
+// To migrate, remove `metadata.logging` from your configuration and declare the blocks instead. If you previously stored secret values in metadata, rotate them and review access to old plans, state, and logs.
+//
 // ## State Management
 //
 // Recent updates have improved how the Key resource manages its state. The provider now ensures that all non-zero and non-empty values are correctly persisted in the Terraform state file. This means that any value you set will be accurately reflected in your state, preventing unnecessary updates and ensuring consistency between your configuration and the actual resource state.
@@ -143,6 +193,8 @@ type Key struct {
 	KeyAlias pulumi.StringPtrOutput `pulumi:"keyAlias"`
 	// Type of key that determines its default allowed routes. Changing it creates a new key
 	KeyType pulumi.StringOutput `pulumi:"keyType"`
+	// Logging callback managed by Terraform. Requires Terraform 1.11 or later.
+	LoggingCallbacks KeyLoggingCallbackArrayOutput `pulumi:"loggingCallbacks"`
 	// Maximum budget for this key. This sets an upper limit on the total spend allowed for this key.
 	MaxBudget pulumi.Float64Output `pulumi:"maxBudget"`
 	// Maximum number of parallel requests allowed for this key. This helps in controlling concurrent usage.
@@ -169,7 +221,7 @@ type Key struct {
 	RpmLimit pulumi.IntOutput `pulumi:"rpmLimit"`
 	// How the RPM limit is enforced. One of `guaranteedThroughput`, `bestEffortThroughput` or `dynamic`.
 	RpmLimitType pulumi.StringPtrOutput `pulumi:"rpmLimitType"`
-	// Map of every metadata entry the proxy stores for this key, including entries not declared in `metadata`, so drift on them is visible on refresh. Entries already exposed as their own attributes (`modelRpmLimit`, `modelTpmLimit`, `tags`, `guardrails`, `enforcedParams`, `allowedPassthroughRoutes`, `rpmLimitType`, `tpmLimitType`, `prompts`) are omitted and non-string values are JSON encoded. Terraform never writes it; `metadata` still tracks only the entries declared in the configuration.
+	// Read-only map of metadata stored by the proxy, including entries not declared in `metadata`. Entries already exposed as their own attributes are omitted and non-string values are JSON encoded. Callback variable values and legacy string-valued callback configurations are omitted.
 	ServerMetadata pulumi.StringMapOutput `pulumi:"serverMetadata"`
 	// Soft budget limit for this key. This can be used to set a warning threshold before reaching the `maxBudget`.
 	SoftBudget pulumi.Float64Output `pulumi:"softBudget"`
@@ -254,6 +306,8 @@ type keyState struct {
 	KeyAlias *string `pulumi:"keyAlias"`
 	// Type of key that determines its default allowed routes. Changing it creates a new key
 	KeyType *string `pulumi:"keyType"`
+	// Logging callback managed by Terraform. Requires Terraform 1.11 or later.
+	LoggingCallbacks []KeyLoggingCallback `pulumi:"loggingCallbacks"`
 	// Maximum budget for this key. This sets an upper limit on the total spend allowed for this key.
 	MaxBudget *float64 `pulumi:"maxBudget"`
 	// Maximum number of parallel requests allowed for this key. This helps in controlling concurrent usage.
@@ -280,7 +334,7 @@ type keyState struct {
 	RpmLimit *int `pulumi:"rpmLimit"`
 	// How the RPM limit is enforced. One of `guaranteedThroughput`, `bestEffortThroughput` or `dynamic`.
 	RpmLimitType *string `pulumi:"rpmLimitType"`
-	// Map of every metadata entry the proxy stores for this key, including entries not declared in `metadata`, so drift on them is visible on refresh. Entries already exposed as their own attributes (`modelRpmLimit`, `modelTpmLimit`, `tags`, `guardrails`, `enforcedParams`, `allowedPassthroughRoutes`, `rpmLimitType`, `tpmLimitType`, `prompts`) are omitted and non-string values are JSON encoded. Terraform never writes it; `metadata` still tracks only the entries declared in the configuration.
+	// Read-only map of metadata stored by the proxy, including entries not declared in `metadata`. Entries already exposed as their own attributes are omitted and non-string values are JSON encoded. Callback variable values and legacy string-valued callback configurations are omitted.
 	ServerMetadata map[string]string `pulumi:"serverMetadata"`
 	// Soft budget limit for this key. This can be used to set a warning threshold before reaching the `maxBudget`.
 	SoftBudget *float64 `pulumi:"softBudget"`
@@ -329,6 +383,8 @@ type KeyState struct {
 	KeyAlias pulumi.StringPtrInput
 	// Type of key that determines its default allowed routes. Changing it creates a new key
 	KeyType pulumi.StringPtrInput
+	// Logging callback managed by Terraform. Requires Terraform 1.11 or later.
+	LoggingCallbacks KeyLoggingCallbackArrayInput
 	// Maximum budget for this key. This sets an upper limit on the total spend allowed for this key.
 	MaxBudget pulumi.Float64PtrInput
 	// Maximum number of parallel requests allowed for this key. This helps in controlling concurrent usage.
@@ -355,7 +411,7 @@ type KeyState struct {
 	RpmLimit pulumi.IntPtrInput
 	// How the RPM limit is enforced. One of `guaranteedThroughput`, `bestEffortThroughput` or `dynamic`.
 	RpmLimitType pulumi.StringPtrInput
-	// Map of every metadata entry the proxy stores for this key, including entries not declared in `metadata`, so drift on them is visible on refresh. Entries already exposed as their own attributes (`modelRpmLimit`, `modelTpmLimit`, `tags`, `guardrails`, `enforcedParams`, `allowedPassthroughRoutes`, `rpmLimitType`, `tpmLimitType`, `prompts`) are omitted and non-string values are JSON encoded. Terraform never writes it; `metadata` still tracks only the entries declared in the configuration.
+	// Read-only map of metadata stored by the proxy, including entries not declared in `metadata`. Entries already exposed as their own attributes are omitted and non-string values are JSON encoded. Callback variable values and legacy string-valued callback configurations are omitted.
 	ServerMetadata pulumi.StringMapInput
 	// Soft budget limit for this key. This can be used to set a warning threshold before reaching the `maxBudget`.
 	SoftBudget pulumi.Float64PtrInput
@@ -414,6 +470,8 @@ type keyArgs struct {
 	KeyAlias *string `pulumi:"keyAlias"`
 	// Type of key that determines its default allowed routes. Changing it creates a new key
 	KeyType *string `pulumi:"keyType"`
+	// Logging callback managed by Terraform. Requires Terraform 1.11 or later.
+	LoggingCallbacks []KeyLoggingCallback `pulumi:"loggingCallbacks"`
 	// Maximum budget for this key. This sets an upper limit on the total spend allowed for this key.
 	MaxBudget *float64 `pulumi:"maxBudget"`
 	// Maximum number of parallel requests allowed for this key. This helps in controlling concurrent usage.
@@ -485,6 +543,8 @@ type KeyArgs struct {
 	KeyAlias pulumi.StringPtrInput
 	// Type of key that determines its default allowed routes. Changing it creates a new key
 	KeyType pulumi.StringPtrInput
+	// Logging callback managed by Terraform. Requires Terraform 1.11 or later.
+	LoggingCallbacks KeyLoggingCallbackArrayInput
 	// Maximum budget for this key. This sets an upper limit on the total spend allowed for this key.
 	MaxBudget pulumi.Float64PtrInput
 	// Maximum number of parallel requests allowed for this key. This helps in controlling concurrent usage.
@@ -683,6 +743,11 @@ func (o KeyOutput) KeyType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Key) pulumi.StringOutput { return v.KeyType }).(pulumi.StringOutput)
 }
 
+// Logging callback managed by Terraform. Requires Terraform 1.11 or later.
+func (o KeyOutput) LoggingCallbacks() KeyLoggingCallbackArrayOutput {
+	return o.ApplyT(func(v *Key) KeyLoggingCallbackArrayOutput { return v.LoggingCallbacks }).(KeyLoggingCallbackArrayOutput)
+}
+
 // Maximum budget for this key. This sets an upper limit on the total spend allowed for this key.
 func (o KeyOutput) MaxBudget() pulumi.Float64Output {
 	return o.ApplyT(func(v *Key) pulumi.Float64Output { return v.MaxBudget }).(pulumi.Float64Output)
@@ -748,7 +813,7 @@ func (o KeyOutput) RpmLimitType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Key) pulumi.StringPtrOutput { return v.RpmLimitType }).(pulumi.StringPtrOutput)
 }
 
-// Map of every metadata entry the proxy stores for this key, including entries not declared in `metadata`, so drift on them is visible on refresh. Entries already exposed as their own attributes (`modelRpmLimit`, `modelTpmLimit`, `tags`, `guardrails`, `enforcedParams`, `allowedPassthroughRoutes`, `rpmLimitType`, `tpmLimitType`, `prompts`) are omitted and non-string values are JSON encoded. Terraform never writes it; `metadata` still tracks only the entries declared in the configuration.
+// Read-only map of metadata stored by the proxy, including entries not declared in `metadata`. Entries already exposed as their own attributes are omitted and non-string values are JSON encoded. Callback variable values and legacy string-valued callback configurations are omitted.
 func (o KeyOutput) ServerMetadata() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *Key) pulumi.StringMapOutput { return v.ServerMetadata }).(pulumi.StringMapOutput)
 }

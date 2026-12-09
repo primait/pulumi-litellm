@@ -2,6 +2,8 @@
 // *** Do not edit by hand unless you're certain you know what you are doing! ***
 
 import * as pulumi from "@pulumi/pulumi";
+import * as inputs from "./types/input";
+import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
 /**
@@ -69,6 +71,32 @@ import * as utilities from "./utilities";
  *     ],
  * });
  * ```
+ *
+ * ## Logging callbacks
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as litellm from "@pulumi/litellm";
+ *
+ * const example = new litellm.Key("example", {
+ *     loggingCallbacks: [{
+ *         callbackName: "langfuse",
+ *         callbackType: "success_and_failure",
+ *         callbackVarsWo: JSON.stringify({
+ *             langfuse_public_key: langfusePublicKey,
+ *             langfuse_secret_key: langfuseSecretKey,
+ *         }),
+ *         callbackVarsWoVersion: 1,
+ *     }],
+ *     keyAlias: "logging-example",
+ * });
+ * ```
+ *
+ * Set `callbackName` to the proxy callback name. `callbackType` accepts `success`, `failure`, or `successAndFailure` (the default). `callbackVarsWo` is a write-only JSON object with string values. Use `jsonencode({})` for callbacks without variables. Terraform does not save the value in plans or state. Bump `callbackVarsWoVersion` when the values change, since Terraform cannot detect changes to the variables themselves. Use sensitive, ephemeral Terraform variables for secret inputs rather than hardcoding values.
+ *
+ * Terraform manages only the key callbacks you declare, matching them by name and type. Refresh does not add other callbacks to the managed blocks, and rotating or removing managed callbacks leaves the others on the key. If you remove every block, Terraform removes only the callbacks it managed. The key can inherit team logging again only when no key callbacks remain.
+ *
+ * To migrate, remove `metadata.logging` from your configuration and declare the blocks instead. If you previously stored secret values in metadata, rotate them and review access to old plans, state, and logs.
  *
  * ## State Management
  *
@@ -181,6 +209,10 @@ export class Key extends pulumi.CustomResource {
      */
     declare public readonly keyType: pulumi.Output<string>;
     /**
+     * Logging callback managed by Terraform. Requires Terraform 1.11 or later.
+     */
+    declare public readonly loggingCallbacks: pulumi.Output<outputs.KeyLoggingCallback[] | undefined>;
+    /**
      * Maximum budget for this key. This sets an upper limit on the total spend allowed for this key.
      */
     declare public readonly maxBudget: pulumi.Output<number>;
@@ -233,7 +265,7 @@ export class Key extends pulumi.CustomResource {
      */
     declare public readonly rpmLimitType: pulumi.Output<string | undefined>;
     /**
-     * Map of every metadata entry the proxy stores for this key, including entries not declared in `metadata`, so drift on them is visible on refresh. Entries already exposed as their own attributes (`modelRpmLimit`, `modelTpmLimit`, `tags`, `guardrails`, `enforcedParams`, `allowedPassthroughRoutes`, `rpmLimitType`, `tpmLimitType`, `prompts`) are omitted and non-string values are JSON encoded. Terraform never writes it; `metadata` still tracks only the entries declared in the configuration.
+     * Read-only map of metadata stored by the proxy, including entries not declared in `metadata`. Entries already exposed as their own attributes are omitted and non-string values are JSON encoded. Callback variable values and legacy string-valued callback configurations are omitted.
      */
     declare public /*out*/ readonly serverMetadata: pulumi.Output<{[key: string]: string}>;
     /**
@@ -293,6 +325,7 @@ export class Key extends pulumi.CustomResource {
             resourceInputs["key"] = state?.key;
             resourceInputs["keyAlias"] = state?.keyAlias;
             resourceInputs["keyType"] = state?.keyType;
+            resourceInputs["loggingCallbacks"] = state?.loggingCallbacks;
             resourceInputs["maxBudget"] = state?.maxBudget;
             resourceInputs["maxParallelRequests"] = state?.maxParallelRequests;
             resourceInputs["metadata"] = state?.metadata;
@@ -331,6 +364,7 @@ export class Key extends pulumi.CustomResource {
             resourceInputs["key"] = args?.key ? pulumi.secret(args.key) : undefined;
             resourceInputs["keyAlias"] = args?.keyAlias;
             resourceInputs["keyType"] = args?.keyType;
+            resourceInputs["loggingCallbacks"] = args?.loggingCallbacks;
             resourceInputs["maxBudget"] = args?.maxBudget;
             resourceInputs["maxParallelRequests"] = args?.maxParallelRequests;
             resourceInputs["metadata"] = args?.metadata;
@@ -423,6 +457,10 @@ export interface KeyState {
      */
     keyType?: pulumi.Input<string | undefined>;
     /**
+     * Logging callback managed by Terraform. Requires Terraform 1.11 or later.
+     */
+    loggingCallbacks?: pulumi.Input<pulumi.Input<inputs.KeyLoggingCallback>[] | undefined>;
+    /**
      * Maximum budget for this key. This sets an upper limit on the total spend allowed for this key.
      */
     maxBudget?: pulumi.Input<number | undefined>;
@@ -475,7 +513,7 @@ export interface KeyState {
      */
     rpmLimitType?: pulumi.Input<string | undefined>;
     /**
-     * Map of every metadata entry the proxy stores for this key, including entries not declared in `metadata`, so drift on them is visible on refresh. Entries already exposed as their own attributes (`modelRpmLimit`, `modelTpmLimit`, `tags`, `guardrails`, `enforcedParams`, `allowedPassthroughRoutes`, `rpmLimitType`, `tpmLimitType`, `prompts`) are omitted and non-string values are JSON encoded. Terraform never writes it; `metadata` still tracks only the entries declared in the configuration.
+     * Read-only map of metadata stored by the proxy, including entries not declared in `metadata`. Entries already exposed as their own attributes are omitted and non-string values are JSON encoded. Callback variable values and legacy string-valued callback configurations are omitted.
      */
     serverMetadata?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
@@ -570,6 +608,10 @@ export interface KeyArgs {
      * Type of key that determines its default allowed routes. Changing it creates a new key
      */
     keyType?: pulumi.Input<string | undefined>;
+    /**
+     * Logging callback managed by Terraform. Requires Terraform 1.11 or later.
+     */
+    loggingCallbacks?: pulumi.Input<pulumi.Input<inputs.KeyLoggingCallback>[] | undefined>;
     /**
      * Maximum budget for this key. This sets an upper limit on the total spend allowed for this key.
      */

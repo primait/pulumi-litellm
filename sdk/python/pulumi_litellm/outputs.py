@@ -16,9 +16,11 @@ from . import _utilities
 from . import outputs
 
 __all__ = [
+    'KeyLoggingCallback',
     'McpServerMcpInfo',
     'McpServerMcpInfoMcpServerCostInfo',
     'OrganizationMemberAddMember',
+    'TeamLoggingCallback',
     'TeamMemberAddMember',
     'GetAccessGroupsAccessGroupResult',
     'GetAgentsAgentResult',
@@ -36,6 +38,75 @@ __all__ = [
     'GetUnifiedAccessGroupsAccessGroupResult',
     'GetUsersUserResult',
 ]
+
+@pulumi.output_type
+class KeyLoggingCallback(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "callbackName":
+            suggest = "callback_name"
+        elif key == "callbackVarsWo":
+            suggest = "callback_vars_wo"
+        elif key == "callbackVarsWoVersion":
+            suggest = "callback_vars_wo_version"
+        elif key == "callbackType":
+            suggest = "callback_type"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in KeyLoggingCallback. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        KeyLoggingCallback.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        KeyLoggingCallback.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 callback_name: _builtins.str,
+                 callback_vars_wo: _builtins.str,
+                 callback_vars_wo_version: _builtins.int,
+                 callback_type: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str callback_vars_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               JSON object of string values. Use jsonencode to supply it. Never stored in plan or state.
+        :param _builtins.int callback_vars_wo_version: Change this number whenever callback_vars_wo changes to send the new values.
+        """
+        pulumi.set(__self__, "callback_name", callback_name)
+        pulumi.set(__self__, "callback_vars_wo", callback_vars_wo)
+        pulumi.set(__self__, "callback_vars_wo_version", callback_vars_wo_version)
+        if callback_type is not None:
+            pulumi.set(__self__, "callback_type", callback_type)
+
+    @_builtins.property
+    @pulumi.getter(name="callbackName")
+    def callback_name(self) -> _builtins.str:
+        return pulumi.get(self, "callback_name")
+
+    @_builtins.property
+    @pulumi.getter(name="callbackVarsWo")
+    def callback_vars_wo(self) -> _builtins.str:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        JSON object of string values. Use jsonencode to supply it. Never stored in plan or state.
+        """
+        return pulumi.get(self, "callback_vars_wo")
+
+    @_builtins.property
+    @pulumi.getter(name="callbackVarsWoVersion")
+    def callback_vars_wo_version(self) -> _builtins.int:
+        """
+        Change this number whenever callback_vars_wo changes to send the new values.
+        """
+        return pulumi.get(self, "callback_vars_wo_version")
+
+    @_builtins.property
+    @pulumi.getter(name="callbackType")
+    def callback_type(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "callback_type")
+
 
 @pulumi.output_type
 class McpServerMcpInfo(dict):
@@ -208,6 +279,75 @@ class OrganizationMemberAddMember(dict):
     @pulumi.getter(name="userId")
     def user_id(self) -> Optional[_builtins.str]:
         return pulumi.get(self, "user_id")
+
+
+@pulumi.output_type
+class TeamLoggingCallback(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "callbackName":
+            suggest = "callback_name"
+        elif key == "callbackVarsWo":
+            suggest = "callback_vars_wo"
+        elif key == "callbackVarsWoVersion":
+            suggest = "callback_vars_wo_version"
+        elif key == "callbackType":
+            suggest = "callback_type"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in TeamLoggingCallback. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        TeamLoggingCallback.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        TeamLoggingCallback.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 callback_name: _builtins.str,
+                 callback_vars_wo: _builtins.str,
+                 callback_vars_wo_version: _builtins.int,
+                 callback_type: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str callback_vars_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               JSON object of string values. Use jsonencode to supply it. Never stored in plan or state.
+        :param _builtins.int callback_vars_wo_version: Change this number whenever callback_vars_wo changes to send the new values.
+        """
+        pulumi.set(__self__, "callback_name", callback_name)
+        pulumi.set(__self__, "callback_vars_wo", callback_vars_wo)
+        pulumi.set(__self__, "callback_vars_wo_version", callback_vars_wo_version)
+        if callback_type is not None:
+            pulumi.set(__self__, "callback_type", callback_type)
+
+    @_builtins.property
+    @pulumi.getter(name="callbackName")
+    def callback_name(self) -> _builtins.str:
+        return pulumi.get(self, "callback_name")
+
+    @_builtins.property
+    @pulumi.getter(name="callbackVarsWo")
+    def callback_vars_wo(self) -> _builtins.str:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        JSON object of string values. Use jsonencode to supply it. Never stored in plan or state.
+        """
+        return pulumi.get(self, "callback_vars_wo")
+
+    @_builtins.property
+    @pulumi.getter(name="callbackVarsWoVersion")
+    def callback_vars_wo_version(self) -> _builtins.int:
+        """
+        Change this number whenever callback_vars_wo changes to send the new values.
+        """
+        return pulumi.get(self, "callback_vars_wo_version")
+
+    @_builtins.property
+    @pulumi.getter(name="callbackType")
+    def callback_type(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "callback_type")
 
 
 @pulumi.output_type

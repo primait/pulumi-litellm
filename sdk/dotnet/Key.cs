@@ -95,6 +95,45 @@ namespace Pulumi.Litellm
     /// });
     /// ```
     /// 
+    /// ## Logging callbacks
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using System.Text.Json;
+    /// using Pulumi;
+    /// using Litellm = Pulumi.Litellm;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var example = new Litellm.Key("example", new()
+    ///     {
+    ///         LoggingCallbacks = new[]
+    ///         {
+    ///             new Litellm.Inputs.KeyLoggingCallbackArgs
+    ///             {
+    ///                 CallbackName = "langfuse",
+    ///                 CallbackType = "success_and_failure",
+    ///                 CallbackVarsWo = JsonSerializer.Serialize(new Dictionary&lt;string, object?&gt;
+    ///                 {
+    ///                     ["langfuse_public_key"] = langfusePublicKey,
+    ///                     ["langfuse_secret_key"] = langfuseSecretKey,
+    ///                 }),
+    ///                 CallbackVarsWoVersion = 1,
+    ///             },
+    ///         },
+    ///         KeyAlias = "logging-example",
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// Set `CallbackName` to the proxy callback name. `CallbackType` accepts `Success`, `Failure`, or `SuccessAndFailure` (the default). `CallbackVarsWo` is a write-only JSON object with string values. Use `jsonencode({})` for callbacks without variables. Terraform does not save the value in plans or state. Bump `CallbackVarsWoVersion` when the values change, since Terraform cannot detect changes to the variables themselves. Use sensitive, ephemeral Terraform variables for secret inputs rather than hardcoding values.
+    /// 
+    /// Terraform manages only the key callbacks you declare, matching them by name and type. Refresh does not add other callbacks to the managed blocks, and rotating or removing managed callbacks leaves the others on the key. If you remove every block, Terraform removes only the callbacks it managed. The key can inherit team logging again only when no key callbacks remain.
+    /// 
+    /// To migrate, remove `metadata.logging` from your configuration and declare the blocks instead. If you previously stored secret values in metadata, rotate them and review access to old plans, state, and logs.
+    /// 
     /// ## State Management
     /// 
     /// Recent updates have improved how the Key resource manages its state. The provider now ensures that all non-zero and non-empty values are correctly persisted in the Terraform state file. This means that any value you set will be accurately reflected in your state, preventing unnecessary updates and ensuring consistency between your configuration and the actual resource state.
@@ -198,6 +237,12 @@ namespace Pulumi.Litellm
         public Output<string> KeyType { get; private set; } = null!;
 
         /// <summary>
+        /// Logging callback managed by Terraform. Requires Terraform 1.11 or later.
+        /// </summary>
+        [Output("loggingCallbacks")]
+        public Output<ImmutableArray<Outputs.KeyLoggingCallback>> LoggingCallbacks { get; private set; } = null!;
+
+        /// <summary>
         /// Maximum budget for this key. This sets an upper limit on the total spend allowed for this key.
         /// </summary>
         [Output("maxBudget")]
@@ -276,7 +321,7 @@ namespace Pulumi.Litellm
         public Output<string?> RpmLimitType { get; private set; } = null!;
 
         /// <summary>
-        /// Map of every metadata entry the proxy stores for this key, including entries not declared in `Metadata`, so drift on them is visible on refresh. Entries already exposed as their own attributes (`ModelRpmLimit`, `ModelTpmLimit`, `Tags`, `Guardrails`, `EnforcedParams`, `AllowedPassthroughRoutes`, `RpmLimitType`, `TpmLimitType`, `Prompts`) are omitted and non-string values are JSON encoded. Terraform never writes it; `Metadata` still tracks only the entries declared in the configuration.
+        /// Read-only map of metadata stored by the proxy, including entries not declared in `Metadata`. Entries already exposed as their own attributes are omitted and non-string values are JSON encoded. Callback variable values and legacy string-valued callback configurations are omitted.
         /// </summary>
         [Output("serverMetadata")]
         public Output<ImmutableDictionary<string, string>> ServerMetadata { get; private set; } = null!;
@@ -513,6 +558,18 @@ namespace Pulumi.Litellm
         /// </summary>
         [Input("keyType")]
         public Input<string>? KeyType { get; set; }
+
+        [Input("loggingCallbacks")]
+        private InputList<Inputs.KeyLoggingCallbackArgs>? _loggingCallbacks;
+
+        /// <summary>
+        /// Logging callback managed by Terraform. Requires Terraform 1.11 or later.
+        /// </summary>
+        public InputList<Inputs.KeyLoggingCallbackArgs> LoggingCallbacks
+        {
+            get => _loggingCallbacks ?? (_loggingCallbacks = new InputList<Inputs.KeyLoggingCallbackArgs>());
+            set => _loggingCallbacks = value;
+        }
 
         /// <summary>
         /// Maximum budget for this key. This sets an upper limit on the total spend allowed for this key.
@@ -815,6 +872,18 @@ namespace Pulumi.Litellm
         [Input("keyType")]
         public Input<string>? KeyType { get; set; }
 
+        [Input("loggingCallbacks")]
+        private InputList<Inputs.KeyLoggingCallbackGetArgs>? _loggingCallbacks;
+
+        /// <summary>
+        /// Logging callback managed by Terraform. Requires Terraform 1.11 or later.
+        /// </summary>
+        public InputList<Inputs.KeyLoggingCallbackGetArgs> LoggingCallbacks
+        {
+            get => _loggingCallbacks ?? (_loggingCallbacks = new InputList<Inputs.KeyLoggingCallbackGetArgs>());
+            set => _loggingCallbacks = value;
+        }
+
         /// <summary>
         /// Maximum budget for this key. This sets an upper limit on the total spend allowed for this key.
         /// </summary>
@@ -933,7 +1002,7 @@ namespace Pulumi.Litellm
         private InputMap<string>? _serverMetadata;
 
         /// <summary>
-        /// Map of every metadata entry the proxy stores for this key, including entries not declared in `Metadata`, so drift on them is visible on refresh. Entries already exposed as their own attributes (`ModelRpmLimit`, `ModelTpmLimit`, `Tags`, `Guardrails`, `EnforcedParams`, `AllowedPassthroughRoutes`, `RpmLimitType`, `TpmLimitType`, `Prompts`) are omitted and non-string values are JSON encoded. Terraform never writes it; `Metadata` still tracks only the entries declared in the configuration.
+        /// Read-only map of metadata stored by the proxy, including entries not declared in `Metadata`. Entries already exposed as their own attributes are omitted and non-string values are JSON encoded. Callback variable values and legacy string-valued callback configurations are omitted.
         /// </summary>
         public InputMap<string> ServerMetadata
         {

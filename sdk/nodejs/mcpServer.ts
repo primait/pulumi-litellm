@@ -151,6 +151,9 @@ import * as utilities from "./utilities";
  *     url: "https://mcp.example.com/mcp",
  *     transport: "http",
  *     authType: "oauth2",
+ *     oauth2Flow: "client_credentials",
+ *     tokenUrl: "https://id.example.com/oauth/token",
+ *     scopes: ["crm.read"],
  *     clientId: crmClientId,
  *     clientSecretWo: crmClientSecret,
  *     clientSecretWoVersion: 1,
@@ -239,6 +242,7 @@ export class McpServer extends pulumi.CustomResource {
      * Arguments for the command (stdio transport)
      */
     declare public readonly args: pulumi.Output<string[] | undefined>;
+    declare public readonly audience: pulumi.Output<string>;
     /**
      * Authentication type the proxy uses against this server (none, api_key, bearer_token, basic, authorization, oauth2, aws_sigv4, token, oauth2_token_exchange, oauth2_id_jag, true_passthrough, oauth_delegate)
      */
@@ -252,10 +256,18 @@ export class McpServer extends pulumi.CustomResource {
      * Version of auth_value_wo. Change it whenever authValueWo changes to trigger an update.
      */
     declare public readonly authValueWoVersion: pulumi.Output<number | undefined>;
+    declare public readonly authorizationUrl: pulumi.Output<string>;
+    declare public readonly clientAssertionSigningAlg: pulumi.Output<string | undefined>;
     /**
      * OAuth 2.0 client id the proxy presents to the server's token endpoint (oauth2 auth types)
      */
     declare public readonly clientId: pulumi.Output<string | undefined>;
+    declare public readonly clientPrivateKeyId: pulumi.Output<string | undefined>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     */
+    declare public readonly clientPrivateKeyWo: pulumi.Output<string | undefined>;
+    declare public readonly clientPrivateKeyWoVersion: pulumi.Output<number | undefined>;
     /**
      * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
      * Write-only OAuth 2.0 client secret paired with client_id. Sent to the proxy on every apply and never written to plan or state. Requires Terraform 1.11 or later. Bump clientSecretWoVersion to push a new value.
@@ -289,6 +301,16 @@ export class McpServer extends pulumi.CustomResource {
      * Error message from the last health check, if any.
      */
     declare public /*out*/ readonly healthCheckError: pulumi.Output<string>;
+    declare public readonly idJagResource: pulumi.Output<string | undefined>;
+    declare public readonly idJagResourceClientId: pulumi.Output<string | undefined>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     */
+    declare public readonly idJagResourceClientSecretWo: pulumi.Output<string | undefined>;
+    declare public readonly idJagResourceClientSecretWoVersion: pulumi.Output<number | undefined>;
+    declare public readonly idJagResourceTokenEndpoint: pulumi.Output<string | undefined>;
+    declare public readonly idJagSubjectSource: pulumi.Output<string | undefined>;
+    declare public readonly issuer: pulumi.Output<string>;
     /**
      * Timestamp of the last health check.
      */
@@ -301,6 +323,9 @@ export class McpServer extends pulumi.CustomResource {
      * MCP server information and configuration
      */
     declare public readonly mcpInfo: pulumi.Output<outputs.McpServerMcpInfo | undefined>;
+    declare public readonly oauth2Flow: pulumi.Output<string>;
+    declare public readonly registrationUrl: pulumi.Output<string>;
+    declare public readonly scopes: pulumi.Output<string[]>;
     /**
      * Unique identifier for the MCP server.
      */
@@ -317,6 +342,11 @@ export class McpServer extends pulumi.CustomResource {
      * Current status of the MCP server.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
+    declare public readonly subjectTokenType: pulumi.Output<string>;
+    declare public readonly tokenEndpointAuthMethod: pulumi.Output<string | undefined>;
+    declare public readonly tokenExchangeEndpoint: pulumi.Output<string>;
+    declare public readonly tokenExchangeProfile: pulumi.Output<string>;
+    declare public readonly tokenUrl: pulumi.Output<string>;
     /**
      * Transport type for the MCP server (http, sse, stdio)
      */
@@ -329,6 +359,7 @@ export class McpServer extends pulumi.CustomResource {
      * User who last updated the server.
      */
     declare public /*out*/ readonly updatedBy: pulumi.Output<string>;
+    declare public readonly upstreamResource: pulumi.Output<string>;
     /**
      * URL of the MCP server
      */
@@ -349,10 +380,16 @@ export class McpServer extends pulumi.CustomResource {
             const state = argsOrState as McpServerState | undefined;
             resourceInputs["alias"] = state?.alias;
             resourceInputs["args"] = state?.args;
+            resourceInputs["audience"] = state?.audience;
             resourceInputs["authType"] = state?.authType;
             resourceInputs["authValueWo"] = state?.authValueWo;
             resourceInputs["authValueWoVersion"] = state?.authValueWoVersion;
+            resourceInputs["authorizationUrl"] = state?.authorizationUrl;
+            resourceInputs["clientAssertionSigningAlg"] = state?.clientAssertionSigningAlg;
             resourceInputs["clientId"] = state?.clientId;
+            resourceInputs["clientPrivateKeyId"] = state?.clientPrivateKeyId;
+            resourceInputs["clientPrivateKeyWo"] = state?.clientPrivateKeyWo;
+            resourceInputs["clientPrivateKeyWoVersion"] = state?.clientPrivateKeyWoVersion;
             resourceInputs["clientSecretWo"] = state?.clientSecretWo;
             resourceInputs["clientSecretWoVersion"] = state?.clientSecretWoVersion;
             resourceInputs["command"] = state?.command;
@@ -361,16 +398,32 @@ export class McpServer extends pulumi.CustomResource {
             resourceInputs["description"] = state?.description;
             resourceInputs["env"] = state?.env;
             resourceInputs["healthCheckError"] = state?.healthCheckError;
+            resourceInputs["idJagResource"] = state?.idJagResource;
+            resourceInputs["idJagResourceClientId"] = state?.idJagResourceClientId;
+            resourceInputs["idJagResourceClientSecretWo"] = state?.idJagResourceClientSecretWo;
+            resourceInputs["idJagResourceClientSecretWoVersion"] = state?.idJagResourceClientSecretWoVersion;
+            resourceInputs["idJagResourceTokenEndpoint"] = state?.idJagResourceTokenEndpoint;
+            resourceInputs["idJagSubjectSource"] = state?.idJagSubjectSource;
+            resourceInputs["issuer"] = state?.issuer;
             resourceInputs["lastHealthCheck"] = state?.lastHealthCheck;
             resourceInputs["mcpAccessGroups"] = state?.mcpAccessGroups;
             resourceInputs["mcpInfo"] = state?.mcpInfo;
+            resourceInputs["oauth2Flow"] = state?.oauth2Flow;
+            resourceInputs["registrationUrl"] = state?.registrationUrl;
+            resourceInputs["scopes"] = state?.scopes;
             resourceInputs["serverId"] = state?.serverId;
             resourceInputs["serverName"] = state?.serverName;
             resourceInputs["specVersion"] = state?.specVersion;
             resourceInputs["status"] = state?.status;
+            resourceInputs["subjectTokenType"] = state?.subjectTokenType;
+            resourceInputs["tokenEndpointAuthMethod"] = state?.tokenEndpointAuthMethod;
+            resourceInputs["tokenExchangeEndpoint"] = state?.tokenExchangeEndpoint;
+            resourceInputs["tokenExchangeProfile"] = state?.tokenExchangeProfile;
+            resourceInputs["tokenUrl"] = state?.tokenUrl;
             resourceInputs["transport"] = state?.transport;
             resourceInputs["updatedAt"] = state?.updatedAt;
             resourceInputs["updatedBy"] = state?.updatedBy;
+            resourceInputs["upstreamResource"] = state?.upstreamResource;
             resourceInputs["url"] = state?.url;
         } else {
             const args = argsOrState as McpServerArgs | undefined;
@@ -385,20 +438,42 @@ export class McpServer extends pulumi.CustomResource {
             }
             resourceInputs["alias"] = args?.alias;
             resourceInputs["args"] = args?.args;
+            resourceInputs["audience"] = args?.audience;
             resourceInputs["authType"] = args?.authType;
             resourceInputs["authValueWo"] = args?.authValueWo ? pulumi.secret(args.authValueWo) : undefined;
             resourceInputs["authValueWoVersion"] = args?.authValueWoVersion;
+            resourceInputs["authorizationUrl"] = args?.authorizationUrl;
+            resourceInputs["clientAssertionSigningAlg"] = args?.clientAssertionSigningAlg;
             resourceInputs["clientId"] = args?.clientId;
+            resourceInputs["clientPrivateKeyId"] = args?.clientPrivateKeyId;
+            resourceInputs["clientPrivateKeyWo"] = args?.clientPrivateKeyWo ? pulumi.secret(args.clientPrivateKeyWo) : undefined;
+            resourceInputs["clientPrivateKeyWoVersion"] = args?.clientPrivateKeyWoVersion;
             resourceInputs["clientSecretWo"] = args?.clientSecretWo ? pulumi.secret(args.clientSecretWo) : undefined;
             resourceInputs["clientSecretWoVersion"] = args?.clientSecretWoVersion;
             resourceInputs["command"] = args?.command;
             resourceInputs["description"] = args?.description;
             resourceInputs["env"] = args?.env ? pulumi.secret(args.env) : undefined;
+            resourceInputs["idJagResource"] = args?.idJagResource;
+            resourceInputs["idJagResourceClientId"] = args?.idJagResourceClientId;
+            resourceInputs["idJagResourceClientSecretWo"] = args?.idJagResourceClientSecretWo ? pulumi.secret(args.idJagResourceClientSecretWo) : undefined;
+            resourceInputs["idJagResourceClientSecretWoVersion"] = args?.idJagResourceClientSecretWoVersion;
+            resourceInputs["idJagResourceTokenEndpoint"] = args?.idJagResourceTokenEndpoint;
+            resourceInputs["idJagSubjectSource"] = args?.idJagSubjectSource;
+            resourceInputs["issuer"] = args?.issuer;
             resourceInputs["mcpAccessGroups"] = args?.mcpAccessGroups;
             resourceInputs["mcpInfo"] = args?.mcpInfo;
+            resourceInputs["oauth2Flow"] = args?.oauth2Flow;
+            resourceInputs["registrationUrl"] = args?.registrationUrl;
+            resourceInputs["scopes"] = args?.scopes;
             resourceInputs["serverName"] = args?.serverName;
             resourceInputs["specVersion"] = args?.specVersion;
+            resourceInputs["subjectTokenType"] = args?.subjectTokenType;
+            resourceInputs["tokenEndpointAuthMethod"] = args?.tokenEndpointAuthMethod;
+            resourceInputs["tokenExchangeEndpoint"] = args?.tokenExchangeEndpoint;
+            resourceInputs["tokenExchangeProfile"] = args?.tokenExchangeProfile;
+            resourceInputs["tokenUrl"] = args?.tokenUrl;
             resourceInputs["transport"] = args?.transport;
+            resourceInputs["upstreamResource"] = args?.upstreamResource;
             resourceInputs["url"] = args?.url;
             resourceInputs["createdAt"] = undefined /*out*/;
             resourceInputs["createdBy"] = undefined /*out*/;
@@ -410,7 +485,7 @@ export class McpServer extends pulumi.CustomResource {
             resourceInputs["updatedBy"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const secretOpts = { additionalSecretOutputs: ["authValueWo", "clientSecretWo", "env"] };
+        const secretOpts = { additionalSecretOutputs: ["authValueWo", "clientPrivateKeyWo", "clientSecretWo", "env", "idJagResourceClientSecretWo"] };
         opts = pulumi.mergeOptions(opts, secretOpts);
         super(McpServer.__pulumiType, name, resourceInputs, opts);
     }
@@ -428,6 +503,7 @@ export interface McpServerState {
      * Arguments for the command (stdio transport)
      */
     args?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    audience?: pulumi.Input<string | undefined>;
     /**
      * Authentication type the proxy uses against this server (none, api_key, bearer_token, basic, authorization, oauth2, aws_sigv4, token, oauth2_token_exchange, oauth2_id_jag, true_passthrough, oauth_delegate)
      */
@@ -441,10 +517,18 @@ export interface McpServerState {
      * Version of auth_value_wo. Change it whenever authValueWo changes to trigger an update.
      */
     authValueWoVersion?: pulumi.Input<number | undefined>;
+    authorizationUrl?: pulumi.Input<string | undefined>;
+    clientAssertionSigningAlg?: pulumi.Input<string | undefined>;
     /**
      * OAuth 2.0 client id the proxy presents to the server's token endpoint (oauth2 auth types)
      */
     clientId?: pulumi.Input<string | undefined>;
+    clientPrivateKeyId?: pulumi.Input<string | undefined>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     */
+    clientPrivateKeyWo?: pulumi.Input<string | undefined>;
+    clientPrivateKeyWoVersion?: pulumi.Input<number | undefined>;
     /**
      * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
      * Write-only OAuth 2.0 client secret paired with client_id. Sent to the proxy on every apply and never written to plan or state. Requires Terraform 1.11 or later. Bump clientSecretWoVersion to push a new value.
@@ -478,6 +562,16 @@ export interface McpServerState {
      * Error message from the last health check, if any.
      */
     healthCheckError?: pulumi.Input<string | undefined>;
+    idJagResource?: pulumi.Input<string | undefined>;
+    idJagResourceClientId?: pulumi.Input<string | undefined>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     */
+    idJagResourceClientSecretWo?: pulumi.Input<string | undefined>;
+    idJagResourceClientSecretWoVersion?: pulumi.Input<number | undefined>;
+    idJagResourceTokenEndpoint?: pulumi.Input<string | undefined>;
+    idJagSubjectSource?: pulumi.Input<string | undefined>;
+    issuer?: pulumi.Input<string | undefined>;
     /**
      * Timestamp of the last health check.
      */
@@ -490,6 +584,9 @@ export interface McpServerState {
      * MCP server information and configuration
      */
     mcpInfo?: pulumi.Input<inputs.McpServerMcpInfo | undefined>;
+    oauth2Flow?: pulumi.Input<string | undefined>;
+    registrationUrl?: pulumi.Input<string | undefined>;
+    scopes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Unique identifier for the MCP server.
      */
@@ -506,6 +603,11 @@ export interface McpServerState {
      * Current status of the MCP server.
      */
     status?: pulumi.Input<string | undefined>;
+    subjectTokenType?: pulumi.Input<string | undefined>;
+    tokenEndpointAuthMethod?: pulumi.Input<string | undefined>;
+    tokenExchangeEndpoint?: pulumi.Input<string | undefined>;
+    tokenExchangeProfile?: pulumi.Input<string | undefined>;
+    tokenUrl?: pulumi.Input<string | undefined>;
     /**
      * Transport type for the MCP server (http, sse, stdio)
      */
@@ -518,6 +620,7 @@ export interface McpServerState {
      * User who last updated the server.
      */
     updatedBy?: pulumi.Input<string | undefined>;
+    upstreamResource?: pulumi.Input<string | undefined>;
     /**
      * URL of the MCP server
      */
@@ -536,6 +639,7 @@ export interface McpServerArgs {
      * Arguments for the command (stdio transport)
      */
     args?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    audience?: pulumi.Input<string | undefined>;
     /**
      * Authentication type the proxy uses against this server (none, api_key, bearer_token, basic, authorization, oauth2, aws_sigv4, token, oauth2_token_exchange, oauth2_id_jag, true_passthrough, oauth_delegate)
      */
@@ -549,10 +653,18 @@ export interface McpServerArgs {
      * Version of auth_value_wo. Change it whenever authValueWo changes to trigger an update.
      */
     authValueWoVersion?: pulumi.Input<number | undefined>;
+    authorizationUrl?: pulumi.Input<string | undefined>;
+    clientAssertionSigningAlg?: pulumi.Input<string | undefined>;
     /**
      * OAuth 2.0 client id the proxy presents to the server's token endpoint (oauth2 auth types)
      */
     clientId?: pulumi.Input<string | undefined>;
+    clientPrivateKeyId?: pulumi.Input<string | undefined>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     */
+    clientPrivateKeyWo?: pulumi.Input<string | undefined>;
+    clientPrivateKeyWoVersion?: pulumi.Input<number | undefined>;
     /**
      * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
      * Write-only OAuth 2.0 client secret paired with client_id. Sent to the proxy on every apply and never written to plan or state. Requires Terraform 1.11 or later. Bump clientSecretWoVersion to push a new value.
@@ -574,6 +686,16 @@ export interface McpServerArgs {
      * Environment variables for the command (stdio transport)
      */
     env?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+    idJagResource?: pulumi.Input<string | undefined>;
+    idJagResourceClientId?: pulumi.Input<string | undefined>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     */
+    idJagResourceClientSecretWo?: pulumi.Input<string | undefined>;
+    idJagResourceClientSecretWoVersion?: pulumi.Input<number | undefined>;
+    idJagResourceTokenEndpoint?: pulumi.Input<string | undefined>;
+    idJagSubjectSource?: pulumi.Input<string | undefined>;
+    issuer?: pulumi.Input<string | undefined>;
     /**
      * List of access groups for the MCP server
      */
@@ -582,6 +704,9 @@ export interface McpServerArgs {
      * MCP server information and configuration
      */
     mcpInfo?: pulumi.Input<inputs.McpServerMcpInfo | undefined>;
+    oauth2Flow?: pulumi.Input<string | undefined>;
+    registrationUrl?: pulumi.Input<string | undefined>;
+    scopes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Name of the MCP server
      */
@@ -590,10 +715,16 @@ export interface McpServerArgs {
      * MCP specification version
      */
     specVersion?: pulumi.Input<string | undefined>;
+    subjectTokenType?: pulumi.Input<string | undefined>;
+    tokenEndpointAuthMethod?: pulumi.Input<string | undefined>;
+    tokenExchangeEndpoint?: pulumi.Input<string | undefined>;
+    tokenExchangeProfile?: pulumi.Input<string | undefined>;
+    tokenUrl?: pulumi.Input<string | undefined>;
     /**
      * Transport type for the MCP server (http, sse, stdio)
      */
     transport: pulumi.Input<string>;
+    upstreamResource?: pulumi.Input<string | undefined>;
     /**
      * URL of the MCP server
      */

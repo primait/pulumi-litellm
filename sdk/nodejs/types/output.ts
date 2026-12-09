@@ -626,6 +626,20 @@ export interface GetUsersUser {
     userRole: string;
 }
 
+export interface KeyLoggingCallback {
+    callbackName: string;
+    callbackType?: string;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * JSON object of string values. Use jsonencode to supply it. Never stored in plan or state.
+     */
+    callbackVarsWo: string;
+    /**
+     * Change this number whenever callbackVarsWo changes to send the new values.
+     */
+    callbackVarsWoVersion: number;
+}
+
 export interface McpServerMcpInfo {
     /**
      * Description in MCP info.
@@ -660,6 +674,20 @@ export interface OrganizationMemberAddMember {
     role: string;
     userEmail?: string;
     userId?: string;
+}
+
+export interface TeamLoggingCallback {
+    callbackName: string;
+    callbackType?: string;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * JSON object of string values. Use jsonencode to supply it. Never stored in plan or state.
+     */
+    callbackVarsWo: string;
+    /**
+     * Change this number whenever callbackVarsWo changes to send the new values.
+     */
+    callbackVarsWoVersion: number;
 }
 
 export interface TeamMemberAddMember {

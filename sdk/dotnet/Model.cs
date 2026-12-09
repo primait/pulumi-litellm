@@ -311,7 +311,7 @@ namespace Pulumi.Litellm
         /// string. The intended use of the model. Valid values are:
         /// </summary>
         [Output("mode")]
-        public Output<string?> Mode { get; private set; } = null!;
+        public Output<string> Mode { get; private set; } = null!;
 
         /// <summary>
         /// string. The base URL for the model provider's API.

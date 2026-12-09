@@ -58,6 +58,9 @@
                     "guardrails": {
                         "maxItemsOne": false
                     },
+                    "logging_callback": {
+                        "maxItemsOne": false
+                    },
                     "models": {
                         "maxItemsOne": false
                     },
@@ -90,6 +93,9 @@
                                 }
                             }
                         }
+                    },
+                    "scopes": {
+                        "maxItemsOne": false
                     }
                 }
             },
@@ -147,6 +153,9 @@
                         "maxItemsOne": false
                     },
                     "guardrails": {
+                        "maxItemsOne": false
+                    },
+                    "logging_callback": {
                         "maxItemsOne": false
                     },
                     "models": {

@@ -13,6 +13,8 @@ if sys.version_info >= (3, 11):
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from . import _utilities
+from . import outputs
+from ._inputs import *
 
 __all__ = ['TeamArgs', 'Team']
 
@@ -24,6 +26,7 @@ class TeamArgs:
                  blocked: pulumi.Input[Optional[_builtins.bool]] = None,
                  budget_duration: pulumi.Input[Optional[_builtins.str]] = None,
                  guardrails: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 logging_callbacks: pulumi.Input[Optional[Sequence[pulumi.Input['TeamLoggingCallbackArgs']]]] = None,
                  max_budget: pulumi.Input[Optional[_builtins.float]] = None,
                  metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  model_aliases: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -55,6 +58,7 @@ class TeamArgs:
         :param pulumi.Input[_builtins.bool] blocked: Whether the team is blocked from making requests. Default is `false`.
         :param pulumi.Input[_builtins.str] budget_duration: Duration for the budget cycle. Valid values are:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] guardrails: List of guardrails applied to every request made by this team.
+        :param pulumi.Input[Sequence[pulumi.Input['TeamLoggingCallbackArgs']]] logging_callbacks: Logging callback managed by Terraform. Requires Terraform 1.11 or later.
         :param pulumi.Input[_builtins.float] max_budget: Maximum budget allocated to the team.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metadata: A map of string metadata key-value pairs associated with the team. `tags` and `soft_budget_alerting_emails` are stored by the proxy under metadata but are managed through their own attributes below, not this map.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] model_aliases: Map of alias names to model names, letting the team call models under stable alias names.
@@ -88,6 +92,8 @@ class TeamArgs:
             pulumi.set(__self__, "budget_duration", budget_duration)
         if guardrails is not None:
             pulumi.set(__self__, "guardrails", guardrails)
+        if logging_callbacks is not None:
+            pulumi.set(__self__, "logging_callbacks", logging_callbacks)
         if max_budget is not None:
             pulumi.set(__self__, "max_budget", max_budget)
         if metadata is not None:
@@ -194,6 +200,18 @@ class TeamArgs:
     @guardrails.setter
     def guardrails(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "guardrails", value)
+
+    @_builtins.property
+    @pulumi.getter(name="loggingCallbacks")
+    def logging_callbacks(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['TeamLoggingCallbackArgs']]]]:
+        """
+        Logging callback managed by Terraform. Requires Terraform 1.11 or later.
+        """
+        return pulumi.get(self, "logging_callbacks")
+
+    @logging_callbacks.setter
+    def logging_callbacks(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['TeamLoggingCallbackArgs']]]]):
+        pulumi.set(self, "logging_callbacks", value)
 
     @_builtins.property
     @pulumi.getter(name="maxBudget")
@@ -479,6 +497,7 @@ class _TeamState:
                  blocked: pulumi.Input[Optional[_builtins.bool]] = None,
                  budget_duration: pulumi.Input[Optional[_builtins.str]] = None,
                  guardrails: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 logging_callbacks: pulumi.Input[Optional[Sequence[pulumi.Input['TeamLoggingCallbackArgs']]]] = None,
                  max_budget: pulumi.Input[Optional[_builtins.float]] = None,
                  metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  model_aliases: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -510,6 +529,7 @@ class _TeamState:
         :param pulumi.Input[_builtins.bool] blocked: Whether the team is blocked from making requests. Default is `false`.
         :param pulumi.Input[_builtins.str] budget_duration: Duration for the budget cycle. Valid values are:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] guardrails: List of guardrails applied to every request made by this team.
+        :param pulumi.Input[Sequence[pulumi.Input['TeamLoggingCallbackArgs']]] logging_callbacks: Logging callback managed by Terraform. Requires Terraform 1.11 or later.
         :param pulumi.Input[_builtins.float] max_budget: Maximum budget allocated to the team.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metadata: A map of string metadata key-value pairs associated with the team. `tags` and `soft_budget_alerting_emails` are stored by the proxy under metadata but are managed through their own attributes below, not this map.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] model_aliases: Map of alias names to model names, letting the team call models under stable alias names.
@@ -543,6 +563,8 @@ class _TeamState:
             pulumi.set(__self__, "budget_duration", budget_duration)
         if guardrails is not None:
             pulumi.set(__self__, "guardrails", guardrails)
+        if logging_callbacks is not None:
+            pulumi.set(__self__, "logging_callbacks", logging_callbacks)
         if max_budget is not None:
             pulumi.set(__self__, "max_budget", max_budget)
         if metadata is not None:
@@ -639,6 +661,18 @@ class _TeamState:
     @guardrails.setter
     def guardrails(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "guardrails", value)
+
+    @_builtins.property
+    @pulumi.getter(name="loggingCallbacks")
+    def logging_callbacks(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['TeamLoggingCallbackArgs']]]]:
+        """
+        Logging callback managed by Terraform. Requires Terraform 1.11 or later.
+        """
+        return pulumi.get(self, "logging_callbacks")
+
+    @logging_callbacks.setter
+    def logging_callbacks(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['TeamLoggingCallbackArgs']]]]):
+        pulumi.set(self, "logging_callbacks", value)
 
     @_builtins.property
     @pulumi.getter(name="maxBudget")
@@ -939,6 +973,7 @@ class Team(pulumi.CustomResource):
                  blocked: pulumi.Input[Optional[_builtins.bool]] = None,
                  budget_duration: pulumi.Input[Optional[_builtins.str]] = None,
                  guardrails: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 logging_callbacks: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TeamLoggingCallbackArgs', 'TeamLoggingCallbackArgsDict', 'outputs.TeamLoggingCallback']]]]] = None,
                  max_budget: pulumi.Input[Optional[_builtins.float]] = None,
                  metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  model_aliases: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -1088,6 +1123,31 @@ class Team(pulumi.CustomResource):
             }))
         ```
 
+        ## Logging callbacks
+
+        ```python
+        import pulumi
+        import json
+        import pulumi_litellm as litellm
+
+        example = litellm.Team("example",
+            logging_callbacks=[{
+                "callback_name": "langfuse",
+                "callback_vars_wo": json.dumps({
+                    "langfuse_public_key": langfuse_public_key,
+                    "langfuse_secret_key": langfuse_secret_key,
+                }),
+                "callback_vars_wo_version": 1,
+            }],
+            team_alias="logging-example")
+        ```
+
+        Set `callback_name` to the proxy callback name. `callback_type` accepts `success`, `failure`, or `success_and_failure` (the default). `callback_vars_wo` is a write-only JSON object with string values. Use `jsonencode({})` for callbacks without variables. Terraform does not save the value in plans or state. Bump `callback_vars_wo_version` when the values change, since Terraform cannot detect changes to the variables themselves. Use sensitive, ephemeral Terraform variables for secret inputs rather than hardcoding values.
+
+        Terraform manages only the team callbacks you declare, matching them by name and type. Refresh does not add other callbacks to the managed blocks, and rotating or removing managed callbacks leaves the others on the team. If you remove every block, Terraform removes only the callbacks it managed.
+
+        To migrate, remove `metadata.logging` from your configuration and declare the blocks instead. If you previously stored secret values in metadata, rotate them and review access to old plans, state, and logs.
+
         ## Note on Team Members
 
         Team members are managed through the separate `TeamMember` resource. This allows for more granular control over team membership and permissions. See the `TeamMember` resource documentation for details on managing team members.
@@ -1109,6 +1169,7 @@ class Team(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] blocked: Whether the team is blocked from making requests. Default is `false`.
         :param pulumi.Input[_builtins.str] budget_duration: Duration for the budget cycle. Valid values are:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] guardrails: List of guardrails applied to every request made by this team.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['TeamLoggingCallbackArgs', 'TeamLoggingCallbackArgsDict', 'outputs.TeamLoggingCallback']]]] logging_callbacks: Logging callback managed by Terraform. Requires Terraform 1.11 or later.
         :param pulumi.Input[_builtins.float] max_budget: Maximum budget allocated to the team.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metadata: A map of string metadata key-value pairs associated with the team. `tags` and `soft_budget_alerting_emails` are stored by the proxy under metadata but are managed through their own attributes below, not this map.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] model_aliases: Map of alias names to model names, letting the team call models under stable alias names.
@@ -1264,6 +1325,31 @@ class Team(pulumi.CustomResource):
             }))
         ```
 
+        ## Logging callbacks
+
+        ```python
+        import pulumi
+        import json
+        import pulumi_litellm as litellm
+
+        example = litellm.Team("example",
+            logging_callbacks=[{
+                "callback_name": "langfuse",
+                "callback_vars_wo": json.dumps({
+                    "langfuse_public_key": langfuse_public_key,
+                    "langfuse_secret_key": langfuse_secret_key,
+                }),
+                "callback_vars_wo_version": 1,
+            }],
+            team_alias="logging-example")
+        ```
+
+        Set `callback_name` to the proxy callback name. `callback_type` accepts `success`, `failure`, or `success_and_failure` (the default). `callback_vars_wo` is a write-only JSON object with string values. Use `jsonencode({})` for callbacks without variables. Terraform does not save the value in plans or state. Bump `callback_vars_wo_version` when the values change, since Terraform cannot detect changes to the variables themselves. Use sensitive, ephemeral Terraform variables for secret inputs rather than hardcoding values.
+
+        Terraform manages only the team callbacks you declare, matching them by name and type. Refresh does not add other callbacks to the managed blocks, and rotating or removing managed callbacks leaves the others on the team. If you remove every block, Terraform removes only the callbacks it managed.
+
+        To migrate, remove `metadata.logging` from your configuration and declare the blocks instead. If you previously stored secret values in metadata, rotate them and review access to old plans, state, and logs.
+
         ## Note on Team Members
 
         Team members are managed through the separate `TeamMember` resource. This allows for more granular control over team membership and permissions. See the `TeamMember` resource documentation for details on managing team members.
@@ -1298,6 +1384,7 @@ class Team(pulumi.CustomResource):
                  blocked: pulumi.Input[Optional[_builtins.bool]] = None,
                  budget_duration: pulumi.Input[Optional[_builtins.str]] = None,
                  guardrails: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 logging_callbacks: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TeamLoggingCallbackArgs', 'TeamLoggingCallbackArgsDict', 'outputs.TeamLoggingCallback']]]]] = None,
                  max_budget: pulumi.Input[Optional[_builtins.float]] = None,
                  metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  model_aliases: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -1335,6 +1422,7 @@ class Team(pulumi.CustomResource):
             __props__.__dict__["blocked"] = blocked
             __props__.__dict__["budget_duration"] = budget_duration
             __props__.__dict__["guardrails"] = guardrails
+            __props__.__dict__["logging_callbacks"] = logging_callbacks
             __props__.__dict__["max_budget"] = max_budget
             __props__.__dict__["metadata"] = metadata
             __props__.__dict__["model_aliases"] = model_aliases
@@ -1375,6 +1463,7 @@ class Team(pulumi.CustomResource):
             blocked: pulumi.Input[Optional[_builtins.bool]] = None,
             budget_duration: pulumi.Input[Optional[_builtins.str]] = None,
             guardrails: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            logging_callbacks: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TeamLoggingCallbackArgs', 'TeamLoggingCallbackArgsDict', 'outputs.TeamLoggingCallback']]]]] = None,
             max_budget: pulumi.Input[Optional[_builtins.float]] = None,
             metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             model_aliases: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -1410,6 +1499,7 @@ class Team(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] blocked: Whether the team is blocked from making requests. Default is `false`.
         :param pulumi.Input[_builtins.str] budget_duration: Duration for the budget cycle. Valid values are:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] guardrails: List of guardrails applied to every request made by this team.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['TeamLoggingCallbackArgs', 'TeamLoggingCallbackArgsDict', 'outputs.TeamLoggingCallback']]]] logging_callbacks: Logging callback managed by Terraform. Requires Terraform 1.11 or later.
         :param pulumi.Input[_builtins.float] max_budget: Maximum budget allocated to the team.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metadata: A map of string metadata key-value pairs associated with the team. `tags` and `soft_budget_alerting_emails` are stored by the proxy under metadata but are managed through their own attributes below, not this map.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] model_aliases: Map of alias names to model names, letting the team call models under stable alias names.
@@ -1443,6 +1533,7 @@ class Team(pulumi.CustomResource):
         __props__.__dict__["blocked"] = blocked
         __props__.__dict__["budget_duration"] = budget_duration
         __props__.__dict__["guardrails"] = guardrails
+        __props__.__dict__["logging_callbacks"] = logging_callbacks
         __props__.__dict__["max_budget"] = max_budget
         __props__.__dict__["metadata"] = metadata
         __props__.__dict__["model_aliases"] = model_aliases
@@ -1476,6 +1567,7 @@ class Team(pulumi.CustomResource):
             blocked: pulumi.Input[Optional[_builtins.bool]] = None,
             budget_duration: pulumi.Input[Optional[_builtins.str]] = None,
             guardrails: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            logging_callbacks: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TeamLoggingCallbackArgs', 'TeamLoggingCallbackArgsDict', 'outputs.TeamLoggingCallback']]]]] = None,
             max_budget: pulumi.Input[Optional[_builtins.float]] = None,
             metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             model_aliases: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -1505,6 +1597,7 @@ class Team(pulumi.CustomResource):
         __props__["blocked"] = blocked
         __props__["budgetDuration"] = budget_duration
         __props__["guardrails"] = guardrails
+        __props__["loggingCallbacks"] = logging_callbacks
         __props__["maxBudget"] = max_budget
         __props__["metadata"] = metadata
         __props__["modelAliases"] = model_aliases
@@ -1562,6 +1655,14 @@ class Team(pulumi.CustomResource):
         List of guardrails applied to every request made by this team.
         """
         return pulumi.get(self, "guardrails")
+
+    @_builtins.property
+    @pulumi.getter(name="loggingCallbacks")
+    def logging_callbacks(self) -> pulumi.Output[Optional[Sequence['outputs.TeamLoggingCallback']]]:
+        """
+        Logging callback managed by Terraform. Requires Terraform 1.11 or later.
+        """
+        return pulumi.get(self, "logging_callbacks")
 
     @_builtins.property
     @pulumi.getter(name="maxBudget")

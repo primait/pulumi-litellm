@@ -264,7 +264,7 @@ export class Model extends pulumi.CustomResource {
     /**
      * string. The intended use of the model. Valid values are:
      */
-    declare public readonly mode: pulumi.Output<string | undefined>;
+    declare public readonly mode: pulumi.Output<string>;
     /**
      * string. The base URL for the model provider's API.
      */
