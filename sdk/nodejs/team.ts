@@ -2,6 +2,8 @@
 // *** Do not edit by hand unless you're certain you know what you are doing! ***
 
 import * as pulumi from "@pulumi/pulumi";
+import * as inputs from "./types/input";
+import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
 /**
@@ -134,6 +136,31 @@ import * as utilities from "./utilities";
  * });
  * ```
  *
+ * ## Logging callbacks
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as litellm from "@pulumi/litellm";
+ *
+ * const example = new litellm.Team("example", {
+ *     loggingCallbacks: [{
+ *         callbackName: "langfuse",
+ *         callbackVarsWo: JSON.stringify({
+ *             langfuse_public_key: langfusePublicKey,
+ *             langfuse_secret_key: langfuseSecretKey,
+ *         }),
+ *         callbackVarsWoVersion: 1,
+ *     }],
+ *     teamAlias: "logging-example",
+ * });
+ * ```
+ *
+ * Set `callbackName` to the proxy callback name. `callbackType` accepts `success`, `failure`, or `successAndFailure` (the default). `callbackVarsWo` is a write-only JSON object with string values. Use `jsonencode({})` for callbacks without variables. Terraform does not save the value in plans or state. Bump `callbackVarsWoVersion` when the values change, since Terraform cannot detect changes to the variables themselves. Use sensitive, ephemeral Terraform variables for secret inputs rather than hardcoding values.
+ *
+ * Terraform manages only the team callbacks you declare, matching them by name and type. Refresh does not add other callbacks to the managed blocks, and rotating or removing managed callbacks leaves the others on the team. If you remove every block, Terraform removes only the callbacks it managed.
+ *
+ * To migrate, remove `metadata.logging` from your configuration and declare the blocks instead. If you previously stored secret values in metadata, rotate them and review access to old plans, state, and logs.
+ *
  * ## Note on Team Members
  *
  * Team members are managed through the separate `litellm.TeamMember` resource. This allows for more granular control over team membership and permissions. See the `litellm.TeamMember` resource documentation for details on managing team members.
@@ -203,6 +230,10 @@ export class Team extends pulumi.CustomResource {
      * List of guardrails applied to every request made by this team.
      */
     declare public readonly guardrails: pulumi.Output<string[] | undefined>;
+    /**
+     * Logging callback managed by Terraform. Requires Terraform 1.11 or later.
+     */
+    declare public readonly loggingCallbacks: pulumi.Output<outputs.TeamLoggingCallback[] | undefined>;
     /**
      * Maximum budget allocated to the team.
      */
@@ -317,6 +348,7 @@ export class Team extends pulumi.CustomResource {
             resourceInputs["blocked"] = state?.blocked;
             resourceInputs["budgetDuration"] = state?.budgetDuration;
             resourceInputs["guardrails"] = state?.guardrails;
+            resourceInputs["loggingCallbacks"] = state?.loggingCallbacks;
             resourceInputs["maxBudget"] = state?.maxBudget;
             resourceInputs["metadata"] = state?.metadata;
             resourceInputs["modelAliases"] = state?.modelAliases;
@@ -350,6 +382,7 @@ export class Team extends pulumi.CustomResource {
             resourceInputs["blocked"] = args?.blocked;
             resourceInputs["budgetDuration"] = args?.budgetDuration;
             resourceInputs["guardrails"] = args?.guardrails;
+            resourceInputs["loggingCallbacks"] = args?.loggingCallbacks;
             resourceInputs["maxBudget"] = args?.maxBudget;
             resourceInputs["metadata"] = args?.metadata;
             resourceInputs["modelAliases"] = args?.modelAliases;
@@ -400,6 +433,10 @@ export interface TeamState {
      * List of guardrails applied to every request made by this team.
      */
     guardrails?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Logging callback managed by Terraform. Requires Terraform 1.11 or later.
+     */
+    loggingCallbacks?: pulumi.Input<pulumi.Input<inputs.TeamLoggingCallback>[] | undefined>;
     /**
      * Maximum budget allocated to the team.
      */
@@ -518,6 +555,10 @@ export interface TeamArgs {
      * List of guardrails applied to every request made by this team.
      */
     guardrails?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Logging callback managed by Terraform. Requires Terraform 1.11 or later.
+     */
+    loggingCallbacks?: pulumi.Input<pulumi.Input<inputs.TeamLoggingCallback>[] | undefined>;
     /**
      * Maximum budget allocated to the team.
      */

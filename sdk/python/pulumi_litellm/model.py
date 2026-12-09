@@ -2303,7 +2303,7 @@ class Model(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter
-    def mode(self) -> pulumi.Output[Optional[_builtins.str]]:
+    def mode(self) -> pulumi.Output[_builtins.str]:
         """
         string. The intended use of the model. Valid values are:
         """

@@ -295,7 +295,7 @@ type Model struct {
 	// boolean. When set to `true`, merges reasoning content into the model's choices.
 	MergeReasoningContentInChoices pulumi.BoolPtrOutput `pulumi:"mergeReasoningContentInChoices"`
 	// string. The intended use of the model. Valid values are:
-	Mode pulumi.StringPtrOutput `pulumi:"mode"`
+	Mode pulumi.StringOutput `pulumi:"mode"`
 	// string. The base URL for the model provider's API.
 	ModelApiBase pulumi.StringPtrOutput `pulumi:"modelApiBase"`
 	// string (Sensitive). The API key for the underlying model provider. Sensitive attributes are hidden from Terraform output but still stored in plaintext in the state file; use `modelApiKeyWo` or a `Credential` referenced via `litellmCredentialName` to keep it out of state. Conflicts with `modelApiKeyWo`.
@@ -1176,8 +1176,8 @@ func (o ModelOutput) MergeReasoningContentInChoices() pulumi.BoolPtrOutput {
 }
 
 // string. The intended use of the model. Valid values are:
-func (o ModelOutput) Mode() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *Model) pulumi.StringPtrOutput { return v.Mode }).(pulumi.StringPtrOutput)
+func (o ModelOutput) Mode() pulumi.StringOutput {
+	return o.ApplyT(func(v *Model) pulumi.StringOutput { return v.Mode }).(pulumi.StringOutput)
 }
 
 // string. The base URL for the model provider's API.

@@ -222,10 +222,15 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := litellm.NewMcpServer(ctx, "crm", &litellm.McpServerArgs{
-//				ServerName:            pulumi.String("crm"),
-//				Url:                   pulumi.String("https://mcp.example.com/mcp"),
-//				Transport:             pulumi.String("http"),
-//				AuthType:              pulumi.String("oauth2"),
+//				ServerName: pulumi.String("crm"),
+//				Url:        pulumi.String("https://mcp.example.com/mcp"),
+//				Transport:  pulumi.String("http"),
+//				AuthType:   pulumi.String("oauth2"),
+//				Oauth2Flow: pulumi.String("client_credentials"),
+//				TokenUrl:   pulumi.String("https://id.example.com/oauth/token"),
+//				Scopes: pulumi.StringArray{
+//					pulumi.String("crm.read"),
+//				},
 //				ClientId:              pulumi.Any(crmClientId),
 //				ClientSecretWo:        pulumi.Any(crmClientSecret),
 //				ClientSecretWoVersion: pulumi.Int(1),
@@ -279,16 +284,23 @@ type McpServer struct {
 	// Alias for the MCP server
 	Alias pulumi.StringOutput `pulumi:"alias"`
 	// Arguments for the command (stdio transport)
-	Args pulumi.StringArrayOutput `pulumi:"args"`
+	Args     pulumi.StringArrayOutput `pulumi:"args"`
+	Audience pulumi.StringOutput      `pulumi:"audience"`
 	// Authentication type the proxy uses against this server (none, api_key, bearer_token, basic, authorization, oauth2, aws_sigv4, token, oauth2_token_exchange, oauth2_id_jag, true_passthrough, oauth_delegate)
 	AuthType pulumi.StringPtrOutput `pulumi:"authType"`
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// Write-only credential for api_key, bearer_token, basic and authorization auth types (the token or user:password). Sent to the proxy on every apply and never written to plan or state. Requires Terraform 1.11 or later. Bump authValueWoVersion to push a new value.
 	AuthValueWo pulumi.StringPtrOutput `pulumi:"authValueWo"`
 	// Version of auth_value_wo. Change it whenever authValueWo changes to trigger an update.
-	AuthValueWoVersion pulumi.IntPtrOutput `pulumi:"authValueWoVersion"`
+	AuthValueWoVersion        pulumi.IntPtrOutput    `pulumi:"authValueWoVersion"`
+	AuthorizationUrl          pulumi.StringOutput    `pulumi:"authorizationUrl"`
+	ClientAssertionSigningAlg pulumi.StringPtrOutput `pulumi:"clientAssertionSigningAlg"`
 	// OAuth 2.0 client id the proxy presents to the server's token endpoint (oauth2 auth types)
-	ClientId pulumi.StringPtrOutput `pulumi:"clientId"`
+	ClientId           pulumi.StringPtrOutput `pulumi:"clientId"`
+	ClientPrivateKeyId pulumi.StringPtrOutput `pulumi:"clientPrivateKeyId"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	ClientPrivateKeyWo        pulumi.StringPtrOutput `pulumi:"clientPrivateKeyWo"`
+	ClientPrivateKeyWoVersion pulumi.IntPtrOutput    `pulumi:"clientPrivateKeyWoVersion"`
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// Write-only OAuth 2.0 client secret paired with client_id. Sent to the proxy on every apply and never written to plan or state. Requires Terraform 1.11 or later. Bump clientSecretWoVersion to push a new value.
 	ClientSecretWo pulumi.StringPtrOutput `pulumi:"clientSecretWo"`
@@ -305,13 +317,24 @@ type McpServer struct {
 	// Environment variables for the command (stdio transport)
 	Env pulumi.StringMapOutput `pulumi:"env"`
 	// Error message from the last health check, if any.
-	HealthCheckError pulumi.StringOutput `pulumi:"healthCheckError"`
+	HealthCheckError      pulumi.StringOutput    `pulumi:"healthCheckError"`
+	IdJagResource         pulumi.StringPtrOutput `pulumi:"idJagResource"`
+	IdJagResourceClientId pulumi.StringPtrOutput `pulumi:"idJagResourceClientId"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	IdJagResourceClientSecretWo        pulumi.StringPtrOutput `pulumi:"idJagResourceClientSecretWo"`
+	IdJagResourceClientSecretWoVersion pulumi.IntPtrOutput    `pulumi:"idJagResourceClientSecretWoVersion"`
+	IdJagResourceTokenEndpoint         pulumi.StringPtrOutput `pulumi:"idJagResourceTokenEndpoint"`
+	IdJagSubjectSource                 pulumi.StringPtrOutput `pulumi:"idJagSubjectSource"`
+	Issuer                             pulumi.StringOutput    `pulumi:"issuer"`
 	// Timestamp of the last health check.
 	LastHealthCheck pulumi.StringOutput `pulumi:"lastHealthCheck"`
 	// List of access groups for the MCP server
 	McpAccessGroups pulumi.StringArrayOutput `pulumi:"mcpAccessGroups"`
 	// MCP server information and configuration
-	McpInfo McpServerMcpInfoPtrOutput `pulumi:"mcpInfo"`
+	McpInfo         McpServerMcpInfoPtrOutput `pulumi:"mcpInfo"`
+	Oauth2Flow      pulumi.StringOutput       `pulumi:"oauth2Flow"`
+	RegistrationUrl pulumi.StringOutput       `pulumi:"registrationUrl"`
+	Scopes          pulumi.StringArrayOutput  `pulumi:"scopes"`
 	// Unique identifier for the MCP server.
 	ServerId pulumi.StringOutput `pulumi:"serverId"`
 	// Name of the MCP server
@@ -319,13 +342,19 @@ type McpServer struct {
 	// MCP specification version
 	SpecVersion pulumi.StringPtrOutput `pulumi:"specVersion"`
 	// Current status of the MCP server.
-	Status pulumi.StringOutput `pulumi:"status"`
+	Status                  pulumi.StringOutput    `pulumi:"status"`
+	SubjectTokenType        pulumi.StringOutput    `pulumi:"subjectTokenType"`
+	TokenEndpointAuthMethod pulumi.StringPtrOutput `pulumi:"tokenEndpointAuthMethod"`
+	TokenExchangeEndpoint   pulumi.StringOutput    `pulumi:"tokenExchangeEndpoint"`
+	TokenExchangeProfile    pulumi.StringOutput    `pulumi:"tokenExchangeProfile"`
+	TokenUrl                pulumi.StringOutput    `pulumi:"tokenUrl"`
 	// Transport type for the MCP server (http, sse, stdio)
 	Transport pulumi.StringOutput `pulumi:"transport"`
 	// Timestamp when the server was last updated.
 	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
 	// User who last updated the server.
-	UpdatedBy pulumi.StringOutput `pulumi:"updatedBy"`
+	UpdatedBy        pulumi.StringOutput `pulumi:"updatedBy"`
+	UpstreamResource pulumi.StringOutput `pulumi:"upstreamResource"`
 	// URL of the MCP server
 	Url pulumi.StringOutput `pulumi:"url"`
 }
@@ -349,16 +378,24 @@ func NewMcpServer(ctx *pulumi.Context,
 	if args.AuthValueWo != nil {
 		args.AuthValueWo = pulumi.ToSecret(args.AuthValueWo).(pulumi.StringPtrInput)
 	}
+	if args.ClientPrivateKeyWo != nil {
+		args.ClientPrivateKeyWo = pulumi.ToSecret(args.ClientPrivateKeyWo).(pulumi.StringPtrInput)
+	}
 	if args.ClientSecretWo != nil {
 		args.ClientSecretWo = pulumi.ToSecret(args.ClientSecretWo).(pulumi.StringPtrInput)
 	}
 	if args.Env != nil {
 		args.Env = pulumi.ToSecret(args.Env).(pulumi.StringMapInput)
 	}
+	if args.IdJagResourceClientSecretWo != nil {
+		args.IdJagResourceClientSecretWo = pulumi.ToSecret(args.IdJagResourceClientSecretWo).(pulumi.StringPtrInput)
+	}
 	secrets := pulumi.AdditionalSecretOutputs([]string{
 		"authValueWo",
+		"clientPrivateKeyWo",
 		"clientSecretWo",
 		"env",
+		"idJagResourceClientSecretWo",
 	})
 	opts = append(opts, secrets)
 	opts = internal.PkgResourceDefaultOpts(opts)
@@ -387,16 +424,23 @@ type mcpServerState struct {
 	// Alias for the MCP server
 	Alias *string `pulumi:"alias"`
 	// Arguments for the command (stdio transport)
-	Args []string `pulumi:"args"`
+	Args     []string `pulumi:"args"`
+	Audience *string  `pulumi:"audience"`
 	// Authentication type the proxy uses against this server (none, api_key, bearer_token, basic, authorization, oauth2, aws_sigv4, token, oauth2_token_exchange, oauth2_id_jag, true_passthrough, oauth_delegate)
 	AuthType *string `pulumi:"authType"`
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// Write-only credential for api_key, bearer_token, basic and authorization auth types (the token or user:password). Sent to the proxy on every apply and never written to plan or state. Requires Terraform 1.11 or later. Bump authValueWoVersion to push a new value.
 	AuthValueWo *string `pulumi:"authValueWo"`
 	// Version of auth_value_wo. Change it whenever authValueWo changes to trigger an update.
-	AuthValueWoVersion *int `pulumi:"authValueWoVersion"`
+	AuthValueWoVersion        *int    `pulumi:"authValueWoVersion"`
+	AuthorizationUrl          *string `pulumi:"authorizationUrl"`
+	ClientAssertionSigningAlg *string `pulumi:"clientAssertionSigningAlg"`
 	// OAuth 2.0 client id the proxy presents to the server's token endpoint (oauth2 auth types)
-	ClientId *string `pulumi:"clientId"`
+	ClientId           *string `pulumi:"clientId"`
+	ClientPrivateKeyId *string `pulumi:"clientPrivateKeyId"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	ClientPrivateKeyWo        *string `pulumi:"clientPrivateKeyWo"`
+	ClientPrivateKeyWoVersion *int    `pulumi:"clientPrivateKeyWoVersion"`
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// Write-only OAuth 2.0 client secret paired with client_id. Sent to the proxy on every apply and never written to plan or state. Requires Terraform 1.11 or later. Bump clientSecretWoVersion to push a new value.
 	ClientSecretWo *string `pulumi:"clientSecretWo"`
@@ -413,13 +457,24 @@ type mcpServerState struct {
 	// Environment variables for the command (stdio transport)
 	Env map[string]string `pulumi:"env"`
 	// Error message from the last health check, if any.
-	HealthCheckError *string `pulumi:"healthCheckError"`
+	HealthCheckError      *string `pulumi:"healthCheckError"`
+	IdJagResource         *string `pulumi:"idJagResource"`
+	IdJagResourceClientId *string `pulumi:"idJagResourceClientId"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	IdJagResourceClientSecretWo        *string `pulumi:"idJagResourceClientSecretWo"`
+	IdJagResourceClientSecretWoVersion *int    `pulumi:"idJagResourceClientSecretWoVersion"`
+	IdJagResourceTokenEndpoint         *string `pulumi:"idJagResourceTokenEndpoint"`
+	IdJagSubjectSource                 *string `pulumi:"idJagSubjectSource"`
+	Issuer                             *string `pulumi:"issuer"`
 	// Timestamp of the last health check.
 	LastHealthCheck *string `pulumi:"lastHealthCheck"`
 	// List of access groups for the MCP server
 	McpAccessGroups []string `pulumi:"mcpAccessGroups"`
 	// MCP server information and configuration
-	McpInfo *McpServerMcpInfo `pulumi:"mcpInfo"`
+	McpInfo         *McpServerMcpInfo `pulumi:"mcpInfo"`
+	Oauth2Flow      *string           `pulumi:"oauth2Flow"`
+	RegistrationUrl *string           `pulumi:"registrationUrl"`
+	Scopes          []string          `pulumi:"scopes"`
 	// Unique identifier for the MCP server.
 	ServerId *string `pulumi:"serverId"`
 	// Name of the MCP server
@@ -427,13 +482,19 @@ type mcpServerState struct {
 	// MCP specification version
 	SpecVersion *string `pulumi:"specVersion"`
 	// Current status of the MCP server.
-	Status *string `pulumi:"status"`
+	Status                  *string `pulumi:"status"`
+	SubjectTokenType        *string `pulumi:"subjectTokenType"`
+	TokenEndpointAuthMethod *string `pulumi:"tokenEndpointAuthMethod"`
+	TokenExchangeEndpoint   *string `pulumi:"tokenExchangeEndpoint"`
+	TokenExchangeProfile    *string `pulumi:"tokenExchangeProfile"`
+	TokenUrl                *string `pulumi:"tokenUrl"`
 	// Transport type for the MCP server (http, sse, stdio)
 	Transport *string `pulumi:"transport"`
 	// Timestamp when the server was last updated.
 	UpdatedAt *string `pulumi:"updatedAt"`
 	// User who last updated the server.
-	UpdatedBy *string `pulumi:"updatedBy"`
+	UpdatedBy        *string `pulumi:"updatedBy"`
+	UpstreamResource *string `pulumi:"upstreamResource"`
 	// URL of the MCP server
 	Url *string `pulumi:"url"`
 }
@@ -442,16 +503,23 @@ type McpServerState struct {
 	// Alias for the MCP server
 	Alias pulumi.StringPtrInput
 	// Arguments for the command (stdio transport)
-	Args pulumi.StringArrayInput
+	Args     pulumi.StringArrayInput
+	Audience pulumi.StringPtrInput
 	// Authentication type the proxy uses against this server (none, api_key, bearer_token, basic, authorization, oauth2, aws_sigv4, token, oauth2_token_exchange, oauth2_id_jag, true_passthrough, oauth_delegate)
 	AuthType pulumi.StringPtrInput
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// Write-only credential for api_key, bearer_token, basic and authorization auth types (the token or user:password). Sent to the proxy on every apply and never written to plan or state. Requires Terraform 1.11 or later. Bump authValueWoVersion to push a new value.
 	AuthValueWo pulumi.StringPtrInput
 	// Version of auth_value_wo. Change it whenever authValueWo changes to trigger an update.
-	AuthValueWoVersion pulumi.IntPtrInput
+	AuthValueWoVersion        pulumi.IntPtrInput
+	AuthorizationUrl          pulumi.StringPtrInput
+	ClientAssertionSigningAlg pulumi.StringPtrInput
 	// OAuth 2.0 client id the proxy presents to the server's token endpoint (oauth2 auth types)
-	ClientId pulumi.StringPtrInput
+	ClientId           pulumi.StringPtrInput
+	ClientPrivateKeyId pulumi.StringPtrInput
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	ClientPrivateKeyWo        pulumi.StringPtrInput
+	ClientPrivateKeyWoVersion pulumi.IntPtrInput
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// Write-only OAuth 2.0 client secret paired with client_id. Sent to the proxy on every apply and never written to plan or state. Requires Terraform 1.11 or later. Bump clientSecretWoVersion to push a new value.
 	ClientSecretWo pulumi.StringPtrInput
@@ -468,13 +536,24 @@ type McpServerState struct {
 	// Environment variables for the command (stdio transport)
 	Env pulumi.StringMapInput
 	// Error message from the last health check, if any.
-	HealthCheckError pulumi.StringPtrInput
+	HealthCheckError      pulumi.StringPtrInput
+	IdJagResource         pulumi.StringPtrInput
+	IdJagResourceClientId pulumi.StringPtrInput
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	IdJagResourceClientSecretWo        pulumi.StringPtrInput
+	IdJagResourceClientSecretWoVersion pulumi.IntPtrInput
+	IdJagResourceTokenEndpoint         pulumi.StringPtrInput
+	IdJagSubjectSource                 pulumi.StringPtrInput
+	Issuer                             pulumi.StringPtrInput
 	// Timestamp of the last health check.
 	LastHealthCheck pulumi.StringPtrInput
 	// List of access groups for the MCP server
 	McpAccessGroups pulumi.StringArrayInput
 	// MCP server information and configuration
-	McpInfo McpServerMcpInfoPtrInput
+	McpInfo         McpServerMcpInfoPtrInput
+	Oauth2Flow      pulumi.StringPtrInput
+	RegistrationUrl pulumi.StringPtrInput
+	Scopes          pulumi.StringArrayInput
 	// Unique identifier for the MCP server.
 	ServerId pulumi.StringPtrInput
 	// Name of the MCP server
@@ -482,13 +561,19 @@ type McpServerState struct {
 	// MCP specification version
 	SpecVersion pulumi.StringPtrInput
 	// Current status of the MCP server.
-	Status pulumi.StringPtrInput
+	Status                  pulumi.StringPtrInput
+	SubjectTokenType        pulumi.StringPtrInput
+	TokenEndpointAuthMethod pulumi.StringPtrInput
+	TokenExchangeEndpoint   pulumi.StringPtrInput
+	TokenExchangeProfile    pulumi.StringPtrInput
+	TokenUrl                pulumi.StringPtrInput
 	// Transport type for the MCP server (http, sse, stdio)
 	Transport pulumi.StringPtrInput
 	// Timestamp when the server was last updated.
 	UpdatedAt pulumi.StringPtrInput
 	// User who last updated the server.
-	UpdatedBy pulumi.StringPtrInput
+	UpdatedBy        pulumi.StringPtrInput
+	UpstreamResource pulumi.StringPtrInput
 	// URL of the MCP server
 	Url pulumi.StringPtrInput
 }
@@ -507,16 +592,23 @@ type mcpServerArgs struct {
 	// Alias for the MCP server
 	Alias *string `pulumi:"alias"`
 	// Arguments for the command (stdio transport)
-	Args []string `pulumi:"args"`
+	Args     []string `pulumi:"args"`
+	Audience *string  `pulumi:"audience"`
 	// Authentication type the proxy uses against this server (none, api_key, bearer_token, basic, authorization, oauth2, aws_sigv4, token, oauth2_token_exchange, oauth2_id_jag, true_passthrough, oauth_delegate)
 	AuthType *string `pulumi:"authType"`
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// Write-only credential for api_key, bearer_token, basic and authorization auth types (the token or user:password). Sent to the proxy on every apply and never written to plan or state. Requires Terraform 1.11 or later. Bump authValueWoVersion to push a new value.
 	AuthValueWo *string `pulumi:"authValueWo"`
 	// Version of auth_value_wo. Change it whenever authValueWo changes to trigger an update.
-	AuthValueWoVersion *int `pulumi:"authValueWoVersion"`
+	AuthValueWoVersion        *int    `pulumi:"authValueWoVersion"`
+	AuthorizationUrl          *string `pulumi:"authorizationUrl"`
+	ClientAssertionSigningAlg *string `pulumi:"clientAssertionSigningAlg"`
 	// OAuth 2.0 client id the proxy presents to the server's token endpoint (oauth2 auth types)
-	ClientId *string `pulumi:"clientId"`
+	ClientId           *string `pulumi:"clientId"`
+	ClientPrivateKeyId *string `pulumi:"clientPrivateKeyId"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	ClientPrivateKeyWo        *string `pulumi:"clientPrivateKeyWo"`
+	ClientPrivateKeyWoVersion *int    `pulumi:"clientPrivateKeyWoVersion"`
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// Write-only OAuth 2.0 client secret paired with client_id. Sent to the proxy on every apply and never written to plan or state. Requires Terraform 1.11 or later. Bump clientSecretWoVersion to push a new value.
 	ClientSecretWo *string `pulumi:"clientSecretWo"`
@@ -527,17 +619,34 @@ type mcpServerArgs struct {
 	// Description of the MCP server
 	Description *string `pulumi:"description"`
 	// Environment variables for the command (stdio transport)
-	Env map[string]string `pulumi:"env"`
+	Env                   map[string]string `pulumi:"env"`
+	IdJagResource         *string           `pulumi:"idJagResource"`
+	IdJagResourceClientId *string           `pulumi:"idJagResourceClientId"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	IdJagResourceClientSecretWo        *string `pulumi:"idJagResourceClientSecretWo"`
+	IdJagResourceClientSecretWoVersion *int    `pulumi:"idJagResourceClientSecretWoVersion"`
+	IdJagResourceTokenEndpoint         *string `pulumi:"idJagResourceTokenEndpoint"`
+	IdJagSubjectSource                 *string `pulumi:"idJagSubjectSource"`
+	Issuer                             *string `pulumi:"issuer"`
 	// List of access groups for the MCP server
 	McpAccessGroups []string `pulumi:"mcpAccessGroups"`
 	// MCP server information and configuration
-	McpInfo *McpServerMcpInfo `pulumi:"mcpInfo"`
+	McpInfo         *McpServerMcpInfo `pulumi:"mcpInfo"`
+	Oauth2Flow      *string           `pulumi:"oauth2Flow"`
+	RegistrationUrl *string           `pulumi:"registrationUrl"`
+	Scopes          []string          `pulumi:"scopes"`
 	// Name of the MCP server
 	ServerName string `pulumi:"serverName"`
 	// MCP specification version
-	SpecVersion *string `pulumi:"specVersion"`
+	SpecVersion             *string `pulumi:"specVersion"`
+	SubjectTokenType        *string `pulumi:"subjectTokenType"`
+	TokenEndpointAuthMethod *string `pulumi:"tokenEndpointAuthMethod"`
+	TokenExchangeEndpoint   *string `pulumi:"tokenExchangeEndpoint"`
+	TokenExchangeProfile    *string `pulumi:"tokenExchangeProfile"`
+	TokenUrl                *string `pulumi:"tokenUrl"`
 	// Transport type for the MCP server (http, sse, stdio)
-	Transport string `pulumi:"transport"`
+	Transport        string  `pulumi:"transport"`
+	UpstreamResource *string `pulumi:"upstreamResource"`
 	// URL of the MCP server
 	Url string `pulumi:"url"`
 }
@@ -547,16 +656,23 @@ type McpServerArgs struct {
 	// Alias for the MCP server
 	Alias pulumi.StringPtrInput
 	// Arguments for the command (stdio transport)
-	Args pulumi.StringArrayInput
+	Args     pulumi.StringArrayInput
+	Audience pulumi.StringPtrInput
 	// Authentication type the proxy uses against this server (none, api_key, bearer_token, basic, authorization, oauth2, aws_sigv4, token, oauth2_token_exchange, oauth2_id_jag, true_passthrough, oauth_delegate)
 	AuthType pulumi.StringPtrInput
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// Write-only credential for api_key, bearer_token, basic and authorization auth types (the token or user:password). Sent to the proxy on every apply and never written to plan or state. Requires Terraform 1.11 or later. Bump authValueWoVersion to push a new value.
 	AuthValueWo pulumi.StringPtrInput
 	// Version of auth_value_wo. Change it whenever authValueWo changes to trigger an update.
-	AuthValueWoVersion pulumi.IntPtrInput
+	AuthValueWoVersion        pulumi.IntPtrInput
+	AuthorizationUrl          pulumi.StringPtrInput
+	ClientAssertionSigningAlg pulumi.StringPtrInput
 	// OAuth 2.0 client id the proxy presents to the server's token endpoint (oauth2 auth types)
-	ClientId pulumi.StringPtrInput
+	ClientId           pulumi.StringPtrInput
+	ClientPrivateKeyId pulumi.StringPtrInput
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	ClientPrivateKeyWo        pulumi.StringPtrInput
+	ClientPrivateKeyWoVersion pulumi.IntPtrInput
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// Write-only OAuth 2.0 client secret paired with client_id. Sent to the proxy on every apply and never written to plan or state. Requires Terraform 1.11 or later. Bump clientSecretWoVersion to push a new value.
 	ClientSecretWo pulumi.StringPtrInput
@@ -567,17 +683,34 @@ type McpServerArgs struct {
 	// Description of the MCP server
 	Description pulumi.StringPtrInput
 	// Environment variables for the command (stdio transport)
-	Env pulumi.StringMapInput
+	Env                   pulumi.StringMapInput
+	IdJagResource         pulumi.StringPtrInput
+	IdJagResourceClientId pulumi.StringPtrInput
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	IdJagResourceClientSecretWo        pulumi.StringPtrInput
+	IdJagResourceClientSecretWoVersion pulumi.IntPtrInput
+	IdJagResourceTokenEndpoint         pulumi.StringPtrInput
+	IdJagSubjectSource                 pulumi.StringPtrInput
+	Issuer                             pulumi.StringPtrInput
 	// List of access groups for the MCP server
 	McpAccessGroups pulumi.StringArrayInput
 	// MCP server information and configuration
-	McpInfo McpServerMcpInfoPtrInput
+	McpInfo         McpServerMcpInfoPtrInput
+	Oauth2Flow      pulumi.StringPtrInput
+	RegistrationUrl pulumi.StringPtrInput
+	Scopes          pulumi.StringArrayInput
 	// Name of the MCP server
 	ServerName pulumi.StringInput
 	// MCP specification version
-	SpecVersion pulumi.StringPtrInput
+	SpecVersion             pulumi.StringPtrInput
+	SubjectTokenType        pulumi.StringPtrInput
+	TokenEndpointAuthMethod pulumi.StringPtrInput
+	TokenExchangeEndpoint   pulumi.StringPtrInput
+	TokenExchangeProfile    pulumi.StringPtrInput
+	TokenUrl                pulumi.StringPtrInput
 	// Transport type for the MCP server (http, sse, stdio)
-	Transport pulumi.StringInput
+	Transport        pulumi.StringInput
+	UpstreamResource pulumi.StringPtrInput
 	// URL of the MCP server
 	Url pulumi.StringInput
 }
@@ -679,6 +812,10 @@ func (o McpServerOutput) Args() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *McpServer) pulumi.StringArrayOutput { return v.Args }).(pulumi.StringArrayOutput)
 }
 
+func (o McpServerOutput) Audience() pulumi.StringOutput {
+	return o.ApplyT(func(v *McpServer) pulumi.StringOutput { return v.Audience }).(pulumi.StringOutput)
+}
+
 // Authentication type the proxy uses against this server (none, api_key, bearer_token, basic, authorization, oauth2, aws_sigv4, token, oauth2_token_exchange, oauth2_id_jag, true_passthrough, oauth_delegate)
 func (o McpServerOutput) AuthType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *McpServer) pulumi.StringPtrOutput { return v.AuthType }).(pulumi.StringPtrOutput)
@@ -695,9 +832,30 @@ func (o McpServerOutput) AuthValueWoVersion() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *McpServer) pulumi.IntPtrOutput { return v.AuthValueWoVersion }).(pulumi.IntPtrOutput)
 }
 
+func (o McpServerOutput) AuthorizationUrl() pulumi.StringOutput {
+	return o.ApplyT(func(v *McpServer) pulumi.StringOutput { return v.AuthorizationUrl }).(pulumi.StringOutput)
+}
+
+func (o McpServerOutput) ClientAssertionSigningAlg() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *McpServer) pulumi.StringPtrOutput { return v.ClientAssertionSigningAlg }).(pulumi.StringPtrOutput)
+}
+
 // OAuth 2.0 client id the proxy presents to the server's token endpoint (oauth2 auth types)
 func (o McpServerOutput) ClientId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *McpServer) pulumi.StringPtrOutput { return v.ClientId }).(pulumi.StringPtrOutput)
+}
+
+func (o McpServerOutput) ClientPrivateKeyId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *McpServer) pulumi.StringPtrOutput { return v.ClientPrivateKeyId }).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+func (o McpServerOutput) ClientPrivateKeyWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *McpServer) pulumi.StringPtrOutput { return v.ClientPrivateKeyWo }).(pulumi.StringPtrOutput)
+}
+
+func (o McpServerOutput) ClientPrivateKeyWoVersion() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *McpServer) pulumi.IntPtrOutput { return v.ClientPrivateKeyWoVersion }).(pulumi.IntPtrOutput)
 }
 
 // **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
@@ -741,6 +899,35 @@ func (o McpServerOutput) HealthCheckError() pulumi.StringOutput {
 	return o.ApplyT(func(v *McpServer) pulumi.StringOutput { return v.HealthCheckError }).(pulumi.StringOutput)
 }
 
+func (o McpServerOutput) IdJagResource() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *McpServer) pulumi.StringPtrOutput { return v.IdJagResource }).(pulumi.StringPtrOutput)
+}
+
+func (o McpServerOutput) IdJagResourceClientId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *McpServer) pulumi.StringPtrOutput { return v.IdJagResourceClientId }).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+func (o McpServerOutput) IdJagResourceClientSecretWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *McpServer) pulumi.StringPtrOutput { return v.IdJagResourceClientSecretWo }).(pulumi.StringPtrOutput)
+}
+
+func (o McpServerOutput) IdJagResourceClientSecretWoVersion() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *McpServer) pulumi.IntPtrOutput { return v.IdJagResourceClientSecretWoVersion }).(pulumi.IntPtrOutput)
+}
+
+func (o McpServerOutput) IdJagResourceTokenEndpoint() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *McpServer) pulumi.StringPtrOutput { return v.IdJagResourceTokenEndpoint }).(pulumi.StringPtrOutput)
+}
+
+func (o McpServerOutput) IdJagSubjectSource() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *McpServer) pulumi.StringPtrOutput { return v.IdJagSubjectSource }).(pulumi.StringPtrOutput)
+}
+
+func (o McpServerOutput) Issuer() pulumi.StringOutput {
+	return o.ApplyT(func(v *McpServer) pulumi.StringOutput { return v.Issuer }).(pulumi.StringOutput)
+}
+
 // Timestamp of the last health check.
 func (o McpServerOutput) LastHealthCheck() pulumi.StringOutput {
 	return o.ApplyT(func(v *McpServer) pulumi.StringOutput { return v.LastHealthCheck }).(pulumi.StringOutput)
@@ -754,6 +941,18 @@ func (o McpServerOutput) McpAccessGroups() pulumi.StringArrayOutput {
 // MCP server information and configuration
 func (o McpServerOutput) McpInfo() McpServerMcpInfoPtrOutput {
 	return o.ApplyT(func(v *McpServer) McpServerMcpInfoPtrOutput { return v.McpInfo }).(McpServerMcpInfoPtrOutput)
+}
+
+func (o McpServerOutput) Oauth2Flow() pulumi.StringOutput {
+	return o.ApplyT(func(v *McpServer) pulumi.StringOutput { return v.Oauth2Flow }).(pulumi.StringOutput)
+}
+
+func (o McpServerOutput) RegistrationUrl() pulumi.StringOutput {
+	return o.ApplyT(func(v *McpServer) pulumi.StringOutput { return v.RegistrationUrl }).(pulumi.StringOutput)
+}
+
+func (o McpServerOutput) Scopes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *McpServer) pulumi.StringArrayOutput { return v.Scopes }).(pulumi.StringArrayOutput)
 }
 
 // Unique identifier for the MCP server.
@@ -776,6 +975,26 @@ func (o McpServerOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *McpServer) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
 
+func (o McpServerOutput) SubjectTokenType() pulumi.StringOutput {
+	return o.ApplyT(func(v *McpServer) pulumi.StringOutput { return v.SubjectTokenType }).(pulumi.StringOutput)
+}
+
+func (o McpServerOutput) TokenEndpointAuthMethod() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *McpServer) pulumi.StringPtrOutput { return v.TokenEndpointAuthMethod }).(pulumi.StringPtrOutput)
+}
+
+func (o McpServerOutput) TokenExchangeEndpoint() pulumi.StringOutput {
+	return o.ApplyT(func(v *McpServer) pulumi.StringOutput { return v.TokenExchangeEndpoint }).(pulumi.StringOutput)
+}
+
+func (o McpServerOutput) TokenExchangeProfile() pulumi.StringOutput {
+	return o.ApplyT(func(v *McpServer) pulumi.StringOutput { return v.TokenExchangeProfile }).(pulumi.StringOutput)
+}
+
+func (o McpServerOutput) TokenUrl() pulumi.StringOutput {
+	return o.ApplyT(func(v *McpServer) pulumi.StringOutput { return v.TokenUrl }).(pulumi.StringOutput)
+}
+
 // Transport type for the MCP server (http, sse, stdio)
 func (o McpServerOutput) Transport() pulumi.StringOutput {
 	return o.ApplyT(func(v *McpServer) pulumi.StringOutput { return v.Transport }).(pulumi.StringOutput)
@@ -789,6 +1008,10 @@ func (o McpServerOutput) UpdatedAt() pulumi.StringOutput {
 // User who last updated the server.
 func (o McpServerOutput) UpdatedBy() pulumi.StringOutput {
 	return o.ApplyT(func(v *McpServer) pulumi.StringOutput { return v.UpdatedBy }).(pulumi.StringOutput)
+}
+
+func (o McpServerOutput) UpstreamResource() pulumi.StringOutput {
+	return o.ApplyT(func(v *McpServer) pulumi.StringOutput { return v.UpstreamResource }).(pulumi.StringOutput)
 }
 
 // URL of the MCP server

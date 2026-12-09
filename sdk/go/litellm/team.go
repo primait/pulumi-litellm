@@ -235,6 +235,55 @@ import (
 //
 // ```
 //
+// ## Logging callbacks
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"encoding/json"
+//
+//	"github.com/primait/pulumi-litellm/sdk/go/litellm"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			tmpJSON0, err := json.Marshal(map[string]interface{}{
+//				"langfuse_public_key": langfusePublicKey,
+//				"langfuse_secret_key": langfuseSecretKey,
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			json0 := string(tmpJSON0)
+//			_, err = litellm.NewTeam(ctx, "example", &litellm.TeamArgs{
+//				LoggingCallbacks: litellm.TeamLoggingCallbackArray{
+//					&litellm.TeamLoggingCallbackArgs{
+//						CallbackName:          pulumi.String("langfuse"),
+//						CallbackVarsWo:        pulumi.String(json0),
+//						CallbackVarsWoVersion: pulumi.Int(1),
+//					},
+//				},
+//				TeamAlias: pulumi.String("logging-example"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// Set `callbackName` to the proxy callback name. `callbackType` accepts `success`, `failure`, or `successAndFailure` (the default). `callbackVarsWo` is a write-only JSON object with string values. Use `jsonencode({})` for callbacks without variables. Terraform does not save the value in plans or state. Bump `callbackVarsWoVersion` when the values change, since Terraform cannot detect changes to the variables themselves. Use sensitive, ephemeral Terraform variables for secret inputs rather than hardcoding values.
+//
+// Terraform manages only the team callbacks you declare, matching them by name and type. Refresh does not add other callbacks to the managed blocks, and rotating or removing managed callbacks leaves the others on the team. If you remove every block, Terraform removes only the callbacks it managed.
+//
+// To migrate, remove `metadata.logging` from your configuration and declare the blocks instead. If you previously stored secret values in metadata, rotate them and review access to old plans, state, and logs.
+//
 // ## Note on Team Members
 //
 // Team members are managed through the separate `TeamMember` resource. This allows for more granular control over team membership and permissions. See the `TeamMember` resource documentation for details on managing team members.
@@ -259,6 +308,8 @@ type Team struct {
 	BudgetDuration pulumi.StringPtrOutput `pulumi:"budgetDuration"`
 	// List of guardrails applied to every request made by this team.
 	Guardrails pulumi.StringArrayOutput `pulumi:"guardrails"`
+	// Logging callback managed by Terraform. Requires Terraform 1.11 or later.
+	LoggingCallbacks TeamLoggingCallbackArrayOutput `pulumi:"loggingCallbacks"`
 	// Maximum budget allocated to the team.
 	MaxBudget pulumi.Float64PtrOutput `pulumi:"maxBudget"`
 	// A map of string metadata key-value pairs associated with the team. `tags` and `softBudgetAlertingEmails` are stored by the proxy under metadata but are managed through their own attributes below, not this map.
@@ -350,6 +401,8 @@ type teamState struct {
 	BudgetDuration *string `pulumi:"budgetDuration"`
 	// List of guardrails applied to every request made by this team.
 	Guardrails []string `pulumi:"guardrails"`
+	// Logging callback managed by Terraform. Requires Terraform 1.11 or later.
+	LoggingCallbacks []TeamLoggingCallback `pulumi:"loggingCallbacks"`
 	// Maximum budget allocated to the team.
 	MaxBudget *float64 `pulumi:"maxBudget"`
 	// A map of string metadata key-value pairs associated with the team. `tags` and `softBudgetAlertingEmails` are stored by the proxy under metadata but are managed through their own attributes below, not this map.
@@ -409,6 +462,8 @@ type TeamState struct {
 	BudgetDuration pulumi.StringPtrInput
 	// List of guardrails applied to every request made by this team.
 	Guardrails pulumi.StringArrayInput
+	// Logging callback managed by Terraform. Requires Terraform 1.11 or later.
+	LoggingCallbacks TeamLoggingCallbackArrayInput
 	// Maximum budget allocated to the team.
 	MaxBudget pulumi.Float64PtrInput
 	// A map of string metadata key-value pairs associated with the team. `tags` and `softBudgetAlertingEmails` are stored by the proxy under metadata but are managed through their own attributes below, not this map.
@@ -478,6 +533,8 @@ type teamArgs struct {
 	BudgetDuration *string `pulumi:"budgetDuration"`
 	// List of guardrails applied to every request made by this team.
 	Guardrails []string `pulumi:"guardrails"`
+	// Logging callback managed by Terraform. Requires Terraform 1.11 or later.
+	LoggingCallbacks []TeamLoggingCallback `pulumi:"loggingCallbacks"`
 	// Maximum budget allocated to the team.
 	MaxBudget *float64 `pulumi:"maxBudget"`
 	// A map of string metadata key-value pairs associated with the team. `tags` and `softBudgetAlertingEmails` are stored by the proxy under metadata but are managed through their own attributes below, not this map.
@@ -538,6 +595,8 @@ type TeamArgs struct {
 	BudgetDuration pulumi.StringPtrInput
 	// List of guardrails applied to every request made by this team.
 	Guardrails pulumi.StringArrayInput
+	// Logging callback managed by Terraform. Requires Terraform 1.11 or later.
+	LoggingCallbacks TeamLoggingCallbackArrayInput
 	// Maximum budget allocated to the team.
 	MaxBudget pulumi.Float64PtrInput
 	// A map of string metadata key-value pairs associated with the team. `tags` and `softBudgetAlertingEmails` are stored by the proxy under metadata but are managed through their own attributes below, not this map.
@@ -693,6 +752,11 @@ func (o TeamOutput) BudgetDuration() pulumi.StringPtrOutput {
 // List of guardrails applied to every request made by this team.
 func (o TeamOutput) Guardrails() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Team) pulumi.StringArrayOutput { return v.Guardrails }).(pulumi.StringArrayOutput)
+}
+
+// Logging callback managed by Terraform. Requires Terraform 1.11 or later.
+func (o TeamOutput) LoggingCallbacks() TeamLoggingCallbackArrayOutput {
+	return o.ApplyT(func(v *Team) TeamLoggingCallbackArrayOutput { return v.LoggingCallbacks }).(TeamLoggingCallbackArrayOutput)
 }
 
 // Maximum budget allocated to the team.

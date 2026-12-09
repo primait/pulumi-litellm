@@ -203,6 +203,12 @@ namespace Pulumi.Litellm
     ///         Url = "https://mcp.example.com/mcp",
     ///         Transport = "http",
     ///         AuthType = "oauth2",
+    ///         Oauth2Flow = "client_credentials",
+    ///         TokenUrl = "https://id.example.com/oauth/token",
+    ///         Scopes = new[]
+    ///         {
+    ///             "crm.read",
+    ///         },
     ///         ClientId = crmClientId,
     ///         ClientSecretWo = crmClientSecret,
     ///         ClientSecretWoVersion = 1,
@@ -261,6 +267,9 @@ namespace Pulumi.Litellm
         [Output("args")]
         public Output<ImmutableArray<string>> Args { get; private set; } = null!;
 
+        [Output("audience")]
+        public Output<string> Audience { get; private set; } = null!;
+
         /// <summary>
         /// Authentication type the proxy uses against this server (none, api_key, bearer_token, basic, authorization, oauth2, aws_sigv4, token, oauth2_token_exchange, oauth2_id_jag, true_passthrough, oauth_delegate)
         /// </summary>
@@ -280,11 +289,29 @@ namespace Pulumi.Litellm
         [Output("authValueWoVersion")]
         public Output<int?> AuthValueWoVersion { get; private set; } = null!;
 
+        [Output("authorizationUrl")]
+        public Output<string> AuthorizationUrl { get; private set; } = null!;
+
+        [Output("clientAssertionSigningAlg")]
+        public Output<string?> ClientAssertionSigningAlg { get; private set; } = null!;
+
         /// <summary>
         /// OAuth 2.0 client id the proxy presents to the server's token endpoint (oauth2 auth types)
         /// </summary>
         [Output("clientId")]
         public Output<string?> ClientId { get; private set; } = null!;
+
+        [Output("clientPrivateKeyId")]
+        public Output<string?> ClientPrivateKeyId { get; private set; } = null!;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// </summary>
+        [Output("clientPrivateKeyWo")]
+        public Output<string?> ClientPrivateKeyWo { get; private set; } = null!;
+
+        [Output("clientPrivateKeyWoVersion")]
+        public Output<int?> ClientPrivateKeyWoVersion { get; private set; } = null!;
 
         /// <summary>
         /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
@@ -335,6 +362,30 @@ namespace Pulumi.Litellm
         [Output("healthCheckError")]
         public Output<string> HealthCheckError { get; private set; } = null!;
 
+        [Output("idJagResource")]
+        public Output<string?> IdJagResource { get; private set; } = null!;
+
+        [Output("idJagResourceClientId")]
+        public Output<string?> IdJagResourceClientId { get; private set; } = null!;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// </summary>
+        [Output("idJagResourceClientSecretWo")]
+        public Output<string?> IdJagResourceClientSecretWo { get; private set; } = null!;
+
+        [Output("idJagResourceClientSecretWoVersion")]
+        public Output<int?> IdJagResourceClientSecretWoVersion { get; private set; } = null!;
+
+        [Output("idJagResourceTokenEndpoint")]
+        public Output<string?> IdJagResourceTokenEndpoint { get; private set; } = null!;
+
+        [Output("idJagSubjectSource")]
+        public Output<string?> IdJagSubjectSource { get; private set; } = null!;
+
+        [Output("issuer")]
+        public Output<string> Issuer { get; private set; } = null!;
+
         /// <summary>
         /// Timestamp of the last health check.
         /// </summary>
@@ -352,6 +403,15 @@ namespace Pulumi.Litellm
         /// </summary>
         [Output("mcpInfo")]
         public Output<Outputs.McpServerMcpInfo?> McpInfo { get; private set; } = null!;
+
+        [Output("oauth2Flow")]
+        public Output<string> Oauth2Flow { get; private set; } = null!;
+
+        [Output("registrationUrl")]
+        public Output<string> RegistrationUrl { get; private set; } = null!;
+
+        [Output("scopes")]
+        public Output<ImmutableArray<string>> Scopes { get; private set; } = null!;
 
         /// <summary>
         /// Unique identifier for the MCP server.
@@ -377,6 +437,21 @@ namespace Pulumi.Litellm
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
 
+        [Output("subjectTokenType")]
+        public Output<string> SubjectTokenType { get; private set; } = null!;
+
+        [Output("tokenEndpointAuthMethod")]
+        public Output<string?> TokenEndpointAuthMethod { get; private set; } = null!;
+
+        [Output("tokenExchangeEndpoint")]
+        public Output<string> TokenExchangeEndpoint { get; private set; } = null!;
+
+        [Output("tokenExchangeProfile")]
+        public Output<string> TokenExchangeProfile { get; private set; } = null!;
+
+        [Output("tokenUrl")]
+        public Output<string> TokenUrl { get; private set; } = null!;
+
         /// <summary>
         /// Transport type for the MCP server (http, sse, stdio)
         /// </summary>
@@ -394,6 +469,9 @@ namespace Pulumi.Litellm
         /// </summary>
         [Output("updatedBy")]
         public Output<string> UpdatedBy { get; private set; } = null!;
+
+        [Output("upstreamResource")]
+        public Output<string> UpstreamResource { get; private set; } = null!;
 
         /// <summary>
         /// URL of the MCP server
@@ -428,8 +506,10 @@ namespace Pulumi.Litellm
                 AdditionalSecretOutputs =
                 {
                     "authValueWo",
+                    "clientPrivateKeyWo",
                     "clientSecretWo",
                     "env",
+                    "idJagResourceClientSecretWo",
                 },
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
@@ -472,6 +552,9 @@ namespace Pulumi.Litellm
             set => _args = value;
         }
 
+        [Input("audience")]
+        public Input<string>? Audience { get; set; }
+
         /// <summary>
         /// Authentication type the proxy uses against this server (none, api_key, bearer_token, basic, authorization, oauth2, aws_sigv4, token, oauth2_token_exchange, oauth2_id_jag, true_passthrough, oauth_delegate)
         /// </summary>
@@ -501,11 +584,39 @@ namespace Pulumi.Litellm
         [Input("authValueWoVersion")]
         public Input<int>? AuthValueWoVersion { get; set; }
 
+        [Input("authorizationUrl")]
+        public Input<string>? AuthorizationUrl { get; set; }
+
+        [Input("clientAssertionSigningAlg")]
+        public Input<string>? ClientAssertionSigningAlg { get; set; }
+
         /// <summary>
         /// OAuth 2.0 client id the proxy presents to the server's token endpoint (oauth2 auth types)
         /// </summary>
         [Input("clientId")]
         public Input<string>? ClientId { get; set; }
+
+        [Input("clientPrivateKeyId")]
+        public Input<string>? ClientPrivateKeyId { get; set; }
+
+        [Input("clientPrivateKeyWo")]
+        private Input<string>? _clientPrivateKeyWo;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// </summary>
+        public Input<string>? ClientPrivateKeyWo
+        {
+            get => _clientPrivateKeyWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _clientPrivateKeyWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        [Input("clientPrivateKeyWoVersion")]
+        public Input<int>? ClientPrivateKeyWoVersion { get; set; }
 
         [Input("clientSecretWo")]
         private Input<string>? _clientSecretWo;
@@ -558,6 +669,40 @@ namespace Pulumi.Litellm
             }
         }
 
+        [Input("idJagResource")]
+        public Input<string>? IdJagResource { get; set; }
+
+        [Input("idJagResourceClientId")]
+        public Input<string>? IdJagResourceClientId { get; set; }
+
+        [Input("idJagResourceClientSecretWo")]
+        private Input<string>? _idJagResourceClientSecretWo;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// </summary>
+        public Input<string>? IdJagResourceClientSecretWo
+        {
+            get => _idJagResourceClientSecretWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _idJagResourceClientSecretWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        [Input("idJagResourceClientSecretWoVersion")]
+        public Input<int>? IdJagResourceClientSecretWoVersion { get; set; }
+
+        [Input("idJagResourceTokenEndpoint")]
+        public Input<string>? IdJagResourceTokenEndpoint { get; set; }
+
+        [Input("idJagSubjectSource")]
+        public Input<string>? IdJagSubjectSource { get; set; }
+
+        [Input("issuer")]
+        public Input<string>? Issuer { get; set; }
+
         [Input("mcpAccessGroups")]
         private InputList<string>? _mcpAccessGroups;
 
@@ -576,6 +721,20 @@ namespace Pulumi.Litellm
         [Input("mcpInfo")]
         public Input<Inputs.McpServerMcpInfoArgs>? McpInfo { get; set; }
 
+        [Input("oauth2Flow")]
+        public Input<string>? Oauth2Flow { get; set; }
+
+        [Input("registrationUrl")]
+        public Input<string>? RegistrationUrl { get; set; }
+
+        [Input("scopes")]
+        private InputList<string>? _scopes;
+        public InputList<string> Scopes
+        {
+            get => _scopes ?? (_scopes = new InputList<string>());
+            set => _scopes = value;
+        }
+
         /// <summary>
         /// Name of the MCP server
         /// </summary>
@@ -588,11 +747,29 @@ namespace Pulumi.Litellm
         [Input("specVersion")]
         public Input<string>? SpecVersion { get; set; }
 
+        [Input("subjectTokenType")]
+        public Input<string>? SubjectTokenType { get; set; }
+
+        [Input("tokenEndpointAuthMethod")]
+        public Input<string>? TokenEndpointAuthMethod { get; set; }
+
+        [Input("tokenExchangeEndpoint")]
+        public Input<string>? TokenExchangeEndpoint { get; set; }
+
+        [Input("tokenExchangeProfile")]
+        public Input<string>? TokenExchangeProfile { get; set; }
+
+        [Input("tokenUrl")]
+        public Input<string>? TokenUrl { get; set; }
+
         /// <summary>
         /// Transport type for the MCP server (http, sse, stdio)
         /// </summary>
         [Input("transport", required: true)]
         public Input<string> Transport { get; set; } = null!;
+
+        [Input("upstreamResource")]
+        public Input<string>? UpstreamResource { get; set; }
 
         /// <summary>
         /// URL of the MCP server
@@ -626,6 +803,9 @@ namespace Pulumi.Litellm
             set => _args = value;
         }
 
+        [Input("audience")]
+        public Input<string>? Audience { get; set; }
+
         /// <summary>
         /// Authentication type the proxy uses against this server (none, api_key, bearer_token, basic, authorization, oauth2, aws_sigv4, token, oauth2_token_exchange, oauth2_id_jag, true_passthrough, oauth_delegate)
         /// </summary>
@@ -655,11 +835,39 @@ namespace Pulumi.Litellm
         [Input("authValueWoVersion")]
         public Input<int>? AuthValueWoVersion { get; set; }
 
+        [Input("authorizationUrl")]
+        public Input<string>? AuthorizationUrl { get; set; }
+
+        [Input("clientAssertionSigningAlg")]
+        public Input<string>? ClientAssertionSigningAlg { get; set; }
+
         /// <summary>
         /// OAuth 2.0 client id the proxy presents to the server's token endpoint (oauth2 auth types)
         /// </summary>
         [Input("clientId")]
         public Input<string>? ClientId { get; set; }
+
+        [Input("clientPrivateKeyId")]
+        public Input<string>? ClientPrivateKeyId { get; set; }
+
+        [Input("clientPrivateKeyWo")]
+        private Input<string>? _clientPrivateKeyWo;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// </summary>
+        public Input<string>? ClientPrivateKeyWo
+        {
+            get => _clientPrivateKeyWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _clientPrivateKeyWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        [Input("clientPrivateKeyWoVersion")]
+        public Input<int>? ClientPrivateKeyWoVersion { get; set; }
 
         [Input("clientSecretWo")]
         private Input<string>? _clientSecretWo;
@@ -730,6 +938,40 @@ namespace Pulumi.Litellm
         [Input("healthCheckError")]
         public Input<string>? HealthCheckError { get; set; }
 
+        [Input("idJagResource")]
+        public Input<string>? IdJagResource { get; set; }
+
+        [Input("idJagResourceClientId")]
+        public Input<string>? IdJagResourceClientId { get; set; }
+
+        [Input("idJagResourceClientSecretWo")]
+        private Input<string>? _idJagResourceClientSecretWo;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// </summary>
+        public Input<string>? IdJagResourceClientSecretWo
+        {
+            get => _idJagResourceClientSecretWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _idJagResourceClientSecretWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        [Input("idJagResourceClientSecretWoVersion")]
+        public Input<int>? IdJagResourceClientSecretWoVersion { get; set; }
+
+        [Input("idJagResourceTokenEndpoint")]
+        public Input<string>? IdJagResourceTokenEndpoint { get; set; }
+
+        [Input("idJagSubjectSource")]
+        public Input<string>? IdJagSubjectSource { get; set; }
+
+        [Input("issuer")]
+        public Input<string>? Issuer { get; set; }
+
         /// <summary>
         /// Timestamp of the last health check.
         /// </summary>
@@ -753,6 +995,20 @@ namespace Pulumi.Litellm
         /// </summary>
         [Input("mcpInfo")]
         public Input<Inputs.McpServerMcpInfoGetArgs>? McpInfo { get; set; }
+
+        [Input("oauth2Flow")]
+        public Input<string>? Oauth2Flow { get; set; }
+
+        [Input("registrationUrl")]
+        public Input<string>? RegistrationUrl { get; set; }
+
+        [Input("scopes")]
+        private InputList<string>? _scopes;
+        public InputList<string> Scopes
+        {
+            get => _scopes ?? (_scopes = new InputList<string>());
+            set => _scopes = value;
+        }
 
         /// <summary>
         /// Unique identifier for the MCP server.
@@ -778,6 +1034,21 @@ namespace Pulumi.Litellm
         [Input("status")]
         public Input<string>? Status { get; set; }
 
+        [Input("subjectTokenType")]
+        public Input<string>? SubjectTokenType { get; set; }
+
+        [Input("tokenEndpointAuthMethod")]
+        public Input<string>? TokenEndpointAuthMethod { get; set; }
+
+        [Input("tokenExchangeEndpoint")]
+        public Input<string>? TokenExchangeEndpoint { get; set; }
+
+        [Input("tokenExchangeProfile")]
+        public Input<string>? TokenExchangeProfile { get; set; }
+
+        [Input("tokenUrl")]
+        public Input<string>? TokenUrl { get; set; }
+
         /// <summary>
         /// Transport type for the MCP server (http, sse, stdio)
         /// </summary>
@@ -795,6 +1066,9 @@ namespace Pulumi.Litellm
         /// </summary>
         [Input("updatedBy")]
         public Input<string>? UpdatedBy { get; set; }
+
+        [Input("upstreamResource")]
+        public Input<string>? UpstreamResource { get; set; }
 
         /// <summary>
         /// URL of the MCP server

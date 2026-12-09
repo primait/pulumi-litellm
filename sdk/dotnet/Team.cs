@@ -197,6 +197,44 @@ namespace Pulumi.Litellm
     /// });
     /// ```
     /// 
+    /// ## Logging callbacks
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using System.Text.Json;
+    /// using Pulumi;
+    /// using Litellm = Pulumi.Litellm;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var example = new Litellm.Team("example", new()
+    ///     {
+    ///         LoggingCallbacks = new[]
+    ///         {
+    ///             new Litellm.Inputs.TeamLoggingCallbackArgs
+    ///             {
+    ///                 CallbackName = "langfuse",
+    ///                 CallbackVarsWo = JsonSerializer.Serialize(new Dictionary&lt;string, object?&gt;
+    ///                 {
+    ///                     ["langfuse_public_key"] = langfusePublicKey,
+    ///                     ["langfuse_secret_key"] = langfuseSecretKey,
+    ///                 }),
+    ///                 CallbackVarsWoVersion = 1,
+    ///             },
+    ///         },
+    ///         TeamAlias = "logging-example",
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// Set `CallbackName` to the proxy callback name. `CallbackType` accepts `Success`, `Failure`, or `SuccessAndFailure` (the default). `CallbackVarsWo` is a write-only JSON object with string values. Use `jsonencode({})` for callbacks without variables. Terraform does not save the value in plans or state. Bump `CallbackVarsWoVersion` when the values change, since Terraform cannot detect changes to the variables themselves. Use sensitive, ephemeral Terraform variables for secret inputs rather than hardcoding values.
+    /// 
+    /// Terraform manages only the team callbacks you declare, matching them by name and type. Refresh does not add other callbacks to the managed blocks, and rotating or removing managed callbacks leaves the others on the team. If you remove every block, Terraform removes only the callbacks it managed.
+    /// 
+    /// To migrate, remove `metadata.logging` from your configuration and declare the blocks instead. If you previously stored secret values in metadata, rotate them and review access to old plans, state, and logs.
+    /// 
     /// ## Note on Team Members
     /// 
     /// Team members are managed through the separate `litellm.TeamMember` resource. This allows for more granular control over team membership and permissions. See the `litellm.TeamMember` resource documentation for details on managing team members.
@@ -237,6 +275,12 @@ namespace Pulumi.Litellm
         /// </summary>
         [Output("guardrails")]
         public Output<ImmutableArray<string>> Guardrails { get; private set; } = null!;
+
+        /// <summary>
+        /// Logging callback managed by Terraform. Requires Terraform 1.11 or later.
+        /// </summary>
+        [Output("loggingCallbacks")]
+        public Output<ImmutableArray<Outputs.TeamLoggingCallback>> LoggingCallbacks { get; private set; } = null!;
 
         /// <summary>
         /// Maximum budget allocated to the team.
@@ -463,6 +507,18 @@ namespace Pulumi.Litellm
         {
             get => _guardrails ?? (_guardrails = new InputList<string>());
             set => _guardrails = value;
+        }
+
+        [Input("loggingCallbacks")]
+        private InputList<Inputs.TeamLoggingCallbackArgs>? _loggingCallbacks;
+
+        /// <summary>
+        /// Logging callback managed by Terraform. Requires Terraform 1.11 or later.
+        /// </summary>
+        public InputList<Inputs.TeamLoggingCallbackArgs> LoggingCallbacks
+        {
+            get => _loggingCallbacks ?? (_loggingCallbacks = new InputList<Inputs.TeamLoggingCallbackArgs>());
+            set => _loggingCallbacks = value;
         }
 
         /// <summary>
@@ -705,6 +761,18 @@ namespace Pulumi.Litellm
         {
             get => _guardrails ?? (_guardrails = new InputList<string>());
             set => _guardrails = value;
+        }
+
+        [Input("loggingCallbacks")]
+        private InputList<Inputs.TeamLoggingCallbackGetArgs>? _loggingCallbacks;
+
+        /// <summary>
+        /// Logging callback managed by Terraform. Requires Terraform 1.11 or later.
+        /// </summary>
+        public InputList<Inputs.TeamLoggingCallbackGetArgs> LoggingCallbacks
+        {
+            get => _loggingCallbacks ?? (_loggingCallbacks = new InputList<Inputs.TeamLoggingCallbackGetArgs>());
+            set => _loggingCallbacks = value;
         }
 
         /// <summary>

@@ -5,6 +5,20 @@ import * as pulumi from "@pulumi/pulumi";
 import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 
+export interface KeyLoggingCallback {
+    callbackName: pulumi.Input<string>;
+    callbackType?: pulumi.Input<string | undefined>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * JSON object of string values. Use jsonencode to supply it. Never stored in plan or state.
+     */
+    callbackVarsWo: pulumi.Input<string>;
+    /**
+     * Change this number whenever callbackVarsWo changes to send the new values.
+     */
+    callbackVarsWoVersion: pulumi.Input<number>;
+}
+
 export interface McpServerMcpInfo {
     /**
      * Description in MCP info.
@@ -39,6 +53,20 @@ export interface OrganizationMemberAddMember {
     role: pulumi.Input<string>;
     userEmail?: pulumi.Input<string | undefined>;
     userId?: pulumi.Input<string | undefined>;
+}
+
+export interface TeamLoggingCallback {
+    callbackName: pulumi.Input<string>;
+    callbackType?: pulumi.Input<string | undefined>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * JSON object of string values. Use jsonencode to supply it. Never stored in plan or state.
+     */
+    callbackVarsWo: pulumi.Input<string>;
+    /**
+     * Change this number whenever callbackVarsWo changes to send the new values.
+     */
+    callbackVarsWoVersion: pulumi.Input<number>;
 }
 
 export interface TeamMemberAddMember {
