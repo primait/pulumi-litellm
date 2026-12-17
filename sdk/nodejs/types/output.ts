@@ -676,6 +676,17 @@ export interface OrganizationMemberAddMember {
     userId?: string;
 }
 
+export interface TeamBudgetLimit {
+    /**
+     * Duration for the budget cycle. Valid values are:
+     */
+    budgetDuration: string;
+    /**
+     * Maximum budget allocated to the team.
+     */
+    maxBudget: number;
+}
+
 export interface TeamLoggingCallback {
     callbackName: string;
     callbackType?: string;

@@ -163,6 +163,40 @@ namespace Pulumi.Litellm
     /// });
     /// ```
     /// 
+    /// ### Team with Concurrent Budget Windows
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Litellm = Pulumi.Litellm;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var budgetWindows = new Litellm.Team("budget_windows", new()
+    ///     {
+    ///         TeamAlias = "budget-windows",
+    ///         MaxBudget = 1000.0,
+    ///         BudgetLimits = new[]
+    ///         {
+    ///             new Litellm.Inputs.TeamBudgetLimitArgs
+    ///             {
+    ///                 BudgetDuration = "1d",
+    ///                 MaxBudget = 10.0,
+    ///             },
+    ///             new Litellm.Inputs.TeamBudgetLimitArgs
+    ///             {
+    ///                 BudgetDuration = "1mo",
+    ///                 MaxBudget = 50.0,
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// The team has a lifetime cap of $1,000 and separate daily and monthly caps.
+    /// 
     /// ### Team with Per-Member Model Budgets
     /// 
     /// ```csharp
@@ -269,6 +303,12 @@ namespace Pulumi.Litellm
         /// </summary>
         [Output("budgetDuration")]
         public Output<string?> BudgetDuration { get; private set; } = null!;
+
+        /// <summary>
+        /// List of concurrent team budget windows. Each entry requires a `BudgetDuration` (for example `1d` or `1mo`) and a `MaxBudget` in USD. The proxy manages each window's reset time. Remove the argument or set it to `[]` to clear the windows.
+        /// </summary>
+        [Output("budgetLimits")]
+        public Output<ImmutableArray<Outputs.TeamBudgetLimit>> BudgetLimits { get; private set; } = null!;
 
         /// <summary>
         /// List of guardrails applied to every request made by this team.
@@ -496,6 +536,18 @@ namespace Pulumi.Litellm
         /// </summary>
         [Input("budgetDuration")]
         public Input<string>? BudgetDuration { get; set; }
+
+        [Input("budgetLimits")]
+        private InputList<Inputs.TeamBudgetLimitArgs>? _budgetLimits;
+
+        /// <summary>
+        /// List of concurrent team budget windows. Each entry requires a `BudgetDuration` (for example `1d` or `1mo`) and a `MaxBudget` in USD. The proxy manages each window's reset time. Remove the argument or set it to `[]` to clear the windows.
+        /// </summary>
+        public InputList<Inputs.TeamBudgetLimitArgs> BudgetLimits
+        {
+            get => _budgetLimits ?? (_budgetLimits = new InputList<Inputs.TeamBudgetLimitArgs>());
+            set => _budgetLimits = value;
+        }
 
         [Input("guardrails")]
         private InputList<string>? _guardrails;
@@ -750,6 +802,18 @@ namespace Pulumi.Litellm
         /// </summary>
         [Input("budgetDuration")]
         public Input<string>? BudgetDuration { get; set; }
+
+        [Input("budgetLimits")]
+        private InputList<Inputs.TeamBudgetLimitGetArgs>? _budgetLimits;
+
+        /// <summary>
+        /// List of concurrent team budget windows. Each entry requires a `BudgetDuration` (for example `1d` or `1mo`) and a `MaxBudget` in USD. The proxy manages each window's reset time. Remove the argument or set it to `[]` to clear the windows.
+        /// </summary>
+        public InputList<Inputs.TeamBudgetLimitGetArgs> BudgetLimits
+        {
+            get => _budgetLimits ?? (_budgetLimits = new InputList<Inputs.TeamBudgetLimitGetArgs>());
+            set => _budgetLimits = value;
+        }
 
         [Input("guardrails")]
         private InputList<string>? _guardrails;

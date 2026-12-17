@@ -590,6 +590,112 @@ func (o OrganizationMemberAddMemberArrayOutput) Index(i pulumi.IntInput) Organiz
 	}).(OrganizationMemberAddMemberOutput)
 }
 
+type TeamBudgetLimit struct {
+	// Duration for the budget cycle. Valid values are:
+	BudgetDuration string `pulumi:"budgetDuration"`
+	// Maximum budget allocated to the team.
+	MaxBudget float64 `pulumi:"maxBudget"`
+}
+
+// TeamBudgetLimitInput is an input type that accepts TeamBudgetLimitArgs and TeamBudgetLimitOutput values.
+// You can construct a concrete instance of `TeamBudgetLimitInput` via:
+//
+//	TeamBudgetLimitArgs{...}
+type TeamBudgetLimitInput interface {
+	pulumi.Input
+
+	ToTeamBudgetLimitOutput() TeamBudgetLimitOutput
+	ToTeamBudgetLimitOutputWithContext(context.Context) TeamBudgetLimitOutput
+}
+
+type TeamBudgetLimitArgs struct {
+	// Duration for the budget cycle. Valid values are:
+	BudgetDuration pulumi.StringInput `pulumi:"budgetDuration"`
+	// Maximum budget allocated to the team.
+	MaxBudget pulumi.Float64Input `pulumi:"maxBudget"`
+}
+
+func (TeamBudgetLimitArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TeamBudgetLimit)(nil)).Elem()
+}
+
+func (i TeamBudgetLimitArgs) ToTeamBudgetLimitOutput() TeamBudgetLimitOutput {
+	return i.ToTeamBudgetLimitOutputWithContext(context.Background())
+}
+
+func (i TeamBudgetLimitArgs) ToTeamBudgetLimitOutputWithContext(ctx context.Context) TeamBudgetLimitOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TeamBudgetLimitOutput)
+}
+
+// TeamBudgetLimitArrayInput is an input type that accepts TeamBudgetLimitArray and TeamBudgetLimitArrayOutput values.
+// You can construct a concrete instance of `TeamBudgetLimitArrayInput` via:
+//
+//	TeamBudgetLimitArray{ TeamBudgetLimitArgs{...} }
+type TeamBudgetLimitArrayInput interface {
+	pulumi.Input
+
+	ToTeamBudgetLimitArrayOutput() TeamBudgetLimitArrayOutput
+	ToTeamBudgetLimitArrayOutputWithContext(context.Context) TeamBudgetLimitArrayOutput
+}
+
+type TeamBudgetLimitArray []TeamBudgetLimitInput
+
+func (TeamBudgetLimitArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]TeamBudgetLimit)(nil)).Elem()
+}
+
+func (i TeamBudgetLimitArray) ToTeamBudgetLimitArrayOutput() TeamBudgetLimitArrayOutput {
+	return i.ToTeamBudgetLimitArrayOutputWithContext(context.Background())
+}
+
+func (i TeamBudgetLimitArray) ToTeamBudgetLimitArrayOutputWithContext(ctx context.Context) TeamBudgetLimitArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TeamBudgetLimitArrayOutput)
+}
+
+type TeamBudgetLimitOutput struct{ *pulumi.OutputState }
+
+func (TeamBudgetLimitOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TeamBudgetLimit)(nil)).Elem()
+}
+
+func (o TeamBudgetLimitOutput) ToTeamBudgetLimitOutput() TeamBudgetLimitOutput {
+	return o
+}
+
+func (o TeamBudgetLimitOutput) ToTeamBudgetLimitOutputWithContext(ctx context.Context) TeamBudgetLimitOutput {
+	return o
+}
+
+// Duration for the budget cycle. Valid values are:
+func (o TeamBudgetLimitOutput) BudgetDuration() pulumi.StringOutput {
+	return o.ApplyT(func(v TeamBudgetLimit) string { return v.BudgetDuration }).(pulumi.StringOutput)
+}
+
+// Maximum budget allocated to the team.
+func (o TeamBudgetLimitOutput) MaxBudget() pulumi.Float64Output {
+	return o.ApplyT(func(v TeamBudgetLimit) float64 { return v.MaxBudget }).(pulumi.Float64Output)
+}
+
+type TeamBudgetLimitArrayOutput struct{ *pulumi.OutputState }
+
+func (TeamBudgetLimitArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]TeamBudgetLimit)(nil)).Elem()
+}
+
+func (o TeamBudgetLimitArrayOutput) ToTeamBudgetLimitArrayOutput() TeamBudgetLimitArrayOutput {
+	return o
+}
+
+func (o TeamBudgetLimitArrayOutput) ToTeamBudgetLimitArrayOutputWithContext(ctx context.Context) TeamBudgetLimitArrayOutput {
+	return o
+}
+
+func (o TeamBudgetLimitArrayOutput) Index(i pulumi.IntInput) TeamBudgetLimitOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) TeamBudgetLimit {
+		return vs[0].([]TeamBudgetLimit)[vs[1].(int)]
+	}).(TeamBudgetLimitOutput)
+}
+
 type TeamLoggingCallback struct {
 	CallbackName string  `pulumi:"callbackName"`
 	CallbackType *string `pulumi:"callbackType"`
@@ -3496,6 +3602,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*McpServerMcpInfoMcpServerCostInfoPtrInput)(nil)).Elem(), McpServerMcpInfoMcpServerCostInfoArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OrganizationMemberAddMemberInput)(nil)).Elem(), OrganizationMemberAddMemberArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OrganizationMemberAddMemberArrayInput)(nil)).Elem(), OrganizationMemberAddMemberArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TeamBudgetLimitInput)(nil)).Elem(), TeamBudgetLimitArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TeamBudgetLimitArrayInput)(nil)).Elem(), TeamBudgetLimitArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TeamLoggingCallbackInput)(nil)).Elem(), TeamLoggingCallbackArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TeamLoggingCallbackArrayInput)(nil)).Elem(), TeamLoggingCallbackArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TeamMemberAddMemberInput)(nil)).Elem(), TeamMemberAddMemberArgs{})
@@ -3538,6 +3646,8 @@ func init() {
 	pulumi.RegisterOutputType(McpServerMcpInfoMcpServerCostInfoPtrOutput{})
 	pulumi.RegisterOutputType(OrganizationMemberAddMemberOutput{})
 	pulumi.RegisterOutputType(OrganizationMemberAddMemberArrayOutput{})
+	pulumi.RegisterOutputType(TeamBudgetLimitOutput{})
+	pulumi.RegisterOutputType(TeamBudgetLimitArrayOutput{})
 	pulumi.RegisterOutputType(TeamLoggingCallbackOutput{})
 	pulumi.RegisterOutputType(TeamLoggingCallbackArrayOutput{})
 	pulumi.RegisterOutputType(TeamMemberAddMemberOutput{})

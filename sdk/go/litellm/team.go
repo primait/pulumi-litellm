@@ -190,6 +190,45 @@ import (
 //
 // ```
 //
+// ### Team with Concurrent Budget Windows
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/primait/pulumi-litellm/sdk/go/litellm"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := litellm.NewTeam(ctx, "budget_windows", &litellm.TeamArgs{
+//				TeamAlias: pulumi.String("budget-windows"),
+//				MaxBudget: pulumi.Float64(1000),
+//				BudgetLimits: litellm.TeamBudgetLimitArray{
+//					&litellm.TeamBudgetLimitArgs{
+//						BudgetDuration: pulumi.String("1d"),
+//						MaxBudget:      pulumi.Float64(10),
+//					},
+//					&litellm.TeamBudgetLimitArgs{
+//						BudgetDuration: pulumi.String("1mo"),
+//						MaxBudget:      pulumi.Float64(50),
+//					},
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// The team has a lifetime cap of $1,000 and separate daily and monthly caps.
+//
 // ### Team with Per-Member Model Budgets
 //
 // ```go
@@ -306,6 +345,8 @@ type Team struct {
 	Blocked pulumi.BoolPtrOutput `pulumi:"blocked"`
 	// Duration for the budget cycle. Valid values are:
 	BudgetDuration pulumi.StringPtrOutput `pulumi:"budgetDuration"`
+	// List of concurrent team budget windows. Each entry requires a `budgetDuration` (for example `1d` or `1mo`) and a `maxBudget` in USD. The proxy manages each window's reset time. Remove the argument or set it to `[]` to clear the windows.
+	BudgetLimits TeamBudgetLimitArrayOutput `pulumi:"budgetLimits"`
 	// List of guardrails applied to every request made by this team.
 	Guardrails pulumi.StringArrayOutput `pulumi:"guardrails"`
 	// Logging callback managed by Terraform. Requires Terraform 1.11 or later.
@@ -399,6 +440,8 @@ type teamState struct {
 	Blocked *bool `pulumi:"blocked"`
 	// Duration for the budget cycle. Valid values are:
 	BudgetDuration *string `pulumi:"budgetDuration"`
+	// List of concurrent team budget windows. Each entry requires a `budgetDuration` (for example `1d` or `1mo`) and a `maxBudget` in USD. The proxy manages each window's reset time. Remove the argument or set it to `[]` to clear the windows.
+	BudgetLimits []TeamBudgetLimit `pulumi:"budgetLimits"`
 	// List of guardrails applied to every request made by this team.
 	Guardrails []string `pulumi:"guardrails"`
 	// Logging callback managed by Terraform. Requires Terraform 1.11 or later.
@@ -460,6 +503,8 @@ type TeamState struct {
 	Blocked pulumi.BoolPtrInput
 	// Duration for the budget cycle. Valid values are:
 	BudgetDuration pulumi.StringPtrInput
+	// List of concurrent team budget windows. Each entry requires a `budgetDuration` (for example `1d` or `1mo`) and a `maxBudget` in USD. The proxy manages each window's reset time. Remove the argument or set it to `[]` to clear the windows.
+	BudgetLimits TeamBudgetLimitArrayInput
 	// List of guardrails applied to every request made by this team.
 	Guardrails pulumi.StringArrayInput
 	// Logging callback managed by Terraform. Requires Terraform 1.11 or later.
@@ -531,6 +576,8 @@ type teamArgs struct {
 	Blocked *bool `pulumi:"blocked"`
 	// Duration for the budget cycle. Valid values are:
 	BudgetDuration *string `pulumi:"budgetDuration"`
+	// List of concurrent team budget windows. Each entry requires a `budgetDuration` (for example `1d` or `1mo`) and a `maxBudget` in USD. The proxy manages each window's reset time. Remove the argument or set it to `[]` to clear the windows.
+	BudgetLimits []TeamBudgetLimit `pulumi:"budgetLimits"`
 	// List of guardrails applied to every request made by this team.
 	Guardrails []string `pulumi:"guardrails"`
 	// Logging callback managed by Terraform. Requires Terraform 1.11 or later.
@@ -593,6 +640,8 @@ type TeamArgs struct {
 	Blocked pulumi.BoolPtrInput
 	// Duration for the budget cycle. Valid values are:
 	BudgetDuration pulumi.StringPtrInput
+	// List of concurrent team budget windows. Each entry requires a `budgetDuration` (for example `1d` or `1mo`) and a `maxBudget` in USD. The proxy manages each window's reset time. Remove the argument or set it to `[]` to clear the windows.
+	BudgetLimits TeamBudgetLimitArrayInput
 	// List of guardrails applied to every request made by this team.
 	Guardrails pulumi.StringArrayInput
 	// Logging callback managed by Terraform. Requires Terraform 1.11 or later.
@@ -747,6 +796,11 @@ func (o TeamOutput) Blocked() pulumi.BoolPtrOutput {
 // Duration for the budget cycle. Valid values are:
 func (o TeamOutput) BudgetDuration() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Team) pulumi.StringPtrOutput { return v.BudgetDuration }).(pulumi.StringPtrOutput)
+}
+
+// List of concurrent team budget windows. Each entry requires a `budgetDuration` (for example `1d` or `1mo`) and a `maxBudget` in USD. The proxy manages each window's reset time. Remove the argument or set it to `[]` to clear the windows.
+func (o TeamOutput) BudgetLimits() TeamBudgetLimitArrayOutput {
+	return o.ApplyT(func(v *Team) TeamBudgetLimitArrayOutput { return v.BudgetLimits }).(TeamBudgetLimitArrayOutput)
 }
 
 // List of guardrails applied to every request made by this team.

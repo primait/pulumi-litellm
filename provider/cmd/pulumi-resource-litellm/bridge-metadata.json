@@ -152,6 +152,9 @@
                     "allowed_passthrough_routes": {
                         "maxItemsOne": false
                     },
+                    "budget_limits": {
+                        "maxItemsOne": false
+                    },
                     "guardrails": {
                         "maxItemsOne": false
                     },

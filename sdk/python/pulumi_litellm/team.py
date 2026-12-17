@@ -25,6 +25,7 @@ class TeamArgs:
                  allowed_passthrough_routes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  blocked: pulumi.Input[Optional[_builtins.bool]] = None,
                  budget_duration: pulumi.Input[Optional[_builtins.str]] = None,
+                 budget_limits: pulumi.Input[Optional[Sequence[pulumi.Input['TeamBudgetLimitArgs']]]] = None,
                  guardrails: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  logging_callbacks: pulumi.Input[Optional[Sequence[pulumi.Input['TeamLoggingCallbackArgs']]]] = None,
                  max_budget: pulumi.Input[Optional[_builtins.float]] = None,
@@ -57,6 +58,7 @@ class TeamArgs:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_passthrough_routes: List of pass-through routes this team is allowed to call.
         :param pulumi.Input[_builtins.bool] blocked: Whether the team is blocked from making requests. Default is `false`.
         :param pulumi.Input[_builtins.str] budget_duration: Duration for the budget cycle. Valid values are:
+        :param pulumi.Input[Sequence[pulumi.Input['TeamBudgetLimitArgs']]] budget_limits: List of concurrent team budget windows. Each entry requires a `budget_duration` (for example `1d` or `1mo`) and a `max_budget` in USD. The proxy manages each window's reset time. Remove the argument or set it to `[]` to clear the windows.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] guardrails: List of guardrails applied to every request made by this team.
         :param pulumi.Input[Sequence[pulumi.Input['TeamLoggingCallbackArgs']]] logging_callbacks: Logging callback managed by Terraform. Requires Terraform 1.11 or later.
         :param pulumi.Input[_builtins.float] max_budget: Maximum budget allocated to the team.
@@ -90,6 +92,8 @@ class TeamArgs:
             pulumi.set(__self__, "blocked", blocked)
         if budget_duration is not None:
             pulumi.set(__self__, "budget_duration", budget_duration)
+        if budget_limits is not None:
+            pulumi.set(__self__, "budget_limits", budget_limits)
         if guardrails is not None:
             pulumi.set(__self__, "guardrails", guardrails)
         if logging_callbacks is not None:
@@ -188,6 +192,18 @@ class TeamArgs:
     @budget_duration.setter
     def budget_duration(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "budget_duration", value)
+
+    @_builtins.property
+    @pulumi.getter(name="budgetLimits")
+    def budget_limits(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['TeamBudgetLimitArgs']]]]:
+        """
+        List of concurrent team budget windows. Each entry requires a `budget_duration` (for example `1d` or `1mo`) and a `max_budget` in USD. The proxy manages each window's reset time. Remove the argument or set it to `[]` to clear the windows.
+        """
+        return pulumi.get(self, "budget_limits")
+
+    @budget_limits.setter
+    def budget_limits(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['TeamBudgetLimitArgs']]]]):
+        pulumi.set(self, "budget_limits", value)
 
     @_builtins.property
     @pulumi.getter
@@ -496,6 +512,7 @@ class _TeamState:
                  allowed_passthrough_routes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  blocked: pulumi.Input[Optional[_builtins.bool]] = None,
                  budget_duration: pulumi.Input[Optional[_builtins.str]] = None,
+                 budget_limits: pulumi.Input[Optional[Sequence[pulumi.Input['TeamBudgetLimitArgs']]]] = None,
                  guardrails: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  logging_callbacks: pulumi.Input[Optional[Sequence[pulumi.Input['TeamLoggingCallbackArgs']]]] = None,
                  max_budget: pulumi.Input[Optional[_builtins.float]] = None,
@@ -528,6 +545,7 @@ class _TeamState:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_passthrough_routes: List of pass-through routes this team is allowed to call.
         :param pulumi.Input[_builtins.bool] blocked: Whether the team is blocked from making requests. Default is `false`.
         :param pulumi.Input[_builtins.str] budget_duration: Duration for the budget cycle. Valid values are:
+        :param pulumi.Input[Sequence[pulumi.Input['TeamBudgetLimitArgs']]] budget_limits: List of concurrent team budget windows. Each entry requires a `budget_duration` (for example `1d` or `1mo`) and a `max_budget` in USD. The proxy manages each window's reset time. Remove the argument or set it to `[]` to clear the windows.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] guardrails: List of guardrails applied to every request made by this team.
         :param pulumi.Input[Sequence[pulumi.Input['TeamLoggingCallbackArgs']]] logging_callbacks: Logging callback managed by Terraform. Requires Terraform 1.11 or later.
         :param pulumi.Input[_builtins.float] max_budget: Maximum budget allocated to the team.
@@ -561,6 +579,8 @@ class _TeamState:
             pulumi.set(__self__, "blocked", blocked)
         if budget_duration is not None:
             pulumi.set(__self__, "budget_duration", budget_duration)
+        if budget_limits is not None:
+            pulumi.set(__self__, "budget_limits", budget_limits)
         if guardrails is not None:
             pulumi.set(__self__, "guardrails", guardrails)
         if logging_callbacks is not None:
@@ -649,6 +669,18 @@ class _TeamState:
     @budget_duration.setter
     def budget_duration(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "budget_duration", value)
+
+    @_builtins.property
+    @pulumi.getter(name="budgetLimits")
+    def budget_limits(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['TeamBudgetLimitArgs']]]]:
+        """
+        List of concurrent team budget windows. Each entry requires a `budget_duration` (for example `1d` or `1mo`) and a `max_budget` in USD. The proxy manages each window's reset time. Remove the argument or set it to `[]` to clear the windows.
+        """
+        return pulumi.get(self, "budget_limits")
+
+    @budget_limits.setter
+    def budget_limits(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['TeamBudgetLimitArgs']]]]):
+        pulumi.set(self, "budget_limits", value)
 
     @_builtins.property
     @pulumi.getter
@@ -972,6 +1004,7 @@ class Team(pulumi.CustomResource):
                  allowed_passthrough_routes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  blocked: pulumi.Input[Optional[_builtins.bool]] = None,
                  budget_duration: pulumi.Input[Optional[_builtins.str]] = None,
+                 budget_limits: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TeamBudgetLimitArgs', 'TeamBudgetLimitArgsDict', 'outputs.TeamBudgetLimit']]]]] = None,
                  guardrails: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  logging_callbacks: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TeamLoggingCallbackArgs', 'TeamLoggingCallbackArgsDict', 'outputs.TeamLoggingCallback']]]]] = None,
                  max_budget: pulumi.Input[Optional[_builtins.float]] = None,
@@ -1100,6 +1133,29 @@ class Team(pulumi.CustomResource):
             team_member_permissions=["view_spend"])
         ```
 
+        ### Team with Concurrent Budget Windows
+
+        ```python
+        import pulumi
+        import pulumi_litellm as litellm
+
+        budget_windows = litellm.Team("budget_windows",
+            team_alias="budget-windows",
+            max_budget=float(1000),
+            budget_limits=[
+                {
+                    "budget_duration": "1d",
+                    "max_budget": float(10),
+                },
+                {
+                    "budget_duration": "1mo",
+                    "max_budget": float(50),
+                },
+            ])
+        ```
+
+        The team has a lifetime cap of $1,000 and separate daily and monthly caps.
+
         ### Team with Per-Member Model Budgets
 
         ```python
@@ -1168,6 +1224,7 @@ class Team(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_passthrough_routes: List of pass-through routes this team is allowed to call.
         :param pulumi.Input[_builtins.bool] blocked: Whether the team is blocked from making requests. Default is `false`.
         :param pulumi.Input[_builtins.str] budget_duration: Duration for the budget cycle. Valid values are:
+        :param pulumi.Input[Sequence[pulumi.Input[Union['TeamBudgetLimitArgs', 'TeamBudgetLimitArgsDict', 'outputs.TeamBudgetLimit']]]] budget_limits: List of concurrent team budget windows. Each entry requires a `budget_duration` (for example `1d` or `1mo`) and a `max_budget` in USD. The proxy manages each window's reset time. Remove the argument or set it to `[]` to clear the windows.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] guardrails: List of guardrails applied to every request made by this team.
         :param pulumi.Input[Sequence[pulumi.Input[Union['TeamLoggingCallbackArgs', 'TeamLoggingCallbackArgsDict', 'outputs.TeamLoggingCallback']]]] logging_callbacks: Logging callback managed by Terraform. Requires Terraform 1.11 or later.
         :param pulumi.Input[_builtins.float] max_budget: Maximum budget allocated to the team.
@@ -1302,6 +1359,29 @@ class Team(pulumi.CustomResource):
             team_member_permissions=["view_spend"])
         ```
 
+        ### Team with Concurrent Budget Windows
+
+        ```python
+        import pulumi
+        import pulumi_litellm as litellm
+
+        budget_windows = litellm.Team("budget_windows",
+            team_alias="budget-windows",
+            max_budget=float(1000),
+            budget_limits=[
+                {
+                    "budget_duration": "1d",
+                    "max_budget": float(10),
+                },
+                {
+                    "budget_duration": "1mo",
+                    "max_budget": float(50),
+                },
+            ])
+        ```
+
+        The team has a lifetime cap of $1,000 and separate daily and monthly caps.
+
         ### Team with Per-Member Model Budgets
 
         ```python
@@ -1383,6 +1463,7 @@ class Team(pulumi.CustomResource):
                  allowed_passthrough_routes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  blocked: pulumi.Input[Optional[_builtins.bool]] = None,
                  budget_duration: pulumi.Input[Optional[_builtins.str]] = None,
+                 budget_limits: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TeamBudgetLimitArgs', 'TeamBudgetLimitArgsDict', 'outputs.TeamBudgetLimit']]]]] = None,
                  guardrails: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  logging_callbacks: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TeamLoggingCallbackArgs', 'TeamLoggingCallbackArgsDict', 'outputs.TeamLoggingCallback']]]]] = None,
                  max_budget: pulumi.Input[Optional[_builtins.float]] = None,
@@ -1421,6 +1502,7 @@ class Team(pulumi.CustomResource):
             __props__.__dict__["allowed_passthrough_routes"] = allowed_passthrough_routes
             __props__.__dict__["blocked"] = blocked
             __props__.__dict__["budget_duration"] = budget_duration
+            __props__.__dict__["budget_limits"] = budget_limits
             __props__.__dict__["guardrails"] = guardrails
             __props__.__dict__["logging_callbacks"] = logging_callbacks
             __props__.__dict__["max_budget"] = max_budget
@@ -1462,6 +1544,7 @@ class Team(pulumi.CustomResource):
             allowed_passthrough_routes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             blocked: pulumi.Input[Optional[_builtins.bool]] = None,
             budget_duration: pulumi.Input[Optional[_builtins.str]] = None,
+            budget_limits: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TeamBudgetLimitArgs', 'TeamBudgetLimitArgsDict', 'outputs.TeamBudgetLimit']]]]] = None,
             guardrails: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             logging_callbacks: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TeamLoggingCallbackArgs', 'TeamLoggingCallbackArgsDict', 'outputs.TeamLoggingCallback']]]]] = None,
             max_budget: pulumi.Input[Optional[_builtins.float]] = None,
@@ -1498,6 +1581,7 @@ class Team(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_passthrough_routes: List of pass-through routes this team is allowed to call.
         :param pulumi.Input[_builtins.bool] blocked: Whether the team is blocked from making requests. Default is `false`.
         :param pulumi.Input[_builtins.str] budget_duration: Duration for the budget cycle. Valid values are:
+        :param pulumi.Input[Sequence[pulumi.Input[Union['TeamBudgetLimitArgs', 'TeamBudgetLimitArgsDict', 'outputs.TeamBudgetLimit']]]] budget_limits: List of concurrent team budget windows. Each entry requires a `budget_duration` (for example `1d` or `1mo`) and a `max_budget` in USD. The proxy manages each window's reset time. Remove the argument or set it to `[]` to clear the windows.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] guardrails: List of guardrails applied to every request made by this team.
         :param pulumi.Input[Sequence[pulumi.Input[Union['TeamLoggingCallbackArgs', 'TeamLoggingCallbackArgsDict', 'outputs.TeamLoggingCallback']]]] logging_callbacks: Logging callback managed by Terraform. Requires Terraform 1.11 or later.
         :param pulumi.Input[_builtins.float] max_budget: Maximum budget allocated to the team.
@@ -1532,6 +1616,7 @@ class Team(pulumi.CustomResource):
         __props__.__dict__["allowed_passthrough_routes"] = allowed_passthrough_routes
         __props__.__dict__["blocked"] = blocked
         __props__.__dict__["budget_duration"] = budget_duration
+        __props__.__dict__["budget_limits"] = budget_limits
         __props__.__dict__["guardrails"] = guardrails
         __props__.__dict__["logging_callbacks"] = logging_callbacks
         __props__.__dict__["max_budget"] = max_budget
@@ -1566,6 +1651,7 @@ class Team(pulumi.CustomResource):
             allowed_passthrough_routes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             blocked: pulumi.Input[Optional[_builtins.bool]] = None,
             budget_duration: pulumi.Input[Optional[_builtins.str]] = None,
+            budget_limits: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TeamBudgetLimitArgs', 'TeamBudgetLimitArgsDict', 'outputs.TeamBudgetLimit']]]]] = None,
             guardrails: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             logging_callbacks: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TeamLoggingCallbackArgs', 'TeamLoggingCallbackArgsDict', 'outputs.TeamLoggingCallback']]]]] = None,
             max_budget: pulumi.Input[Optional[_builtins.float]] = None,
@@ -1596,6 +1682,7 @@ class Team(pulumi.CustomResource):
         __props__["allowedPassthroughRoutes"] = allowed_passthrough_routes
         __props__["blocked"] = blocked
         __props__["budgetDuration"] = budget_duration
+        __props__["budgetLimits"] = budget_limits
         __props__["guardrails"] = guardrails
         __props__["loggingCallbacks"] = logging_callbacks
         __props__["maxBudget"] = max_budget
@@ -1647,6 +1734,14 @@ class Team(pulumi.CustomResource):
         Duration for the budget cycle. Valid values are:
         """
         return pulumi.get(self, "budget_duration")
+
+    @_builtins.property
+    @pulumi.getter(name="budgetLimits")
+    def budget_limits(self) -> pulumi.Output[Optional[Sequence['outputs.TeamBudgetLimit']]]:
+        """
+        List of concurrent team budget windows. Each entry requires a `budget_duration` (for example `1d` or `1mo`) and a `max_budget` in USD. The proxy manages each window's reset time. Remove the argument or set it to `[]` to clear the windows.
+        """
+        return pulumi.get(self, "budget_limits")
 
     @_builtins.property
     @pulumi.getter
