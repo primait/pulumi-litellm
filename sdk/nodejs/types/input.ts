@@ -55,6 +55,17 @@ export interface OrganizationMemberAddMember {
     userId?: pulumi.Input<string | undefined>;
 }
 
+export interface TeamBudgetLimit {
+    /**
+     * Duration for the budget cycle. Valid values are:
+     */
+    budgetDuration: pulumi.Input<string>;
+    /**
+     * Maximum budget allocated to the team.
+     */
+    maxBudget: pulumi.Input<number>;
+}
+
 export interface TeamLoggingCallback {
     callbackName: pulumi.Input<string>;
     callbackType?: pulumi.Input<string | undefined>;

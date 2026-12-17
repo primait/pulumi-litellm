@@ -20,6 +20,7 @@ __all__ = [
     'McpServerMcpInfo',
     'McpServerMcpInfoMcpServerCostInfo',
     'OrganizationMemberAddMember',
+    'TeamBudgetLimit',
     'TeamLoggingCallback',
     'TeamMemberAddMember',
     'GetAccessGroupsAccessGroupResult',
@@ -279,6 +280,54 @@ class OrganizationMemberAddMember(dict):
     @pulumi.getter(name="userId")
     def user_id(self) -> Optional[_builtins.str]:
         return pulumi.get(self, "user_id")
+
+
+@pulumi.output_type
+class TeamBudgetLimit(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "budgetDuration":
+            suggest = "budget_duration"
+        elif key == "maxBudget":
+            suggest = "max_budget"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in TeamBudgetLimit. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        TeamBudgetLimit.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        TeamBudgetLimit.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 budget_duration: _builtins.str,
+                 max_budget: _builtins.float):
+        """
+        :param _builtins.str budget_duration: Duration for the budget cycle. Valid values are:
+        :param _builtins.float max_budget: Maximum budget allocated to the team.
+        """
+        pulumi.set(__self__, "budget_duration", budget_duration)
+        pulumi.set(__self__, "max_budget", max_budget)
+
+    @_builtins.property
+    @pulumi.getter(name="budgetDuration")
+    def budget_duration(self) -> _builtins.str:
+        """
+        Duration for the budget cycle. Valid values are:
+        """
+        return pulumi.get(self, "budget_duration")
+
+    @_builtins.property
+    @pulumi.getter(name="maxBudget")
+    def max_budget(self) -> _builtins.float:
+        """
+        Maximum budget allocated to the team.
+        """
+        return pulumi.get(self, "max_budget")
 
 
 @pulumi.output_type

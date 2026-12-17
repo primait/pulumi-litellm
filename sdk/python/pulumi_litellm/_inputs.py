@@ -23,6 +23,8 @@ __all__ = [
     'McpServerMcpInfoMcpServerCostInfoArgsDict',
     'OrganizationMemberAddMemberArgs',
     'OrganizationMemberAddMemberArgsDict',
+    'TeamBudgetLimitArgs',
+    'TeamBudgetLimitArgsDict',
     'TeamLoggingCallbackArgs',
     'TeamLoggingCallbackArgsDict',
     'TeamMemberAddMemberArgs',
@@ -285,6 +287,53 @@ class OrganizationMemberAddMemberArgs:
     @user_id.setter
     def user_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "user_id", value)
+
+
+class TeamBudgetLimitArgsDict(TypedDict):
+    budget_duration: pulumi.Input[_builtins.str]
+    """
+    Duration for the budget cycle. Valid values are:
+    """
+    max_budget: pulumi.Input[_builtins.float]
+    """
+    Maximum budget allocated to the team.
+    """
+
+@pulumi.input_type
+class TeamBudgetLimitArgs:
+    def __init__(__self__, *,
+                 budget_duration: pulumi.Input[_builtins.str],
+                 max_budget: pulumi.Input[_builtins.float]):
+        """
+        :param pulumi.Input[_builtins.str] budget_duration: Duration for the budget cycle. Valid values are:
+        :param pulumi.Input[_builtins.float] max_budget: Maximum budget allocated to the team.
+        """
+        pulumi.set(__self__, "budget_duration", budget_duration)
+        pulumi.set(__self__, "max_budget", max_budget)
+
+    @_builtins.property
+    @pulumi.getter(name="budgetDuration")
+    def budget_duration(self) -> pulumi.Input[_builtins.str]:
+        """
+        Duration for the budget cycle. Valid values are:
+        """
+        return pulumi.get(self, "budget_duration")
+
+    @budget_duration.setter
+    def budget_duration(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "budget_duration", value)
+
+    @_builtins.property
+    @pulumi.getter(name="maxBudget")
+    def max_budget(self) -> pulumi.Input[_builtins.float]:
+        """
+        Maximum budget allocated to the team.
+        """
+        return pulumi.get(self, "max_budget")
+
+    @max_budget.setter
+    def max_budget(self, value: pulumi.Input[_builtins.float]):
+        pulumi.set(self, "max_budget", value)
 
 
 class TeamLoggingCallbackArgsDict(TypedDict):

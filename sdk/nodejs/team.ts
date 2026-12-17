@@ -113,6 +113,30 @@ import * as utilities from "./utilities";
  * });
  * ```
  *
+ * ### Team with Concurrent Budget Windows
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as litellm from "@pulumi/litellm";
+ *
+ * const budgetWindows = new litellm.Team("budget_windows", {
+ *     teamAlias: "budget-windows",
+ *     maxBudget: 1000,
+ *     budgetLimits: [
+ *         {
+ *             budgetDuration: "1d",
+ *             maxBudget: 10,
+ *         },
+ *         {
+ *             budgetDuration: "1mo",
+ *             maxBudget: 50,
+ *         },
+ *     ],
+ * });
+ * ```
+ *
+ * The team has a lifetime cap of $1,000 and separate daily and monthly caps.
+ *
  * ### Team with Per-Member Model Budgets
  *
  * ```typescript
@@ -226,6 +250,10 @@ export class Team extends pulumi.CustomResource {
      * Duration for the budget cycle. Valid values are:
      */
     declare public readonly budgetDuration: pulumi.Output<string | undefined>;
+    /**
+     * List of concurrent team budget windows. Each entry requires a `budgetDuration` (for example `1d` or `1mo`) and a `maxBudget` in USD. The proxy manages each window's reset time. Remove the argument or set it to `[]` to clear the windows.
+     */
+    declare public readonly budgetLimits: pulumi.Output<outputs.TeamBudgetLimit[] | undefined>;
     /**
      * List of guardrails applied to every request made by this team.
      */
@@ -347,6 +375,7 @@ export class Team extends pulumi.CustomResource {
             resourceInputs["allowedPassthroughRoutes"] = state?.allowedPassthroughRoutes;
             resourceInputs["blocked"] = state?.blocked;
             resourceInputs["budgetDuration"] = state?.budgetDuration;
+            resourceInputs["budgetLimits"] = state?.budgetLimits;
             resourceInputs["guardrails"] = state?.guardrails;
             resourceInputs["loggingCallbacks"] = state?.loggingCallbacks;
             resourceInputs["maxBudget"] = state?.maxBudget;
@@ -381,6 +410,7 @@ export class Team extends pulumi.CustomResource {
             resourceInputs["allowedPassthroughRoutes"] = args?.allowedPassthroughRoutes;
             resourceInputs["blocked"] = args?.blocked;
             resourceInputs["budgetDuration"] = args?.budgetDuration;
+            resourceInputs["budgetLimits"] = args?.budgetLimits;
             resourceInputs["guardrails"] = args?.guardrails;
             resourceInputs["loggingCallbacks"] = args?.loggingCallbacks;
             resourceInputs["maxBudget"] = args?.maxBudget;
@@ -429,6 +459,10 @@ export interface TeamState {
      * Duration for the budget cycle. Valid values are:
      */
     budgetDuration?: pulumi.Input<string | undefined>;
+    /**
+     * List of concurrent team budget windows. Each entry requires a `budgetDuration` (for example `1d` or `1mo`) and a `maxBudget` in USD. The proxy manages each window's reset time. Remove the argument or set it to `[]` to clear the windows.
+     */
+    budgetLimits?: pulumi.Input<pulumi.Input<inputs.TeamBudgetLimit>[] | undefined>;
     /**
      * List of guardrails applied to every request made by this team.
      */
@@ -551,6 +585,10 @@ export interface TeamArgs {
      * Duration for the budget cycle. Valid values are:
      */
     budgetDuration?: pulumi.Input<string | undefined>;
+    /**
+     * List of concurrent team budget windows. Each entry requires a `budgetDuration` (for example `1d` or `1mo`) and a `maxBudget` in USD. The proxy manages each window's reset time. Remove the argument or set it to `[]` to clear the windows.
+     */
+    budgetLimits?: pulumi.Input<pulumi.Input<inputs.TeamBudgetLimit>[] | undefined>;
     /**
      * List of guardrails applied to every request made by this team.
      */
