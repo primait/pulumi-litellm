@@ -179,6 +179,10 @@ func providerWithAccess(start accessProxyStarter) tfbridge.ProviderInfo {
 		JavaScript: &tfbridge.JavaScriptInfo{
 			// RespectSchemaVersion ensures the SDK is generated linking to the correct version of the provider.
 			RespectSchemaVersion: true,
+			TypeScriptVersion:    "^7.0.2",
+			DevDependencies: map[string]string{
+				"@types/node": "^26",
+			},
 		},
 		Python: &tfbridge.PythonInfo{
 			// RespectSchemaVersion ensures the SDK is generated linking to the correct version of the provider.
