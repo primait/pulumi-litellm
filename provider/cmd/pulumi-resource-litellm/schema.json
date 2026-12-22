@@ -31,6 +31,10 @@
         "nodejs": {
             "packageDescription": "pulumi provider of the litellm TF provider github.com/BerriAI/terraform-provider-litellm",
             "readme": "\u003e This provider is a derived work of the [Terraform Provider](https://github.com/BerriAI/terraform-provider-litellm)\n\u003e distributed under [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0.html). If you encounter a bug or missing feature,\n\u003e first check the [`pulumi-litellm` repo](https://github.com/primait/pulumi-litellm/issues); however, if that doesn't turn up anything,\n\u003e please consult the source [`terraform-provider-litellm` repo](https://github.com/BerriAI/terraform-provider-litellm/issues).",
+            "devDependencies": {
+                "@types/node": "^26"
+            },
+            "typescriptVersion": "^7.0.2",
             "compatibility": "tfbridge20",
             "disableUnionOutputTypes": true,
             "respectSchemaVersion": true
