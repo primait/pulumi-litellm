@@ -26,6 +26,14 @@
             "litellm_credential": {
                 "current": "litellm:index/credential:Credential"
             },
+            "litellm_customer": {
+                "current": "litellm:index/customer:Customer",
+                "fields": {
+                    "models": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "litellm_fallback": {
                 "current": "litellm:index/fallback:Fallback",
                 "fields": {
@@ -137,6 +145,17 @@
             },
             "litellm_search_tool": {
                 "current": "litellm:index/searchTool:SearchTool"
+            },
+            "litellm_skill": {
+                "current": "litellm:index/skill:Skill",
+                "fields": {
+                    "author": {
+                        "maxItemsOne": true
+                    },
+                    "keywords": {
+                        "maxItemsOne": false
+                    }
+                }
             },
             "litellm_tag": {
                 "current": "litellm:index/tag:Tag",
@@ -295,6 +314,32 @@
             },
             "litellm_credential": {
                 "current": "litellm:index/getCredential:getCredential"
+            },
+            "litellm_customer": {
+                "current": "litellm:index/getCustomer:getCustomer",
+                "fields": {
+                    "models": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "litellm_customers": {
+                "current": "litellm:index/getCustomers:getCustomers",
+                "fields": {
+                    "customers": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "models": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "ids": {
+                        "maxItemsOne": false
+                    }
+                }
             },
             "litellm_fallback": {
                 "current": "litellm:index/getFallback:getFallback",
@@ -471,6 +516,38 @@
                     },
                     "search_tools": {
                         "maxItemsOne": false
+                    }
+                }
+            },
+            "litellm_skill": {
+                "current": "litellm:index/getSkill:getSkill",
+                "fields": {
+                    "author": {
+                        "maxItemsOne": false
+                    },
+                    "keywords": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "litellm_skills": {
+                "current": "litellm:index/getSkills:getSkills",
+                "fields": {
+                    "ids": {
+                        "maxItemsOne": false
+                    },
+                    "skills": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "author": {
+                                    "maxItemsOne": false
+                                },
+                                "keywords": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
                     }
                 }
             },

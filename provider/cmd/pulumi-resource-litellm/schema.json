@@ -159,6 +159,22 @@
                 "role"
             ]
         },
+        "litellm:index/SkillAuthor:SkillAuthor": {
+            "properties": {
+                "email": {
+                    "type": "string",
+                    "description": "Author email address.\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Unique kebab-case name of the skill (`^[a-z0-9-]+$`). Also used as the resource ID.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "name"
+            ]
+        },
         "litellm:index/TeamBudgetLimit:TeamBudgetLimit": {
             "properties": {
                 "budgetDuration": {
@@ -368,6 +384,111 @@
                 "rpmLimit",
                 "softBudget",
                 "tpmLimit"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "litellm:index/getCustomersCustomer:getCustomersCustomer": {
+            "properties": {
+                "alias": {
+                    "type": "string",
+                    "description": "Human-friendly alias for the customer\n"
+                },
+                "allowedModelRegion": {
+                    "type": "string",
+                    "description": "Allowed model region for this customer\n"
+                },
+                "blocked": {
+                    "type": "boolean",
+                    "description": "Whether requests are blocked for this customer\n"
+                },
+                "budgetDuration": {
+                    "type": "string",
+                    "description": "Budget reset period from the attached budget\n"
+                },
+                "budgetId": {
+                    "type": "string",
+                    "description": "ID of the budget attached to this customer\n"
+                },
+                "budgetResetAt": {
+                    "type": "string",
+                    "description": "Datetime when the customer's budget resets\n"
+                },
+                "defaultModel": {
+                    "type": "string",
+                    "description": "Default model for this customer\n"
+                },
+                "maxBudget": {
+                    "type": "number",
+                    "description": "Maximum budget in USD from the attached budget\n"
+                },
+                "maxParallelRequests": {
+                    "type": "integer",
+                    "description": "Maximum concurrent requests from the attached budget\n"
+                },
+                "models": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "List of models this customer is allowed to call\n"
+                },
+                "objectPermission": {
+                    "type": "string",
+                    "description": "JSON object string of customer-specific object permissions\n"
+                },
+                "objectPermissionId": {
+                    "type": "string",
+                    "description": "Server-assigned identifier for the customer's object permissions\n"
+                },
+                "rpmLimit": {
+                    "type": "integer",
+                    "description": "Maximum requests per minute from the attached budget\n"
+                },
+                "softBudget": {
+                    "type": "number",
+                    "description": "Soft budget in USD from the attached budget\n"
+                },
+                "spend": {
+                    "type": "number",
+                    "description": "Current spend in USD for this customer\n"
+                },
+                "tpdLimit": {
+                    "type": "integer",
+                    "description": "Maximum tokens per day from the attached budget\n"
+                },
+                "tpmLimit": {
+                    "type": "integer",
+                    "description": "Maximum tokens per minute from the attached budget\n"
+                },
+                "userId": {
+                    "type": "string",
+                    "description": "Unique identifier for the customer (end-user)\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "alias",
+                "allowedModelRegion",
+                "blocked",
+                "budgetDuration",
+                "budgetId",
+                "budgetResetAt",
+                "defaultModel",
+                "maxBudget",
+                "maxParallelRequests",
+                "models",
+                "objectPermission",
+                "objectPermissionId",
+                "rpmLimit",
+                "softBudget",
+                "spend",
+                "tpdLimit",
+                "tpmLimit",
+                "userId"
             ],
             "language": {
                 "nodejs": {
@@ -881,6 +1002,156 @@
                 "searchToolInfo",
                 "searchToolName",
                 "updatedAt"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "litellm:index/getSkillAuthor:getSkillAuthor": {
+            "properties": {
+                "email": {
+                    "type": "string",
+                    "description": "Author email address.\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Name of the skill to retrieve.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "email",
+                "name"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "litellm:index/getSkillsSkill:getSkillsSkill": {
+            "properties": {
+                "authors": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/litellm:index/getSkillsSkillAuthor:getSkillsSkillAuthor"
+                    },
+                    "description": "Single-element list with \u003cspan pulumi-lang-nodejs=\"`name`\" pulumi-lang-dotnet=\"`Name`\" pulumi-lang-go=\"`name`\" pulumi-lang-python=\"`name`\" pulumi-lang-yaml=\"`name`\" pulumi-lang-java=\"`name`\" pulumi-lang-hcl=\"`name`\"\u003e`name`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`email`\" pulumi-lang-dotnet=\"`Email`\" pulumi-lang-go=\"`email`\" pulumi-lang-python=\"`email`\" pulumi-lang-yaml=\"`email`\" pulumi-lang-java=\"`email`\" pulumi-lang-hcl=\"`email`\"\u003e`email`\u003c/span\u003e for the skill author.\n"
+                },
+                "category": {
+                    "type": "string",
+                    "description": "Category for organizing the skill.\n"
+                },
+                "createdAt": {
+                    "type": "string",
+                    "description": "Timestamp when the skill was created.\n"
+                },
+                "createdBy": {
+                    "type": "string",
+                    "description": "User that created the skill.\n"
+                },
+                "description": {
+                    "type": "string",
+                    "description": "Description of the skill.\n"
+                },
+                "domain": {
+                    "type": "string",
+                    "description": "Domain classification for the skill.\n"
+                },
+                "downloadCount": {
+                    "type": "integer",
+                    "description": "Number of recorded downloads for the skill.\n"
+                },
+                "enabled": {
+                    "type": "boolean",
+                    "description": "Whether the skill is enabled in the marketplace.\n"
+                },
+                "homepage": {
+                    "type": "string",
+                    "description": "Homepage or documentation URL for the skill.\n"
+                },
+                "installationPreference": {
+                    "type": "string",
+                    "description": "Client installation preference for the skill.\n"
+                },
+                "keywords": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "List of search keywords for the skill.\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Name of the skill.\n"
+                },
+                "namespace": {
+                    "type": "string",
+                    "description": "Namespace scoping the skill.\n"
+                },
+                "pluginId": {
+                    "type": "string",
+                    "description": "Server-assigned unique ID of the skill.\n"
+                },
+                "source": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "Map describing the skill source.\n"
+                },
+                "updatedAt": {
+                    "type": "string",
+                    "description": "Timestamp when the skill was last updated.\n"
+                },
+                "version": {
+                    "type": "string",
+                    "description": "Semantic version of the skill.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "authors",
+                "category",
+                "createdAt",
+                "createdBy",
+                "description",
+                "domain",
+                "downloadCount",
+                "enabled",
+                "homepage",
+                "installationPreference",
+                "keywords",
+                "name",
+                "namespace",
+                "pluginId",
+                "source",
+                "updatedAt",
+                "version"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "litellm:index/getSkillsSkillAuthor:getSkillsSkillAuthor": {
+            "properties": {
+                "email": {
+                    "type": "string",
+                    "description": "Author email address.\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Name of the skill.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "email",
+                "name"
             ],
             "language": {
                 "nodejs": {
@@ -1807,6 +2078,306 @@
                 "type": "object"
             }
         },
+        "litellm:index/customer:Customer": {
+            "description": "## #\u003cspan pulumi-lang-nodejs=\" litellm.Customer \" pulumi-lang-dotnet=\" litellm.Customer \" pulumi-lang-go=\" Customer \" pulumi-lang-python=\" Customer \" pulumi-lang-yaml=\" litellm.Customer \" pulumi-lang-java=\" litellm.Customer \" pulumi-lang-hcl=\" litellm_customer \"\u003e litellm.Customer \u003c/span\u003eResource\n\nManages a LiteLLM customer (end-user) through the proxy's `/customer/*` management endpoints. Customers represent external end-users whose spend, rate limits, model allowlists, and object permissions you track and enforce independently of internal LiteLLM users and teams.\n\n## Example Usage\n\n### Customer with a Reusable Budget\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as litellm from \"@pulumi/litellm\";\n\nconst enterpriseTier = new litellm.Budget(\"enterprise_tier\", {\n    budgetId: \"enterprise-customer-tier\",\n    maxBudget: 500,\n    softBudget: 400,\n    tpmLimit: 100000,\n    rpmLimit: 500,\n    budgetDuration: \"30d\",\n});\nconst enterprise = new litellm.Customer(\"enterprise\", {\n    userId: \"enterprise-prod-customer\",\n    alias: \"Enterprise Production\",\n    blocked: false,\n    allowedModelRegion: \"us\",\n    defaultModel: \"gpt-4o\",\n    models: [\n        \"gpt-4o\",\n        \"claude-3-5-sonnet\",\n    ],\n    budgetId: enterpriseTier.budgetId,\n});\n```\n```python\nimport pulumi\nimport pulumi_litellm as litellm\n\nenterprise_tier = litellm.Budget(\"enterprise_tier\",\n    budget_id=\"enterprise-customer-tier\",\n    max_budget=float(500),\n    soft_budget=float(400),\n    tpm_limit=100000,\n    rpm_limit=500,\n    budget_duration=\"30d\")\nenterprise = litellm.Customer(\"enterprise\",\n    user_id=\"enterprise-prod-customer\",\n    alias=\"Enterprise Production\",\n    blocked=False,\n    allowed_model_region=\"us\",\n    default_model=\"gpt-4o\",\n    models=[\n        \"gpt-4o\",\n        \"claude-3-5-sonnet\",\n    ],\n    budget_id=enterprise_tier.budget_id)\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Litellm = Pulumi.Litellm;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var enterpriseTier = new Litellm.Budget(\"enterprise_tier\", new()\n    {\n        BudgetId = \"enterprise-customer-tier\",\n        MaxBudget = 500.0,\n        SoftBudget = 400.0,\n        TpmLimit = 100000,\n        RpmLimit = 500,\n        BudgetDuration = \"30d\",\n    });\n\n    var enterprise = new Litellm.Customer(\"enterprise\", new()\n    {\n        UserId = \"enterprise-prod-customer\",\n        Alias = \"Enterprise Production\",\n        Blocked = false,\n        AllowedModelRegion = \"us\",\n        DefaultModel = \"gpt-4o\",\n        Models = new[]\n        {\n            \"gpt-4o\",\n            \"claude-3-5-sonnet\",\n        },\n        BudgetId = enterpriseTier.BudgetId,\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/primait/pulumi-litellm/sdk/go/litellm\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\tenterpriseTier, err := litellm.NewBudget(ctx, \"enterprise_tier\", \u0026litellm.BudgetArgs{\n\t\t\tBudgetId:       pulumi.String(\"enterprise-customer-tier\"),\n\t\t\tMaxBudget:      pulumi.Float64(500),\n\t\t\tSoftBudget:     pulumi.Float64(400),\n\t\t\tTpmLimit:       pulumi.Int(100000),\n\t\t\tRpmLimit:       pulumi.Int(500),\n\t\t\tBudgetDuration: pulumi.String(\"30d\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t_, err = litellm.NewCustomer(ctx, \"enterprise\", \u0026litellm.CustomerArgs{\n\t\t\tUserId:             pulumi.String(\"enterprise-prod-customer\"),\n\t\t\tAlias:              pulumi.String(\"Enterprise Production\"),\n\t\t\tBlocked:            pulumi.Bool(false),\n\t\t\tAllowedModelRegion: pulumi.String(\"us\"),\n\t\t\tDefaultModel:       pulumi.String(\"gpt-4o\"),\n\t\t\tModels: pulumi.StringArray{\n\t\t\t\tpulumi.String(\"gpt-4o\"),\n\t\t\t\tpulumi.String(\"claude-3-5-sonnet\"),\n\t\t\t},\n\t\t\tBudgetId: enterpriseTier.BudgetId,\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    litellm = {\n      source = \"pulumi/litellm\"\n    }\n  }\n}\n\nresource \"litellm_budget\" \"enterprise_tier\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  budget_id       = \"enterprise-customer-tier\"\n  max_budget      = 500\n  soft_budget     = 400\n  tpm_limit       = 100000\n  rpm_limit       = 500\n  budget_duration = \"30d\"\n}\nresource \"litellm_customer\" \"enterprise\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  user_id              = \"enterprise-prod-customer\"\n  alias                = \"Enterprise Production\"\n  blocked              = false\n  allowed_model_region = \"us\"\n  default_model        = \"gpt-4o\"\n  models               = [\"gpt-4o\", \"claude-3-5-sonnet\"]\n  budget_id            = litellm_budget.enterprise_tier.budget_id\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.litellm.Budget;\nimport com.pulumi.litellm.BudgetArgs;\nimport com.pulumi.litellm.Customer;\nimport com.pulumi.litellm.CustomerArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var enterpriseTier = new Budget(\"enterpriseTier\", BudgetArgs.builder()\n            .budgetId(\"enterprise-customer-tier\")\n            .maxBudget(500.0)\n            .softBudget(400.0)\n            .tpmLimit(100000)\n            .rpmLimit(500)\n            .budgetDuration(\"30d\")\n            .build());\n\n        var enterprise = new Customer(\"enterprise\", CustomerArgs.builder()\n            .userId(\"enterprise-prod-customer\")\n            .alias(\"Enterprise Production\")\n            .blocked(false)\n            .allowedModelRegion(\"us\")\n            .defaultModel(\"gpt-4o\")\n            .models(            \n                \"gpt-4o\",\n                \"claude-3-5-sonnet\")\n            .budgetId(enterpriseTier.budgetId())\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  enterpriseTier:\n    type: litellm:Budget\n    name: enterprise_tier\n    properties:\n      budgetId: enterprise-customer-tier\n      maxBudget: 500\n      softBudget: 400\n      tpmLimit: 100000\n      rpmLimit: 500\n      budgetDuration: 30d\n  enterprise:\n    type: litellm:Customer\n    properties:\n      userId: enterprise-prod-customer\n      alias: Enterprise Production\n      blocked: false\n      allowedModelRegion: us\n      defaultModel: gpt-4o\n      models:\n        - gpt-4o\n        - claude-3-5-sonnet\n      budgetId: ${enterpriseTier.budgetId}\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n### Customer with Inline Budget and Object Permissions\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as litellm from \"@pulumi/litellm\";\n\nconst betaCustomer = new litellm.Customer(\"beta_customer\", {\n    userId: \"beta-customer-1\",\n    alias: \"Beta Customer\",\n    maxBudget: 100,\n    softBudget: 80,\n    tpmLimit: 50000,\n    rpmLimit: 100,\n    budgetDuration: \"30d\",\n    models: [\"gpt-4o\"],\n    objectPermission: JSON.stringify({\n        mcp_servers: [\"mcp-server-1\"],\n    }),\n});\n```\n```python\nimport pulumi\nimport json\nimport pulumi_litellm as litellm\n\nbeta_customer = litellm.Customer(\"beta_customer\",\n    user_id=\"beta-customer-1\",\n    alias=\"Beta Customer\",\n    max_budget=float(100),\n    soft_budget=float(80),\n    tpm_limit=50000,\n    rpm_limit=100,\n    budget_duration=\"30d\",\n    models=[\"gpt-4o\"],\n    object_permission=json.dumps({\n        \"mcp_servers\": [\"mcp-server-1\"],\n    }))\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.Text.Json;\nusing Pulumi;\nusing Litellm = Pulumi.Litellm;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var betaCustomer = new Litellm.Customer(\"beta_customer\", new()\n    {\n        UserId = \"beta-customer-1\",\n        Alias = \"Beta Customer\",\n        MaxBudget = 100.0,\n        SoftBudget = 80.0,\n        TpmLimit = 50000,\n        RpmLimit = 100,\n        BudgetDuration = \"30d\",\n        Models = new[]\n        {\n            \"gpt-4o\",\n        },\n        ObjectPermission = JsonSerializer.Serialize(new Dictionary\u003cstring, object?\u003e\n        {\n            [\"mcp_servers\"] = new[]\n            {\n                \"mcp-server-1\",\n            },\n        }),\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"encoding/json\"\n\n\t\"github.com/primait/pulumi-litellm/sdk/go/litellm\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\ttmpJSON0, err := json.Marshal(map[string][]string{\n\t\t\t\"mcp_servers\": []string{\n\t\t\t\t\"mcp-server-1\",\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\tjson0 := string(tmpJSON0)\n\t\t_, err = litellm.NewCustomer(ctx, \"beta_customer\", \u0026litellm.CustomerArgs{\n\t\t\tUserId:         pulumi.String(\"beta-customer-1\"),\n\t\t\tAlias:          pulumi.String(\"Beta Customer\"),\n\t\t\tMaxBudget:      pulumi.Float64(100),\n\t\t\tSoftBudget:     pulumi.Float64(80),\n\t\t\tTpmLimit:       pulumi.Int(50000),\n\t\t\tRpmLimit:       pulumi.Int(100),\n\t\t\tBudgetDuration: pulumi.String(\"30d\"),\n\t\t\tModels: pulumi.StringArray{\n\t\t\t\tpulumi.String(\"gpt-4o\"),\n\t\t\t},\n\t\t\tObjectPermission: pulumi.String(json0),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    litellm = {\n      source = \"pulumi/litellm\"\n    }\n  }\n}\n\nresource \"litellm_customer\" \"beta_customer\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  user_id         = \"beta-customer-1\"\n  alias           = \"Beta Customer\"\n  max_budget      = 100\n  soft_budget     = 80\n  tpm_limit       = 50000\n  rpm_limit       = 100\n  budget_duration = \"30d\"\n  models          = [\"gpt-4o\"]\n  object_permission = jsonencode({\n    \"mcp_servers\" = [\"mcp-server-1\"]\n  })\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.litellm.Customer;\nimport com.pulumi.litellm.CustomerArgs;\nimport static com.pulumi.codegen.internal.Serialization.*;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var betaCustomer = new Customer(\"betaCustomer\", CustomerArgs.builder()\n            .userId(\"beta-customer-1\")\n            .alias(\"Beta Customer\")\n            .maxBudget(100.0)\n            .softBudget(80.0)\n            .tpmLimit(50000)\n            .rpmLimit(100)\n            .budgetDuration(\"30d\")\n            .models(\"gpt-4o\")\n            .objectPermission(serializeJson(\n                jsonObject(\n                    jsonProperty(\"mcp_servers\", jsonArray(\"mcp-server-1\"))\n                )))\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  betaCustomer:\n    type: litellm:Customer\n    name: beta_customer\n    properties:\n      userId: beta-customer-1\n      alias: Beta Customer\n      maxBudget: 100\n      softBudget: 80\n      tpmLimit: 50000\n      rpmLimit: 100\n      budgetDuration: 30d\n      models:\n        - gpt-4o\n      objectPermission:\n        fn::toJSON:\n          mcp_servers:\n            - mcp-server-1\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\nExisting customers can be imported using their \u003cspan pulumi-lang-nodejs=\"`userId`\" pulumi-lang-dotnet=\"`UserId`\" pulumi-lang-go=\"`userId`\" pulumi-lang-python=\"`user_id`\" pulumi-lang-yaml=\"`userId`\" pulumi-lang-java=\"`userId`\" pulumi-lang-hcl=\"`user_id`\"\u003e`userId`\u003c/span\u003e:\n\n```sh\n$ pulumi import litellm:index/customer:Customer enterprise enterprise-prod-customer\n```\n\n",
+            "properties": {
+                "alias": {
+                    "type": "string",
+                    "description": "Human-friendly alias for the customer.\n"
+                },
+                "allowedModelRegion": {
+                    "type": "string",
+                    "description": "Restrict requests to models in the specified region (`\"eu\"` or `\"us\"`). Removing this value after creation forces replacement because `/customer/update` cannot clear it in place.\n"
+                },
+                "blocked": {
+                    "type": "boolean",
+                    "description": "Whether to block requests for this customer. Defaults to \u003cspan pulumi-lang-nodejs=\"`false`\" pulumi-lang-dotnet=\"`False`\" pulumi-lang-go=\"`false`\" pulumi-lang-python=\"`false`\" pulumi-lang-yaml=\"`false`\" pulumi-lang-java=\"`false`\" pulumi-lang-hcl=\"`false`\"\u003e`false`\u003c/span\u003e.\n"
+                },
+                "budgetDuration": {
+                    "type": "string",
+                    "description": "Budget reset period (for example, `\"1h\"`, `\"1d\"`, or `\"30d\"`). Conflicts with \u003cspan pulumi-lang-nodejs=\"`budgetId`\" pulumi-lang-dotnet=\"`BudgetId`\" pulumi-lang-go=\"`budgetId`\" pulumi-lang-python=\"`budget_id`\" pulumi-lang-yaml=\"`budgetId`\" pulumi-lang-java=\"`budgetId`\" pulumi-lang-hcl=\"`budget_id`\"\u003e`budgetId`\u003c/span\u003e.\n"
+                },
+                "budgetId": {
+                    "type": "string",
+                    "description": "ID of an existing \u003cspan pulumi-lang-nodejs=\"`litellm.Budget`\" pulumi-lang-dotnet=\"`litellm.Budget`\" pulumi-lang-go=\"`Budget`\" pulumi-lang-python=\"`Budget`\" pulumi-lang-yaml=\"`litellm.Budget`\" pulumi-lang-java=\"`litellm.Budget`\" pulumi-lang-hcl=\"`litellm_budget`\"\u003e`litellm.Budget`\u003c/span\u003e to attach to this customer. Conflicts with inline budget fields. Use an external \u003cspan pulumi-lang-nodejs=\"`litellm.Budget`\" pulumi-lang-dotnet=\"`litellm.Budget`\" pulumi-lang-go=\"`Budget`\" pulumi-lang-python=\"`Budget`\" pulumi-lang-yaml=\"`litellm.Budget`\" pulumi-lang-java=\"`litellm.Budget`\" pulumi-lang-hcl=\"`litellm_budget`\"\u003e`litellm.Budget`\u003c/span\u003e when you want to update rate limits or budget duration in place without recreating the customer. Removing an explicit \u003cspan pulumi-lang-nodejs=\"`budgetId`\" pulumi-lang-dotnet=\"`BudgetId`\" pulumi-lang-go=\"`budgetId`\" pulumi-lang-python=\"`budget_id`\" pulumi-lang-yaml=\"`budgetId`\" pulumi-lang-java=\"`budgetId`\" pulumi-lang-hcl=\"`budget_id`\"\u003e`budgetId`\u003c/span\u003e or switching from \u003cspan pulumi-lang-nodejs=\"`budgetId`\" pulumi-lang-dotnet=\"`BudgetId`\" pulumi-lang-go=\"`budgetId`\" pulumi-lang-python=\"`budget_id`\" pulumi-lang-yaml=\"`budgetId`\" pulumi-lang-java=\"`budgetId`\" pulumi-lang-hcl=\"`budget_id`\"\u003e`budgetId`\u003c/span\u003e to inline budget fields forces replacement.\n"
+                },
+                "budgetResetAt": {
+                    "type": "string",
+                    "description": "Datetime when the customer's budget resets.\n"
+                },
+                "defaultModel": {
+                    "type": "string",
+                    "description": "Default model to use if no equivalent model exists in the allowed region.\n"
+                },
+                "effectiveBudgetId": {
+                    "type": "string",
+                    "description": "Server-assigned or attached budget ID currently active on this customer.\n"
+                },
+                "maxBudget": {
+                    "type": "number",
+                    "description": "Maximum budget in USD for this customer. Conflicts with \u003cspan pulumi-lang-nodejs=\"`budgetId`\" pulumi-lang-dotnet=\"`BudgetId`\" pulumi-lang-go=\"`budgetId`\" pulumi-lang-python=\"`budget_id`\" pulumi-lang-yaml=\"`budgetId`\" pulumi-lang-java=\"`budgetId`\" pulumi-lang-hcl=\"`budget_id`\"\u003e`budgetId`\u003c/span\u003e. Lowering a positive value to \u003cspan pulumi-lang-nodejs=\"`0`\" pulumi-lang-dotnet=\"`0`\" pulumi-lang-go=\"`0`\" pulumi-lang-python=\"`0`\" pulumi-lang-yaml=\"`0`\" pulumi-lang-java=\"`0`\" pulumi-lang-hcl=\"`0`\"\u003e`0`\u003c/span\u003e or removing it forces replacement because `/customer/update` ignores zero and null budget updates.\n"
+                },
+                "maxParallelRequests": {
+                    "type": "integer",
+                    "description": "Maximum concurrent requests allowed for this customer. Conflicts with \u003cspan pulumi-lang-nodejs=\"`budgetId`\" pulumi-lang-dotnet=\"`BudgetId`\" pulumi-lang-go=\"`budgetId`\" pulumi-lang-python=\"`budget_id`\" pulumi-lang-yaml=\"`budgetId`\" pulumi-lang-java=\"`budgetId`\" pulumi-lang-hcl=\"`budget_id`\"\u003e`budgetId`\u003c/span\u003e.\n"
+                },
+                "modelMaxBudget": {
+                    "type": "string",
+                    "description": "JSON object string of per-model max budget configuration. Conflicts with \u003cspan pulumi-lang-nodejs=\"`budgetId`\" pulumi-lang-dotnet=\"`BudgetId`\" pulumi-lang-go=\"`budgetId`\" pulumi-lang-python=\"`budget_id`\" pulumi-lang-yaml=\"`budgetId`\" pulumi-lang-java=\"`budgetId`\" pulumi-lang-hcl=\"`budget_id`\"\u003e`budgetId`\u003c/span\u003e.\n"
+                },
+                "modelRpmLimit": {
+                    "type": "string",
+                    "description": "JSON object string of per-model RPM limits. Conflicts with \u003cspan pulumi-lang-nodejs=\"`budgetId`\" pulumi-lang-dotnet=\"`BudgetId`\" pulumi-lang-go=\"`budgetId`\" pulumi-lang-python=\"`budget_id`\" pulumi-lang-yaml=\"`budgetId`\" pulumi-lang-java=\"`budgetId`\" pulumi-lang-hcl=\"`budget_id`\"\u003e`budgetId`\u003c/span\u003e.\n"
+                },
+                "modelTpmLimit": {
+                    "type": "string",
+                    "description": "JSON object string of per-model TPM limits. Conflicts with \u003cspan pulumi-lang-nodejs=\"`budgetId`\" pulumi-lang-dotnet=\"`BudgetId`\" pulumi-lang-go=\"`budgetId`\" pulumi-lang-python=\"`budget_id`\" pulumi-lang-yaml=\"`budgetId`\" pulumi-lang-java=\"`budgetId`\" pulumi-lang-hcl=\"`budget_id`\"\u003e`budgetId`\u003c/span\u003e.\n"
+                },
+                "models": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "List of models this customer is allowed to call. Setting an empty list clears the allowlist on update.\n"
+                },
+                "objectPermission": {
+                    "type": "string",
+                    "description": "JSON object string of customer-specific object permissions (such as \u003cspan pulumi-lang-nodejs=\"`mcpServers`\" pulumi-lang-dotnet=\"`McpServers`\" pulumi-lang-go=\"`mcpServers`\" pulumi-lang-python=\"`mcp_servers`\" pulumi-lang-yaml=\"`mcpServers`\" pulumi-lang-java=\"`mcpServers`\" pulumi-lang-hcl=\"`mcp_servers`\"\u003e`mcpServers`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`mcpAccessGroups`\" pulumi-lang-dotnet=\"`McpAccessGroups`\" pulumi-lang-go=\"`mcpAccessGroups`\" pulumi-lang-python=\"`mcp_access_groups`\" pulumi-lang-yaml=\"`mcpAccessGroups`\" pulumi-lang-java=\"`mcpAccessGroups`\" pulumi-lang-hcl=\"`mcp_access_groups`\"\u003e`mcpAccessGroups`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`vectorStores`\" pulumi-lang-dotnet=\"`VectorStores`\" pulumi-lang-go=\"`vectorStores`\" pulumi-lang-python=\"`vector_stores`\" pulumi-lang-yaml=\"`vectorStores`\" pulumi-lang-java=\"`vectorStores`\" pulumi-lang-hcl=\"`vector_stores`\"\u003e`vectorStores`\u003c/span\u003e, and \u003cspan pulumi-lang-nodejs=\"`agents`\" pulumi-lang-dotnet=\"`Agents`\" pulumi-lang-go=\"`agents`\" pulumi-lang-python=\"`agents`\" pulumi-lang-yaml=\"`agents`\" pulumi-lang-java=\"`agents`\" pulumi-lang-hcl=\"`agents`\"\u003e`agents`\u003c/span\u003e). Removing keys from a non-empty \u003cspan pulumi-lang-nodejs=\"`objectPermission`\" pulumi-lang-dotnet=\"`ObjectPermission`\" pulumi-lang-go=\"`objectPermission`\" pulumi-lang-python=\"`object_permission`\" pulumi-lang-yaml=\"`objectPermission`\" pulumi-lang-java=\"`objectPermission`\" pulumi-lang-hcl=\"`object_permission`\"\u003e`objectPermission`\u003c/span\u003e or clearing it after creation forces replacement because `/customer/update` merges object permission keys in place.\n"
+                },
+                "objectPermissionId": {
+                    "type": "string",
+                    "description": "Server-assigned identifier for the customer's object permissions.\n"
+                },
+                "rpmLimit": {
+                    "type": "integer",
+                    "description": "Maximum requests per minute allowed for this customer. Conflicts with \u003cspan pulumi-lang-nodejs=\"`budgetId`\" pulumi-lang-dotnet=\"`BudgetId`\" pulumi-lang-go=\"`budgetId`\" pulumi-lang-python=\"`budget_id`\" pulumi-lang-yaml=\"`budgetId`\" pulumi-lang-java=\"`budgetId`\" pulumi-lang-hcl=\"`budget_id`\"\u003e`budgetId`\u003c/span\u003e.\n"
+                },
+                "softBudget": {
+                    "type": "number",
+                    "description": "Soft budget in USD that triggers alerts without blocking requests. Conflicts with \u003cspan pulumi-lang-nodejs=\"`budgetId`\" pulumi-lang-dotnet=\"`BudgetId`\" pulumi-lang-go=\"`budgetId`\" pulumi-lang-python=\"`budget_id`\" pulumi-lang-yaml=\"`budgetId`\" pulumi-lang-java=\"`budgetId`\" pulumi-lang-hcl=\"`budget_id`\"\u003e`budgetId`\u003c/span\u003e.\n"
+                },
+                "spend": {
+                    "type": "number",
+                    "description": "Current spend in USD for this customer.\n"
+                },
+                "tpdLimit": {
+                    "type": "integer",
+                    "description": "Maximum tokens per day allowed for this customer. Conflicts with \u003cspan pulumi-lang-nodejs=\"`budgetId`\" pulumi-lang-dotnet=\"`BudgetId`\" pulumi-lang-go=\"`budgetId`\" pulumi-lang-python=\"`budget_id`\" pulumi-lang-yaml=\"`budgetId`\" pulumi-lang-java=\"`budgetId`\" pulumi-lang-hcl=\"`budget_id`\"\u003e`budgetId`\u003c/span\u003e.\n"
+                },
+                "tpmLimit": {
+                    "type": "integer",
+                    "description": "Maximum tokens per minute allowed for this customer. Conflicts with \u003cspan pulumi-lang-nodejs=\"`budgetId`\" pulumi-lang-dotnet=\"`BudgetId`\" pulumi-lang-go=\"`budgetId`\" pulumi-lang-python=\"`budget_id`\" pulumi-lang-yaml=\"`budgetId`\" pulumi-lang-java=\"`budgetId`\" pulumi-lang-hcl=\"`budget_id`\"\u003e`budgetId`\u003c/span\u003e.\n"
+                },
+                "userId": {
+                    "type": "string",
+                    "description": "Unique identifier for the customer (end-user).\n"
+                }
+            },
+            "required": [
+                "budgetResetAt",
+                "effectiveBudgetId",
+                "objectPermissionId",
+                "spend",
+                "userId"
+            ],
+            "inputProperties": {
+                "alias": {
+                    "type": "string",
+                    "description": "Human-friendly alias for the customer.\n"
+                },
+                "allowedModelRegion": {
+                    "type": "string",
+                    "description": "Restrict requests to models in the specified region (`\"eu\"` or `\"us\"`). Removing this value after creation forces replacement because `/customer/update` cannot clear it in place.\n"
+                },
+                "blocked": {
+                    "type": "boolean",
+                    "description": "Whether to block requests for this customer. Defaults to \u003cspan pulumi-lang-nodejs=\"`false`\" pulumi-lang-dotnet=\"`False`\" pulumi-lang-go=\"`false`\" pulumi-lang-python=\"`false`\" pulumi-lang-yaml=\"`false`\" pulumi-lang-java=\"`false`\" pulumi-lang-hcl=\"`false`\"\u003e`false`\u003c/span\u003e.\n"
+                },
+                "budgetDuration": {
+                    "type": "string",
+                    "description": "Budget reset period (for example, `\"1h\"`, `\"1d\"`, or `\"30d\"`). Conflicts with \u003cspan pulumi-lang-nodejs=\"`budgetId`\" pulumi-lang-dotnet=\"`BudgetId`\" pulumi-lang-go=\"`budgetId`\" pulumi-lang-python=\"`budget_id`\" pulumi-lang-yaml=\"`budgetId`\" pulumi-lang-java=\"`budgetId`\" pulumi-lang-hcl=\"`budget_id`\"\u003e`budgetId`\u003c/span\u003e.\n",
+                    "willReplaceOnChanges": true
+                },
+                "budgetId": {
+                    "type": "string",
+                    "description": "ID of an existing \u003cspan pulumi-lang-nodejs=\"`litellm.Budget`\" pulumi-lang-dotnet=\"`litellm.Budget`\" pulumi-lang-go=\"`Budget`\" pulumi-lang-python=\"`Budget`\" pulumi-lang-yaml=\"`litellm.Budget`\" pulumi-lang-java=\"`litellm.Budget`\" pulumi-lang-hcl=\"`litellm_budget`\"\u003e`litellm.Budget`\u003c/span\u003e to attach to this customer. Conflicts with inline budget fields. Use an external \u003cspan pulumi-lang-nodejs=\"`litellm.Budget`\" pulumi-lang-dotnet=\"`litellm.Budget`\" pulumi-lang-go=\"`Budget`\" pulumi-lang-python=\"`Budget`\" pulumi-lang-yaml=\"`litellm.Budget`\" pulumi-lang-java=\"`litellm.Budget`\" pulumi-lang-hcl=\"`litellm_budget`\"\u003e`litellm.Budget`\u003c/span\u003e when you want to update rate limits or budget duration in place without recreating the customer. Removing an explicit \u003cspan pulumi-lang-nodejs=\"`budgetId`\" pulumi-lang-dotnet=\"`BudgetId`\" pulumi-lang-go=\"`budgetId`\" pulumi-lang-python=\"`budget_id`\" pulumi-lang-yaml=\"`budgetId`\" pulumi-lang-java=\"`budgetId`\" pulumi-lang-hcl=\"`budget_id`\"\u003e`budgetId`\u003c/span\u003e or switching from \u003cspan pulumi-lang-nodejs=\"`budgetId`\" pulumi-lang-dotnet=\"`BudgetId`\" pulumi-lang-go=\"`budgetId`\" pulumi-lang-python=\"`budget_id`\" pulumi-lang-yaml=\"`budgetId`\" pulumi-lang-java=\"`budgetId`\" pulumi-lang-hcl=\"`budget_id`\"\u003e`budgetId`\u003c/span\u003e to inline budget fields forces replacement.\n"
+                },
+                "defaultModel": {
+                    "type": "string",
+                    "description": "Default model to use if no equivalent model exists in the allowed region.\n"
+                },
+                "maxBudget": {
+                    "type": "number",
+                    "description": "Maximum budget in USD for this customer. Conflicts with \u003cspan pulumi-lang-nodejs=\"`budgetId`\" pulumi-lang-dotnet=\"`BudgetId`\" pulumi-lang-go=\"`budgetId`\" pulumi-lang-python=\"`budget_id`\" pulumi-lang-yaml=\"`budgetId`\" pulumi-lang-java=\"`budgetId`\" pulumi-lang-hcl=\"`budget_id`\"\u003e`budgetId`\u003c/span\u003e. Lowering a positive value to \u003cspan pulumi-lang-nodejs=\"`0`\" pulumi-lang-dotnet=\"`0`\" pulumi-lang-go=\"`0`\" pulumi-lang-python=\"`0`\" pulumi-lang-yaml=\"`0`\" pulumi-lang-java=\"`0`\" pulumi-lang-hcl=\"`0`\"\u003e`0`\u003c/span\u003e or removing it forces replacement because `/customer/update` ignores zero and null budget updates.\n"
+                },
+                "maxParallelRequests": {
+                    "type": "integer",
+                    "description": "Maximum concurrent requests allowed for this customer. Conflicts with \u003cspan pulumi-lang-nodejs=\"`budgetId`\" pulumi-lang-dotnet=\"`BudgetId`\" pulumi-lang-go=\"`budgetId`\" pulumi-lang-python=\"`budget_id`\" pulumi-lang-yaml=\"`budgetId`\" pulumi-lang-java=\"`budgetId`\" pulumi-lang-hcl=\"`budget_id`\"\u003e`budgetId`\u003c/span\u003e.\n",
+                    "willReplaceOnChanges": true
+                },
+                "modelMaxBudget": {
+                    "type": "string",
+                    "description": "JSON object string of per-model max budget configuration. Conflicts with \u003cspan pulumi-lang-nodejs=\"`budgetId`\" pulumi-lang-dotnet=\"`BudgetId`\" pulumi-lang-go=\"`budgetId`\" pulumi-lang-python=\"`budget_id`\" pulumi-lang-yaml=\"`budgetId`\" pulumi-lang-java=\"`budgetId`\" pulumi-lang-hcl=\"`budget_id`\"\u003e`budgetId`\u003c/span\u003e.\n",
+                    "willReplaceOnChanges": true
+                },
+                "modelRpmLimit": {
+                    "type": "string",
+                    "description": "JSON object string of per-model RPM limits. Conflicts with \u003cspan pulumi-lang-nodejs=\"`budgetId`\" pulumi-lang-dotnet=\"`BudgetId`\" pulumi-lang-go=\"`budgetId`\" pulumi-lang-python=\"`budget_id`\" pulumi-lang-yaml=\"`budgetId`\" pulumi-lang-java=\"`budgetId`\" pulumi-lang-hcl=\"`budget_id`\"\u003e`budgetId`\u003c/span\u003e.\n",
+                    "willReplaceOnChanges": true
+                },
+                "modelTpmLimit": {
+                    "type": "string",
+                    "description": "JSON object string of per-model TPM limits. Conflicts with \u003cspan pulumi-lang-nodejs=\"`budgetId`\" pulumi-lang-dotnet=\"`BudgetId`\" pulumi-lang-go=\"`budgetId`\" pulumi-lang-python=\"`budget_id`\" pulumi-lang-yaml=\"`budgetId`\" pulumi-lang-java=\"`budgetId`\" pulumi-lang-hcl=\"`budget_id`\"\u003e`budgetId`\u003c/span\u003e.\n",
+                    "willReplaceOnChanges": true
+                },
+                "models": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "List of models this customer is allowed to call. Setting an empty list clears the allowlist on update.\n"
+                },
+                "objectPermission": {
+                    "type": "string",
+                    "description": "JSON object string of customer-specific object permissions (such as \u003cspan pulumi-lang-nodejs=\"`mcpServers`\" pulumi-lang-dotnet=\"`McpServers`\" pulumi-lang-go=\"`mcpServers`\" pulumi-lang-python=\"`mcp_servers`\" pulumi-lang-yaml=\"`mcpServers`\" pulumi-lang-java=\"`mcpServers`\" pulumi-lang-hcl=\"`mcp_servers`\"\u003e`mcpServers`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`mcpAccessGroups`\" pulumi-lang-dotnet=\"`McpAccessGroups`\" pulumi-lang-go=\"`mcpAccessGroups`\" pulumi-lang-python=\"`mcp_access_groups`\" pulumi-lang-yaml=\"`mcpAccessGroups`\" pulumi-lang-java=\"`mcpAccessGroups`\" pulumi-lang-hcl=\"`mcp_access_groups`\"\u003e`mcpAccessGroups`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`vectorStores`\" pulumi-lang-dotnet=\"`VectorStores`\" pulumi-lang-go=\"`vectorStores`\" pulumi-lang-python=\"`vector_stores`\" pulumi-lang-yaml=\"`vectorStores`\" pulumi-lang-java=\"`vectorStores`\" pulumi-lang-hcl=\"`vector_stores`\"\u003e`vectorStores`\u003c/span\u003e, and \u003cspan pulumi-lang-nodejs=\"`agents`\" pulumi-lang-dotnet=\"`Agents`\" pulumi-lang-go=\"`agents`\" pulumi-lang-python=\"`agents`\" pulumi-lang-yaml=\"`agents`\" pulumi-lang-java=\"`agents`\" pulumi-lang-hcl=\"`agents`\"\u003e`agents`\u003c/span\u003e). Removing keys from a non-empty \u003cspan pulumi-lang-nodejs=\"`objectPermission`\" pulumi-lang-dotnet=\"`ObjectPermission`\" pulumi-lang-go=\"`objectPermission`\" pulumi-lang-python=\"`object_permission`\" pulumi-lang-yaml=\"`objectPermission`\" pulumi-lang-java=\"`objectPermission`\" pulumi-lang-hcl=\"`object_permission`\"\u003e`objectPermission`\u003c/span\u003e or clearing it after creation forces replacement because `/customer/update` merges object permission keys in place.\n"
+                },
+                "rpmLimit": {
+                    "type": "integer",
+                    "description": "Maximum requests per minute allowed for this customer. Conflicts with \u003cspan pulumi-lang-nodejs=\"`budgetId`\" pulumi-lang-dotnet=\"`BudgetId`\" pulumi-lang-go=\"`budgetId`\" pulumi-lang-python=\"`budget_id`\" pulumi-lang-yaml=\"`budgetId`\" pulumi-lang-java=\"`budgetId`\" pulumi-lang-hcl=\"`budget_id`\"\u003e`budgetId`\u003c/span\u003e.\n",
+                    "willReplaceOnChanges": true
+                },
+                "softBudget": {
+                    "type": "number",
+                    "description": "Soft budget in USD that triggers alerts without blocking requests. Conflicts with \u003cspan pulumi-lang-nodejs=\"`budgetId`\" pulumi-lang-dotnet=\"`BudgetId`\" pulumi-lang-go=\"`budgetId`\" pulumi-lang-python=\"`budget_id`\" pulumi-lang-yaml=\"`budgetId`\" pulumi-lang-java=\"`budgetId`\" pulumi-lang-hcl=\"`budget_id`\"\u003e`budgetId`\u003c/span\u003e.\n",
+                    "willReplaceOnChanges": true
+                },
+                "tpdLimit": {
+                    "type": "integer",
+                    "description": "Maximum tokens per day allowed for this customer. Conflicts with \u003cspan pulumi-lang-nodejs=\"`budgetId`\" pulumi-lang-dotnet=\"`BudgetId`\" pulumi-lang-go=\"`budgetId`\" pulumi-lang-python=\"`budget_id`\" pulumi-lang-yaml=\"`budgetId`\" pulumi-lang-java=\"`budgetId`\" pulumi-lang-hcl=\"`budget_id`\"\u003e`budgetId`\u003c/span\u003e.\n",
+                    "willReplaceOnChanges": true
+                },
+                "tpmLimit": {
+                    "type": "integer",
+                    "description": "Maximum tokens per minute allowed for this customer. Conflicts with \u003cspan pulumi-lang-nodejs=\"`budgetId`\" pulumi-lang-dotnet=\"`BudgetId`\" pulumi-lang-go=\"`budgetId`\" pulumi-lang-python=\"`budget_id`\" pulumi-lang-yaml=\"`budgetId`\" pulumi-lang-java=\"`budgetId`\" pulumi-lang-hcl=\"`budget_id`\"\u003e`budgetId`\u003c/span\u003e.\n",
+                    "willReplaceOnChanges": true
+                },
+                "userId": {
+                    "type": "string",
+                    "description": "Unique identifier for the customer (end-user).\n",
+                    "willReplaceOnChanges": true
+                }
+            },
+            "requiredInputs": [
+                "userId"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering Customer resources.\n",
+                "properties": {
+                    "alias": {
+                        "type": "string",
+                        "description": "Human-friendly alias for the customer.\n"
+                    },
+                    "allowedModelRegion": {
+                        "type": "string",
+                        "description": "Restrict requests to models in the specified region (`\"eu\"` or `\"us\"`). Removing this value after creation forces replacement because `/customer/update` cannot clear it in place.\n"
+                    },
+                    "blocked": {
+                        "type": "boolean",
+                        "description": "Whether to block requests for this customer. Defaults to \u003cspan pulumi-lang-nodejs=\"`false`\" pulumi-lang-dotnet=\"`False`\" pulumi-lang-go=\"`false`\" pulumi-lang-python=\"`false`\" pulumi-lang-yaml=\"`false`\" pulumi-lang-java=\"`false`\" pulumi-lang-hcl=\"`false`\"\u003e`false`\u003c/span\u003e.\n"
+                    },
+                    "budgetDuration": {
+                        "type": "string",
+                        "description": "Budget reset period (for example, `\"1h\"`, `\"1d\"`, or `\"30d\"`). Conflicts with \u003cspan pulumi-lang-nodejs=\"`budgetId`\" pulumi-lang-dotnet=\"`BudgetId`\" pulumi-lang-go=\"`budgetId`\" pulumi-lang-python=\"`budget_id`\" pulumi-lang-yaml=\"`budgetId`\" pulumi-lang-java=\"`budgetId`\" pulumi-lang-hcl=\"`budget_id`\"\u003e`budgetId`\u003c/span\u003e.\n",
+                        "willReplaceOnChanges": true
+                    },
+                    "budgetId": {
+                        "type": "string",
+                        "description": "ID of an existing \u003cspan pulumi-lang-nodejs=\"`litellm.Budget`\" pulumi-lang-dotnet=\"`litellm.Budget`\" pulumi-lang-go=\"`Budget`\" pulumi-lang-python=\"`Budget`\" pulumi-lang-yaml=\"`litellm.Budget`\" pulumi-lang-java=\"`litellm.Budget`\" pulumi-lang-hcl=\"`litellm_budget`\"\u003e`litellm.Budget`\u003c/span\u003e to attach to this customer. Conflicts with inline budget fields. Use an external \u003cspan pulumi-lang-nodejs=\"`litellm.Budget`\" pulumi-lang-dotnet=\"`litellm.Budget`\" pulumi-lang-go=\"`Budget`\" pulumi-lang-python=\"`Budget`\" pulumi-lang-yaml=\"`litellm.Budget`\" pulumi-lang-java=\"`litellm.Budget`\" pulumi-lang-hcl=\"`litellm_budget`\"\u003e`litellm.Budget`\u003c/span\u003e when you want to update rate limits or budget duration in place without recreating the customer. Removing an explicit \u003cspan pulumi-lang-nodejs=\"`budgetId`\" pulumi-lang-dotnet=\"`BudgetId`\" pulumi-lang-go=\"`budgetId`\" pulumi-lang-python=\"`budget_id`\" pulumi-lang-yaml=\"`budgetId`\" pulumi-lang-java=\"`budgetId`\" pulumi-lang-hcl=\"`budget_id`\"\u003e`budgetId`\u003c/span\u003e or switching from \u003cspan pulumi-lang-nodejs=\"`budgetId`\" pulumi-lang-dotnet=\"`BudgetId`\" pulumi-lang-go=\"`budgetId`\" pulumi-lang-python=\"`budget_id`\" pulumi-lang-yaml=\"`budgetId`\" pulumi-lang-java=\"`budgetId`\" pulumi-lang-hcl=\"`budget_id`\"\u003e`budgetId`\u003c/span\u003e to inline budget fields forces replacement.\n"
+                    },
+                    "budgetResetAt": {
+                        "type": "string",
+                        "description": "Datetime when the customer's budget resets.\n"
+                    },
+                    "defaultModel": {
+                        "type": "string",
+                        "description": "Default model to use if no equivalent model exists in the allowed region.\n"
+                    },
+                    "effectiveBudgetId": {
+                        "type": "string",
+                        "description": "Server-assigned or attached budget ID currently active on this customer.\n"
+                    },
+                    "maxBudget": {
+                        "type": "number",
+                        "description": "Maximum budget in USD for this customer. Conflicts with \u003cspan pulumi-lang-nodejs=\"`budgetId`\" pulumi-lang-dotnet=\"`BudgetId`\" pulumi-lang-go=\"`budgetId`\" pulumi-lang-python=\"`budget_id`\" pulumi-lang-yaml=\"`budgetId`\" pulumi-lang-java=\"`budgetId`\" pulumi-lang-hcl=\"`budget_id`\"\u003e`budgetId`\u003c/span\u003e. Lowering a positive value to \u003cspan pulumi-lang-nodejs=\"`0`\" pulumi-lang-dotnet=\"`0`\" pulumi-lang-go=\"`0`\" pulumi-lang-python=\"`0`\" pulumi-lang-yaml=\"`0`\" pulumi-lang-java=\"`0`\" pulumi-lang-hcl=\"`0`\"\u003e`0`\u003c/span\u003e or removing it forces replacement because `/customer/update` ignores zero and null budget updates.\n"
+                    },
+                    "maxParallelRequests": {
+                        "type": "integer",
+                        "description": "Maximum concurrent requests allowed for this customer. Conflicts with \u003cspan pulumi-lang-nodejs=\"`budgetId`\" pulumi-lang-dotnet=\"`BudgetId`\" pulumi-lang-go=\"`budgetId`\" pulumi-lang-python=\"`budget_id`\" pulumi-lang-yaml=\"`budgetId`\" pulumi-lang-java=\"`budgetId`\" pulumi-lang-hcl=\"`budget_id`\"\u003e`budgetId`\u003c/span\u003e.\n",
+                        "willReplaceOnChanges": true
+                    },
+                    "modelMaxBudget": {
+                        "type": "string",
+                        "description": "JSON object string of per-model max budget configuration. Conflicts with \u003cspan pulumi-lang-nodejs=\"`budgetId`\" pulumi-lang-dotnet=\"`BudgetId`\" pulumi-lang-go=\"`budgetId`\" pulumi-lang-python=\"`budget_id`\" pulumi-lang-yaml=\"`budgetId`\" pulumi-lang-java=\"`budgetId`\" pulumi-lang-hcl=\"`budget_id`\"\u003e`budgetId`\u003c/span\u003e.\n",
+                        "willReplaceOnChanges": true
+                    },
+                    "modelRpmLimit": {
+                        "type": "string",
+                        "description": "JSON object string of per-model RPM limits. Conflicts with \u003cspan pulumi-lang-nodejs=\"`budgetId`\" pulumi-lang-dotnet=\"`BudgetId`\" pulumi-lang-go=\"`budgetId`\" pulumi-lang-python=\"`budget_id`\" pulumi-lang-yaml=\"`budgetId`\" pulumi-lang-java=\"`budgetId`\" pulumi-lang-hcl=\"`budget_id`\"\u003e`budgetId`\u003c/span\u003e.\n",
+                        "willReplaceOnChanges": true
+                    },
+                    "modelTpmLimit": {
+                        "type": "string",
+                        "description": "JSON object string of per-model TPM limits. Conflicts with \u003cspan pulumi-lang-nodejs=\"`budgetId`\" pulumi-lang-dotnet=\"`BudgetId`\" pulumi-lang-go=\"`budgetId`\" pulumi-lang-python=\"`budget_id`\" pulumi-lang-yaml=\"`budgetId`\" pulumi-lang-java=\"`budgetId`\" pulumi-lang-hcl=\"`budget_id`\"\u003e`budgetId`\u003c/span\u003e.\n",
+                        "willReplaceOnChanges": true
+                    },
+                    "models": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "List of models this customer is allowed to call. Setting an empty list clears the allowlist on update.\n"
+                    },
+                    "objectPermission": {
+                        "type": "string",
+                        "description": "JSON object string of customer-specific object permissions (such as \u003cspan pulumi-lang-nodejs=\"`mcpServers`\" pulumi-lang-dotnet=\"`McpServers`\" pulumi-lang-go=\"`mcpServers`\" pulumi-lang-python=\"`mcp_servers`\" pulumi-lang-yaml=\"`mcpServers`\" pulumi-lang-java=\"`mcpServers`\" pulumi-lang-hcl=\"`mcp_servers`\"\u003e`mcpServers`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`mcpAccessGroups`\" pulumi-lang-dotnet=\"`McpAccessGroups`\" pulumi-lang-go=\"`mcpAccessGroups`\" pulumi-lang-python=\"`mcp_access_groups`\" pulumi-lang-yaml=\"`mcpAccessGroups`\" pulumi-lang-java=\"`mcpAccessGroups`\" pulumi-lang-hcl=\"`mcp_access_groups`\"\u003e`mcpAccessGroups`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`vectorStores`\" pulumi-lang-dotnet=\"`VectorStores`\" pulumi-lang-go=\"`vectorStores`\" pulumi-lang-python=\"`vector_stores`\" pulumi-lang-yaml=\"`vectorStores`\" pulumi-lang-java=\"`vectorStores`\" pulumi-lang-hcl=\"`vector_stores`\"\u003e`vectorStores`\u003c/span\u003e, and \u003cspan pulumi-lang-nodejs=\"`agents`\" pulumi-lang-dotnet=\"`Agents`\" pulumi-lang-go=\"`agents`\" pulumi-lang-python=\"`agents`\" pulumi-lang-yaml=\"`agents`\" pulumi-lang-java=\"`agents`\" pulumi-lang-hcl=\"`agents`\"\u003e`agents`\u003c/span\u003e). Removing keys from a non-empty \u003cspan pulumi-lang-nodejs=\"`objectPermission`\" pulumi-lang-dotnet=\"`ObjectPermission`\" pulumi-lang-go=\"`objectPermission`\" pulumi-lang-python=\"`object_permission`\" pulumi-lang-yaml=\"`objectPermission`\" pulumi-lang-java=\"`objectPermission`\" pulumi-lang-hcl=\"`object_permission`\"\u003e`objectPermission`\u003c/span\u003e or clearing it after creation forces replacement because `/customer/update` merges object permission keys in place.\n"
+                    },
+                    "objectPermissionId": {
+                        "type": "string",
+                        "description": "Server-assigned identifier for the customer's object permissions.\n"
+                    },
+                    "rpmLimit": {
+                        "type": "integer",
+                        "description": "Maximum requests per minute allowed for this customer. Conflicts with \u003cspan pulumi-lang-nodejs=\"`budgetId`\" pulumi-lang-dotnet=\"`BudgetId`\" pulumi-lang-go=\"`budgetId`\" pulumi-lang-python=\"`budget_id`\" pulumi-lang-yaml=\"`budgetId`\" pulumi-lang-java=\"`budgetId`\" pulumi-lang-hcl=\"`budget_id`\"\u003e`budgetId`\u003c/span\u003e.\n",
+                        "willReplaceOnChanges": true
+                    },
+                    "softBudget": {
+                        "type": "number",
+                        "description": "Soft budget in USD that triggers alerts without blocking requests. Conflicts with \u003cspan pulumi-lang-nodejs=\"`budgetId`\" pulumi-lang-dotnet=\"`BudgetId`\" pulumi-lang-go=\"`budgetId`\" pulumi-lang-python=\"`budget_id`\" pulumi-lang-yaml=\"`budgetId`\" pulumi-lang-java=\"`budgetId`\" pulumi-lang-hcl=\"`budget_id`\"\u003e`budgetId`\u003c/span\u003e.\n",
+                        "willReplaceOnChanges": true
+                    },
+                    "spend": {
+                        "type": "number",
+                        "description": "Current spend in USD for this customer.\n"
+                    },
+                    "tpdLimit": {
+                        "type": "integer",
+                        "description": "Maximum tokens per day allowed for this customer. Conflicts with \u003cspan pulumi-lang-nodejs=\"`budgetId`\" pulumi-lang-dotnet=\"`BudgetId`\" pulumi-lang-go=\"`budgetId`\" pulumi-lang-python=\"`budget_id`\" pulumi-lang-yaml=\"`budgetId`\" pulumi-lang-java=\"`budgetId`\" pulumi-lang-hcl=\"`budget_id`\"\u003e`budgetId`\u003c/span\u003e.\n",
+                        "willReplaceOnChanges": true
+                    },
+                    "tpmLimit": {
+                        "type": "integer",
+                        "description": "Maximum tokens per minute allowed for this customer. Conflicts with \u003cspan pulumi-lang-nodejs=\"`budgetId`\" pulumi-lang-dotnet=\"`BudgetId`\" pulumi-lang-go=\"`budgetId`\" pulumi-lang-python=\"`budget_id`\" pulumi-lang-yaml=\"`budgetId`\" pulumi-lang-java=\"`budgetId`\" pulumi-lang-hcl=\"`budget_id`\"\u003e`budgetId`\u003c/span\u003e.\n",
+                        "willReplaceOnChanges": true
+                    },
+                    "userId": {
+                        "type": "string",
+                        "description": "Unique identifier for the customer (end-user).\n",
+                        "willReplaceOnChanges": true
+                    }
+                },
+                "type": "object"
+            }
+        },
         "litellm:index/fallback:Fallback": {
             "description": "## #\u003cspan pulumi-lang-nodejs=\" litellm.Fallback \" pulumi-lang-dotnet=\" litellm.Fallback \" pulumi-lang-go=\" Fallback \" pulumi-lang-python=\" Fallback \" pulumi-lang-yaml=\" litellm.Fallback \" pulumi-lang-java=\" litellm.Fallback \" pulumi-lang-hcl=\" litellm_fallback \"\u003e litellm.Fallback \u003c/span\u003eResource\n\nManages a fallback configuration for a model in LiteLLM. Fallbacks are triggered when a call to the primary model fails after retries.\n\n## Example Usage\n\n### Basic Fallback Configuration\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as litellm from \"@pulumi/litellm\";\n\nconst gpt4Fallbacks = new litellm.Fallback(\"gpt4_fallbacks\", {\n    model: \"gpt-4\",\n    fallbackModels: [\n        \"claude-3-sonnet\",\n        \"gpt-3.5-turbo\",\n    ],\n});\n```\n```python\nimport pulumi\nimport pulumi_litellm as litellm\n\ngpt4_fallbacks = litellm.Fallback(\"gpt4_fallbacks\",\n    model=\"gpt-4\",\n    fallback_models=[\n        \"claude-3-sonnet\",\n        \"gpt-3.5-turbo\",\n    ])\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Litellm = Pulumi.Litellm;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var gpt4Fallbacks = new Litellm.Fallback(\"gpt4_fallbacks\", new()\n    {\n        Model = \"gpt-4\",\n        FallbackModels = new[]\n        {\n            \"claude-3-sonnet\",\n            \"gpt-3.5-turbo\",\n        },\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/primait/pulumi-litellm/sdk/go/litellm\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := litellm.NewFallback(ctx, \"gpt4_fallbacks\", \u0026litellm.FallbackArgs{\n\t\t\tModel: pulumi.String(\"gpt-4\"),\n\t\t\tFallbackModels: pulumi.StringArray{\n\t\t\t\tpulumi.String(\"claude-3-sonnet\"),\n\t\t\t\tpulumi.String(\"gpt-3.5-turbo\"),\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    litellm = {\n      source = \"pulumi/litellm\"\n    }\n  }\n}\n\nresource \"litellm_fallback\" \"gpt4_fallbacks\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  model           = \"gpt-4\"\n  fallback_models = [\"claude-3-sonnet\", \"gpt-3.5-turbo\"]\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.litellm.Fallback;\nimport com.pulumi.litellm.FallbackArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var gpt4Fallbacks = new Fallback(\"gpt4Fallbacks\", FallbackArgs.builder()\n            .model(\"gpt-4\")\n            .fallbackModels(            \n                \"claude-3-sonnet\",\n                \"gpt-3.5-turbo\")\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  gpt4Fallbacks:\n    type: litellm:Fallback\n    name: gpt4_fallbacks\n    properties:\n      model: gpt-4\n      fallbackModels:\n        - claude-3-sonnet\n        - gpt-3.5-turbo\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n### Context Window Fallback\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as litellm from \"@pulumi/litellm\";\n\nconst gpt4ContextWindow = new litellm.Fallback(\"gpt4_context_window\", {\n    model: \"gpt-4\",\n    fallbackModels: [\"claude-3-sonnet\"],\n    fallbackType: \"context_window\",\n});\n```\n```python\nimport pulumi\nimport pulumi_litellm as litellm\n\ngpt4_context_window = litellm.Fallback(\"gpt4_context_window\",\n    model=\"gpt-4\",\n    fallback_models=[\"claude-3-sonnet\"],\n    fallback_type=\"context_window\")\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Litellm = Pulumi.Litellm;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var gpt4ContextWindow = new Litellm.Fallback(\"gpt4_context_window\", new()\n    {\n        Model = \"gpt-4\",\n        FallbackModels = new[]\n        {\n            \"claude-3-sonnet\",\n        },\n        FallbackType = \"context_window\",\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/primait/pulumi-litellm/sdk/go/litellm\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := litellm.NewFallback(ctx, \"gpt4_context_window\", \u0026litellm.FallbackArgs{\n\t\t\tModel: pulumi.String(\"gpt-4\"),\n\t\t\tFallbackModels: pulumi.StringArray{\n\t\t\t\tpulumi.String(\"claude-3-sonnet\"),\n\t\t\t},\n\t\t\tFallbackType: pulumi.String(\"context_window\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    litellm = {\n      source = \"pulumi/litellm\"\n    }\n  }\n}\n\nresource \"litellm_fallback\" \"gpt4_context_window\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  model           = \"gpt-4\"\n  fallback_models = [\"claude-3-sonnet\"]\n  fallback_type   = \"context_window\"\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.litellm.Fallback;\nimport com.pulumi.litellm.FallbackArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var gpt4ContextWindow = new Fallback(\"gpt4ContextWindow\", FallbackArgs.builder()\n            .model(\"gpt-4\")\n            .fallbackModels(\"claude-3-sonnet\")\n            .fallbackType(\"context_window\")\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  gpt4ContextWindow:\n    type: litellm:Fallback\n    name: gpt4_context_window\n    properties:\n      model: gpt-4\n      fallbackModels:\n        - claude-3-sonnet\n      fallbackType: context_window\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\nFallback configurations can be imported using the primary model name:\n\n```sh\n$ pulumi import litellm:index/fallback:Fallback example gpt-4\n```\n\nNote: import always reads the \u003cspan pulumi-lang-nodejs=\"`general`\" pulumi-lang-dotnet=\"`General`\" pulumi-lang-go=\"`general`\" pulumi-lang-python=\"`general`\" pulumi-lang-yaml=\"`general`\" pulumi-lang-java=\"`general`\" pulumi-lang-hcl=\"`general`\"\u003e`general`\u003c/span\u003e fallback type. Fallbacks of type \u003cspan pulumi-lang-nodejs=\"`contextWindow`\" pulumi-lang-dotnet=\"`ContextWindow`\" pulumi-lang-go=\"`contextWindow`\" pulumi-lang-python=\"`context_window`\" pulumi-lang-yaml=\"`contextWindow`\" pulumi-lang-java=\"`contextWindow`\" pulumi-lang-hcl=\"`context_window`\"\u003e`contextWindow`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`contentPolicy`\" pulumi-lang-dotnet=\"`ContentPolicy`\" pulumi-lang-go=\"`contentPolicy`\" pulumi-lang-python=\"`content_policy`\" pulumi-lang-yaml=\"`contentPolicy`\" pulumi-lang-java=\"`contentPolicy`\" pulumi-lang-hcl=\"`content_policy`\"\u003e`contentPolicy`\u003c/span\u003e cannot be imported.\n\n",
             "properties": {
@@ -1878,7 +2449,7 @@
             }
         },
         "litellm:index/guardrail:Guardrail": {
-            "description": "## #\u003cspan pulumi-lang-nodejs=\" litellm.Guardrail \" pulumi-lang-dotnet=\" litellm.Guardrail \" pulumi-lang-go=\" Guardrail \" pulumi-lang-python=\" Guardrail \" pulumi-lang-yaml=\" litellm.Guardrail \" pulumi-lang-java=\" litellm.Guardrail \" pulumi-lang-hcl=\" litellm_guardrail \"\u003e litellm.Guardrail \u003c/span\u003eResource\n\nManages a guardrail in LiteLLM. Guardrails provide content filtering, PII detection, prompt injection protection, and more.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as litellm from \"@pulumi/litellm\";\n\nconst bedrockGuard = new litellm.Guardrail(\"bedrock_guard\", {\n    guardrailName: \"my-bedrock-guard\",\n    guardrail: \"bedrock\",\n    mode: \"pre_call\",\n    defaultOn: true,\n    litellmParams: JSON.stringify({\n        guardrailIdentifier: \"ff6ujrregl1q\",\n        guardrailVersion: \"DRAFT\",\n    }),\n    guardrailInfo: {\n        description: \"Bedrock content moderation guardrail\",\n    },\n});\n```\n```python\nimport pulumi\nimport json\nimport pulumi_litellm as litellm\n\nbedrock_guard = litellm.Guardrail(\"bedrock_guard\",\n    guardrail_name=\"my-bedrock-guard\",\n    guardrail=\"bedrock\",\n    mode=\"pre_call\",\n    default_on=True,\n    litellm_params=json.dumps({\n        \"guardrailIdentifier\": \"ff6ujrregl1q\",\n        \"guardrailVersion\": \"DRAFT\",\n    }),\n    guardrail_info={\n        \"description\": \"Bedrock content moderation guardrail\",\n    })\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.Text.Json;\nusing Pulumi;\nusing Litellm = Pulumi.Litellm;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var bedrockGuard = new Litellm.Guardrail(\"bedrock_guard\", new()\n    {\n        GuardrailName = \"my-bedrock-guard\",\n        GuardrailValue = \"bedrock\",\n        Mode = \"pre_call\",\n        DefaultOn = true,\n        LitellmParams = JsonSerializer.Serialize(new Dictionary\u003cstring, object?\u003e\n        {\n            [\"guardrailIdentifier\"] = \"ff6ujrregl1q\",\n            [\"guardrailVersion\"] = \"DRAFT\",\n        }),\n        GuardrailInfo = \n        {\n            { \"description\", \"Bedrock content moderation guardrail\" },\n        },\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"encoding/json\"\n\n\t\"github.com/primait/pulumi-litellm/sdk/go/litellm\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\ttmpJSON0, err := json.Marshal(map[string]string{\n\t\t\t\"guardrailIdentifier\": \"ff6ujrregl1q\",\n\t\t\t\"guardrailVersion\":    \"DRAFT\",\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\tjson0 := string(tmpJSON0)\n\t\t_, err = litellm.NewGuardrail(ctx, \"bedrock_guard\", \u0026litellm.GuardrailArgs{\n\t\t\tGuardrailName: pulumi.String(\"my-bedrock-guard\"),\n\t\t\tGuardrail:     pulumi.String(\"bedrock\"),\n\t\t\tMode:          pulumi.String(\"pre_call\"),\n\t\t\tDefaultOn:     pulumi.Bool(true),\n\t\t\tLitellmParams: pulumi.String(json0),\n\t\t\tGuardrailInfo: pulumi.StringMap{\n\t\t\t\t\"description\": pulumi.String(\"Bedrock content moderation guardrail\"),\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    litellm = {\n      source = \"pulumi/litellm\"\n    }\n  }\n}\n\nresource \"litellm_guardrail\" \"bedrock_guard\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  guardrail_name = \"my-bedrock-guard\"\n  guardrail      = \"bedrock\"\n  mode           = \"pre_call\"\n  default_on     = true\n  litellm_params = jsonencode({\n    \"guardrailIdentifier\" = \"ff6ujrregl1q\"\n    \"guardrailVersion\"    = \"DRAFT\"\n  })\n  guardrail_info = {\n    \"description\" = \"Bedrock content moderation guardrail\"\n  }\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.litellm.Guardrail;\nimport com.pulumi.litellm.GuardrailArgs;\nimport static com.pulumi.codegen.internal.Serialization.*;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var bedrockGuard = new Guardrail(\"bedrockGuard\", GuardrailArgs.builder()\n            .guardrailName(\"my-bedrock-guard\")\n            .guardrail(\"bedrock\")\n            .mode(\"pre_call\")\n            .defaultOn(true)\n            .litellmParams(serializeJson(\n                jsonObject(\n                    jsonProperty(\"guardrailIdentifier\", \"ff6ujrregl1q\"),\n                    jsonProperty(\"guardrailVersion\", \"DRAFT\")\n                )))\n            .guardrailInfo(Map.of(\"description\", \"Bedrock content moderation guardrail\"))\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  bedrockGuard:\n    type: litellm:Guardrail\n    name: bedrock_guard\n    properties:\n      guardrailName: my-bedrock-guard\n      guardrail: bedrock\n      mode: pre_call\n      defaultOn: true\n      litellmParams:\n        fn::toJSON:\n          guardrailIdentifier: ff6ujrregl1q\n          guardrailVersion: DRAFT\n      guardrailInfo:\n        description: Bedrock content moderation guardrail\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n### Multiple Modes\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as litellm from \"@pulumi/litellm\";\n\nconst piiGuard = new litellm.Guardrail(\"pii_guard\", {\n    guardrailName: \"presidio-pii\",\n    guardrail: \"presidio\",\n    mode: JSON.stringify([\n        \"pre_call\",\n        \"post_call\",\n    ]),\n});\n```\n```python\nimport pulumi\nimport json\nimport pulumi_litellm as litellm\n\npii_guard = litellm.Guardrail(\"pii_guard\",\n    guardrail_name=\"presidio-pii\",\n    guardrail=\"presidio\",\n    mode=json.dumps([\n        \"pre_call\",\n        \"post_call\",\n    ]))\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.Text.Json;\nusing Pulumi;\nusing Litellm = Pulumi.Litellm;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var piiGuard = new Litellm.Guardrail(\"pii_guard\", new()\n    {\n        GuardrailName = \"presidio-pii\",\n        GuardrailValue = \"presidio\",\n        Mode = JsonSerializer.Serialize(new[]\n        {\n            \"pre_call\",\n            \"post_call\",\n        }),\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"encoding/json\"\n\n\t\"github.com/primait/pulumi-litellm/sdk/go/litellm\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\ttmpJSON0, err := json.Marshal([]string{\n\t\t\t\"pre_call\",\n\t\t\t\"post_call\",\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\tjson0 := string(tmpJSON0)\n\t\t_, err = litellm.NewGuardrail(ctx, \"pii_guard\", \u0026litellm.GuardrailArgs{\n\t\t\tGuardrailName: pulumi.String(\"presidio-pii\"),\n\t\t\tGuardrail:     pulumi.String(\"presidio\"),\n\t\t\tMode:          pulumi.String(json0),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    litellm = {\n      source = \"pulumi/litellm\"\n    }\n  }\n}\n\nresource \"litellm_guardrail\" \"pii_guard\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  guardrail_name = \"presidio-pii\"\n  guardrail      = \"presidio\"\n  mode           = jsonencode([\"pre_call\", \"post_call\"])\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.litellm.Guardrail;\nimport com.pulumi.litellm.GuardrailArgs;\nimport static com.pulumi.codegen.internal.Serialization.*;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var piiGuard = new Guardrail(\"piiGuard\", GuardrailArgs.builder()\n            .guardrailName(\"presidio-pii\")\n            .guardrail(\"presidio\")\n            .mode(serializeJson(\n                jsonArray(\n                    \"pre_call\", \n                    \"post_call\"\n                )))\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  piiGuard:\n    type: litellm:Guardrail\n    name: pii_guard\n    properties:\n      guardrailName: presidio-pii\n      guardrail: presidio\n      mode:\n        fn::toJSON:\n          - pre_call\n          - post_call\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\nGuardrails can be imported using the guardrail ID:\n\n```sh\n$ pulumi import litellm:index/guardrail:Guardrail example 123e4567-e89b-12d3-a456-426614174000\n```\n\nNote: \u003cspan pulumi-lang-nodejs=\"`guardrail`\" pulumi-lang-dotnet=\"`Guardrail`\" pulumi-lang-go=\"`guardrail`\" pulumi-lang-python=\"`guardrail`\" pulumi-lang-yaml=\"`guardrail`\" pulumi-lang-java=\"`guardrail`\" pulumi-lang-hcl=\"`guardrail`\"\u003e`guardrail`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`mode`\" pulumi-lang-dotnet=\"`Mode`\" pulumi-lang-go=\"`mode`\" pulumi-lang-python=\"`mode`\" pulumi-lang-yaml=\"`mode`\" pulumi-lang-java=\"`mode`\" pulumi-lang-hcl=\"`mode`\"\u003e`mode`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`defaultOn`\" pulumi-lang-dotnet=\"`DefaultOn`\" pulumi-lang-go=\"`defaultOn`\" pulumi-lang-python=\"`default_on`\" pulumi-lang-yaml=\"`defaultOn`\" pulumi-lang-java=\"`defaultOn`\" pulumi-lang-hcl=\"`default_on`\"\u003e`defaultOn`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`litellmParams`\" pulumi-lang-dotnet=\"`LitellmParams`\" pulumi-lang-go=\"`litellmParams`\" pulumi-lang-python=\"`litellm_params`\" pulumi-lang-yaml=\"`litellmParams`\" pulumi-lang-java=\"`litellmParams`\" pulumi-lang-hcl=\"`litellm_params`\"\u003e`litellmParams`\u003c/span\u003e are not returned unmasked by the API, so after import you must set them in configuration to match the server.\n\n",
+            "description": "## #\u003cspan pulumi-lang-nodejs=\" litellm.Guardrail \" pulumi-lang-dotnet=\" litellm.Guardrail \" pulumi-lang-go=\" Guardrail \" pulumi-lang-python=\" Guardrail \" pulumi-lang-yaml=\" litellm.Guardrail \" pulumi-lang-java=\" litellm.Guardrail \" pulumi-lang-hcl=\" litellm_guardrail \"\u003e litellm.Guardrail \u003c/span\u003eResource\n\nManages a guardrail in LiteLLM. Guardrails provide content filtering, PII detection, prompt injection protection, and more.\n\n{{% examples %}}\n## Example Usage\n\n```hcl\nresource \"litellm_guardrail\" \"bedrock_guard\" {\n  guardrail_name = \"my-bedrock-guard\"\n  guardrail      = \"bedrock\"\n  mode           = \"pre_call\"\n  default_on     = true\n\n  litellm_params = jsonencode({\n    guardrailIdentifier = \"ff6ujrregl1q\"\n    guardrailVersion    = \"DRAFT\"\n  })\n\n  guardrail_info = {\n    description = \"Bedrock content moderation guardrail\"\n  }\n}\n```\n\n### Multiple Modes\n\n```hcl\nresource \"litellm_guardrail\" \"pii_guard\" {\n  guardrail_name = \"presidio-pii\"\n  guardrail      = \"presidio\"\n  mode           = jsonencode([\"pre_call\", \"post_call\"])\n}\n```\n\n## Mounted Python guardrails\n\nMount your Python file beside the proxy's local config.yaml on every worker. Declare the class once in config.yaml and restart the proxy. For a file named order_mask.py containing a CustomGuardrail subclass named OrderMask, use:\n\n```yaml\ncustom_guardrail_classes:\n  - order_mask.OrderMask\n```\n\nTerraform can then create instances with their own settings:\n\n```hcl\nresource \"litellm_guardrail\" \"order_mask\" {\n  guardrail_name = \"mask-order-ids\"\n  guardrail      = \"order_mask.OrderMask\"\n  mode           = \"pre_call\"\n  litellm_params = jsonencode({ mask_value = \"DEMO-123\" })\n}\n```\n\nThe declaration only registers the class name. The proxy loads the file when it creates or restores the rule from the database. The constructor receives the settings in \u003cspan pulumi-lang-nodejs=\"`litellmParams`\" pulumi-lang-dotnet=\"`LitellmParams`\" pulumi-lang-go=\"`litellmParams`\" pulumi-lang-python=\"`litellm_params`\" pulumi-lang-yaml=\"`litellmParams`\" pulumi-lang-java=\"`litellmParams`\" pulumi-lang-hcl=\"`litellm_params`\"\u003e`litellmParams`\u003c/span\u003e.\n\nRules saved before their class was registered stay inactive after a restart, including rules with \u003cspan pulumi-lang-nodejs=\"`defaultOn`\" pulumi-lang-dotnet=\"`DefaultOn`\" pulumi-lang-go=\"`defaultOn`\" pulumi-lang-python=\"`default_on`\" pulumi-lang-yaml=\"`defaultOn`\" pulumi-lang-java=\"`defaultOn`\" pulumi-lang-hcl=\"`default_on`\"\u003e`defaultOn`\u003c/span\u003e enabled. To activate one, change its Terraform configuration and apply, or explicitly replace the resource with `pulumi up -replace=litellm_guardrail.order_mask`. An apply with no changes sends no update. After a successful create or update, other workers can restore the rule from the database.\n\n## Import\n\nGuardrails can be imported using the guardrail ID:\n\n```sh\n$ pulumi import litellm:index/guardrail:Guardrail example 123e4567-e89b-12d3-a456-426614174000\n```\n\nNote: \u003cspan pulumi-lang-nodejs=\"`guardrail`\" pulumi-lang-dotnet=\"`Guardrail`\" pulumi-lang-go=\"`guardrail`\" pulumi-lang-python=\"`guardrail`\" pulumi-lang-yaml=\"`guardrail`\" pulumi-lang-java=\"`guardrail`\" pulumi-lang-hcl=\"`guardrail`\"\u003e`guardrail`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`mode`\" pulumi-lang-dotnet=\"`Mode`\" pulumi-lang-go=\"`mode`\" pulumi-lang-python=\"`mode`\" pulumi-lang-yaml=\"`mode`\" pulumi-lang-java=\"`mode`\" pulumi-lang-hcl=\"`mode`\"\u003e`mode`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`defaultOn`\" pulumi-lang-dotnet=\"`DefaultOn`\" pulumi-lang-go=\"`defaultOn`\" pulumi-lang-python=\"`default_on`\" pulumi-lang-yaml=\"`defaultOn`\" pulumi-lang-java=\"`defaultOn`\" pulumi-lang-hcl=\"`default_on`\"\u003e`defaultOn`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`litellmParams`\" pulumi-lang-dotnet=\"`LitellmParams`\" pulumi-lang-go=\"`litellmParams`\" pulumi-lang-python=\"`litellm_params`\" pulumi-lang-yaml=\"`litellmParams`\" pulumi-lang-java=\"`litellmParams`\" pulumi-lang-hcl=\"`litellm_params`\"\u003e`litellmParams`\u003c/span\u003e are not returned unmasked by the API, so after import you must set them in configuration to match the server.\n\n\n{{% /examples %}}",
             "properties": {
                 "createdAt": {
                     "type": "string",
@@ -2009,7 +2580,7 @@
             }
         },
         "litellm:index/jwtKeyMapping:JwtKeyMapping": {
-            "description": "## #\u003cspan pulumi-lang-nodejs=\" litellm.JwtKeyMapping\n\" pulumi-lang-dotnet=\" litellm.JwtKeyMapping\n\" pulumi-lang-go=\" JwtKeyMapping\n\" pulumi-lang-python=\" JwtKeyMapping\n\" pulumi-lang-yaml=\" litellm.JwtKeyMapping\n\" pulumi-lang-java=\" litellm.JwtKeyMapping\n\" pulumi-lang-hcl=\" litellm_jwt_key_mapping\n\"\u003e litellm.JwtKeyMapping\n\u003c/span\u003e\nMaps a JWT claim value to a LiteLLM virtual key. Every JWT client identified by a claim, typically \u003cspan pulumi-lang-nodejs=\"`clientId`\" pulumi-lang-dotnet=\"`ClientId`\" pulumi-lang-go=\"`clientId`\" pulumi-lang-python=\"`client_id`\" pulumi-lang-yaml=\"`clientId`\" pulumi-lang-java=\"`clientId`\" pulumi-lang-hcl=\"`client_id`\"\u003e`clientId`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`azp`\" pulumi-lang-dotnet=\"`Azp`\" pulumi-lang-go=\"`azp`\" pulumi-lang-python=\"`azp`\" pulumi-lang-yaml=\"`azp`\" pulumi-lang-java=\"`azp`\" pulumi-lang-hcl=\"`azp`\"\u003e`azp`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`sub`\" pulumi-lang-dotnet=\"`Sub`\" pulumi-lang-go=\"`sub`\" pulumi-lang-python=\"`sub`\" pulumi-lang-yaml=\"`sub`\" pulumi-lang-java=\"`sub`\" pulumi-lang-hcl=\"`sub`\"\u003e`sub`\u003c/span\u003e, then gets the model restrictions, budgets, rate limits, guardrails and spend tracking of the virtual key it maps to, without that key ever being handed to the client.\n\nThe mappings only take effect once JWT auth is enabled on the proxy, which is configuration rather than API state:\n\n```yaml\ngeneral_settings:\n  enable_jwt_auth: True\n  litellm_jwtauth:\n    virtual_key_claim_field: \"client_id\"\n    unregistered_jwt_client_behavior: \"fallback_team_mapping\"\n```\n\nSee [JWT to virtual key mapping](https://docs.litellm.ai/docs/proxy/jwt_key_mapping) for the proxy side of the feature\n\n{{% examples %}}\n## Example Usage\n\nThe mapped virtual key has to exist already and its value has to be known to Terraform, so it comes from a variable or a secret manager rather than from a \u003cspan pulumi-lang-nodejs=\"`litellm.Key`\" pulumi-lang-dotnet=\"`litellm.Key`\" pulumi-lang-go=\"`Key`\" pulumi-lang-python=\"`Key`\" pulumi-lang-yaml=\"`litellm.Key`\" pulumi-lang-java=\"`litellm.Key`\" pulumi-lang-hcl=\"`litellm_key`\"\u003e`litellm.Key`\u003c/span\u003e resource. \u003cspan pulumi-lang-nodejs=\"`litellm.Key`\" pulumi-lang-dotnet=\"`litellm.Key`\" pulumi-lang-go=\"`Key`\" pulumi-lang-python=\"`Key`\" pulumi-lang-yaml=\"`litellm.Key`\" pulumi-lang-java=\"`litellm.Key`\" pulumi-lang-hcl=\"`litellm_key`\"\u003e`litellm.Key`\u003c/span\u003e deliberately made its generated \u003cspan pulumi-lang-nodejs=\"`key`\" pulumi-lang-dotnet=\"`Key`\" pulumi-lang-go=\"`key`\" pulumi-lang-python=\"`key`\" pulumi-lang-yaml=\"`key`\" pulumi-lang-java=\"`key`\" pulumi-lang-hcl=\"`key`\"\u003e`key`\u003c/span\u003e write-only, to avoid storing raw API keys in state, so referencing it here does not merely read back null: Terraform's write-only enforcement turns `key = litellm_key.foo.key` into a static `Missing required argument` error at `pulumi preview`, before any API call, in every apply ordering, including a first apply where both resources are created together:\n\n```hcl\nvariable \"alice_key\" {\n  type      = string\n  sensitive = true\n}\n\nresource \"litellm_jwt_key_mapping\" \"alice\" {\n  jwt_claim_name  = \"client_id\"\n  jwt_claim_value = \"dev-alice\"\n  key             = var.alice_key\n}\n```\n\nPer-client limits live on the virtual key, so one mapping per client is how each JWT client gets its own budget and quota:\n\n```hcl\nresource \"litellm_jwt_key_mapping\" \"billing_service\" {\n  jwt_claim_name  = \"client_id\"\n  jwt_claim_value = \"billing-service\"\n  key             = var.billing_service_key\n  description     = \"Billing service JWT client\"\n  is_active       = true\n}\n```\n\nSeveral clients at once, with the key values coming from a map of secrets:\n\n```hcl\nvariable \"jwt_client_keys\" {\n  type      = map(string)\n  sensitive = true\n}\n\nresource \"litellm_jwt_key_mapping\" \"developer\" {\n  for_each = var.jwt_client_keys\n\n  jwt_claim_name  = \"client_id\"\n  jwt_claim_value = each.key\n  key             = each.value\n  description     = \"Developer JWT client ${each.key}\"\n}\n```\n\n## Notes\n\nThe proxy stores only a hash of \u003cspan pulumi-lang-nodejs=\"`key`\" pulumi-lang-dotnet=\"`Key`\" pulumi-lang-go=\"`key`\" pulumi-lang-python=\"`key`\" pulumi-lang-yaml=\"`key`\" pulumi-lang-java=\"`key`\" pulumi-lang-hcl=\"`key`\"\u003e`key`\u003c/span\u003e and never returns it, so drift on that attribute cannot be detected and Terraform tracks the value from your configuration. Changing \u003cspan pulumi-lang-nodejs=\"`key`\" pulumi-lang-dotnet=\"`Key`\" pulumi-lang-go=\"`key`\" pulumi-lang-python=\"`key`\" pulumi-lang-yaml=\"`key`\" pulumi-lang-java=\"`key`\" pulumi-lang-hcl=\"`key`\"\u003e`key`\u003c/span\u003e rotates the mapping onto the new virtual key in place, with no replacement. Like the other secrets this provider accepts, such as \u003cspan pulumi-lang-nodejs=\"`credentialValues`\" pulumi-lang-dotnet=\"`CredentialValues`\" pulumi-lang-go=\"`credentialValues`\" pulumi-lang-python=\"`credential_values`\" pulumi-lang-yaml=\"`credentialValues`\" pulumi-lang-java=\"`credentialValues`\" pulumi-lang-hcl=\"`credential_values`\"\u003e`credentialValues`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`modelApiKey`\" pulumi-lang-dotnet=\"`ModelApiKey`\" pulumi-lang-go=\"`modelApiKey`\" pulumi-lang-python=\"`model_api_key`\" pulumi-lang-yaml=\"`modelApiKey`\" pulumi-lang-java=\"`modelApiKey`\" pulumi-lang-hcl=\"`model_api_key`\"\u003e`modelApiKey`\u003c/span\u003e, the configured value is kept in state, so treat the state as sensitive\n\nOnly proxy admins can create, update or delete mappings, so the provider \u003cspan pulumi-lang-nodejs=\"`apiKey`\" pulumi-lang-dotnet=\"`ApiKey`\" pulumi-lang-go=\"`apiKey`\" pulumi-lang-python=\"`api_key`\" pulumi-lang-yaml=\"`apiKey`\" pulumi-lang-java=\"`apiKey`\" pulumi-lang-hcl=\"`api_key`\"\u003e`apiKey`\u003c/span\u003e has to be a master key or an admin key\n\n## Import\n\nMappings are imported by their mapping ID:\n\n```sh\n$ pulumi import litellm:index/jwtKeyMapping:JwtKeyMapping alice 297a5536-1aeb-4cf1-b666-b3809c2750a8\n```\n\nBecause the API does not return the mapped key, \u003cspan pulumi-lang-nodejs=\"`key`\" pulumi-lang-dotnet=\"`Key`\" pulumi-lang-go=\"`key`\" pulumi-lang-python=\"`key`\" pulumi-lang-yaml=\"`key`\" pulumi-lang-java=\"`key`\" pulumi-lang-hcl=\"`key`\"\u003e`key`\u003c/span\u003e is empty in state right after an import, so the first plan shows an in-place update that pushes the configured key back to the proxy. That update is harmless, the proxy just rehashes the same value when the key has not actually changed\n\n\n{{% /examples %}}",
+            "description": "## #\u003cspan pulumi-lang-nodejs=\" litellm.JwtKeyMapping\n\" pulumi-lang-dotnet=\" litellm.JwtKeyMapping\n\" pulumi-lang-go=\" JwtKeyMapping\n\" pulumi-lang-python=\" JwtKeyMapping\n\" pulumi-lang-yaml=\" litellm.JwtKeyMapping\n\" pulumi-lang-java=\" litellm.JwtKeyMapping\n\" pulumi-lang-hcl=\" litellm_jwt_key_mapping\n\"\u003e litellm.JwtKeyMapping\n\u003c/span\u003e\nMaps a JWT claim value to a LiteLLM virtual key. Every JWT client identified by a claim, typically \u003cspan pulumi-lang-nodejs=\"`clientId`\" pulumi-lang-dotnet=\"`ClientId`\" pulumi-lang-go=\"`clientId`\" pulumi-lang-python=\"`client_id`\" pulumi-lang-yaml=\"`clientId`\" pulumi-lang-java=\"`clientId`\" pulumi-lang-hcl=\"`client_id`\"\u003e`clientId`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`azp`\" pulumi-lang-dotnet=\"`Azp`\" pulumi-lang-go=\"`azp`\" pulumi-lang-python=\"`azp`\" pulumi-lang-yaml=\"`azp`\" pulumi-lang-java=\"`azp`\" pulumi-lang-hcl=\"`azp`\"\u003e`azp`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`sub`\" pulumi-lang-dotnet=\"`Sub`\" pulumi-lang-go=\"`sub`\" pulumi-lang-python=\"`sub`\" pulumi-lang-yaml=\"`sub`\" pulumi-lang-java=\"`sub`\" pulumi-lang-hcl=\"`sub`\"\u003e`sub`\u003c/span\u003e, then gets the model restrictions, budgets, rate limits, guardrails and spend tracking of the virtual key it maps to, without that key ever being handed to the client.\n\nThe mappings only take effect once JWT auth is enabled on the proxy, which is configuration rather than API state:\n\n```yaml\ngeneral_settings:\n  enable_jwt_auth: True\n  litellm_jwtauth:\n    virtual_key_claim_field: \"client_id\"\n    unregistered_jwt_client_behavior: \"fallback_team_mapping\"\n```\n\nSee [JWT to virtual key mapping](https://docs.litellm.ai/docs/proxy/jwt_key_mapping) for the proxy side of the feature\n\n{{% examples %}}\n## Example Usage\n\nThe mapped virtual key has to exist already and its value has to be known to Terraform, so it comes from a variable or a secret manager rather than from a \u003cspan pulumi-lang-nodejs=\"`litellm.Key`\" pulumi-lang-dotnet=\"`litellm.Key`\" pulumi-lang-go=\"`Key`\" pulumi-lang-python=\"`Key`\" pulumi-lang-yaml=\"`litellm.Key`\" pulumi-lang-java=\"`litellm.Key`\" pulumi-lang-hcl=\"`litellm_key`\"\u003e`litellm.Key`\u003c/span\u003e resource. \u003cspan pulumi-lang-nodejs=\"`litellm.Key`\" pulumi-lang-dotnet=\"`litellm.Key`\" pulumi-lang-go=\"`Key`\" pulumi-lang-python=\"`Key`\" pulumi-lang-yaml=\"`litellm.Key`\" pulumi-lang-java=\"`litellm.Key`\" pulumi-lang-hcl=\"`litellm_key`\"\u003e`litellm.Key`\u003c/span\u003e deliberately made its generated \u003cspan pulumi-lang-nodejs=\"`key`\" pulumi-lang-dotnet=\"`Key`\" pulumi-lang-go=\"`key`\" pulumi-lang-python=\"`key`\" pulumi-lang-yaml=\"`key`\" pulumi-lang-java=\"`key`\" pulumi-lang-hcl=\"`key`\"\u003e`key`\u003c/span\u003e write-only, to avoid storing raw API keys in state, so referencing it here does not merely read back null: Terraform's write-only enforcement turns `key = litellm_key.foo.key` into a static `Missing required argument` error at `pulumi preview`, before any API call, in every apply ordering, including a first apply where both resources are created together:\n\n```hcl\nvariable \"alice_key\" {\n  type      = string\n  sensitive = true\n}\n\nresource \"litellm_jwt_key_mapping\" \"alice\" {\n  jwt_claim_name  = \"client_id\"\n  jwt_claim_value = \"dev-alice\"\n  key             = var.alice_key\n}\n```\n\nPer-client limits live on the virtual key, so one mapping per client is how each JWT client gets its own budget and quota:\n\n```hcl\nresource \"litellm_jwt_key_mapping\" \"billing_service\" {\n  jwt_claim_name  = \"client_id\"\n  jwt_claim_value = \"billing-service\"\n  key             = var.billing_service_key\n  description     = \"Billing service JWT client\"\n  is_active       = true\n}\n```\n\nWhen the proxy trusts several issuers through `litellm_jwtauth.issuers`, scope each mapping to the issuer that minted the token. A Kubernetes ServiceAccount \u003cspan pulumi-lang-nodejs=\"`sub`\" pulumi-lang-dotnet=\"`Sub`\" pulumi-lang-go=\"`sub`\" pulumi-lang-python=\"`sub`\" pulumi-lang-yaml=\"`sub`\" pulumi-lang-java=\"`sub`\" pulumi-lang-hcl=\"`sub`\"\u003e`sub`\u003c/span\u003e names the namespace and account but not the cluster, so without \u003cspan pulumi-lang-nodejs=\"`jwtIssuer`\" pulumi-lang-dotnet=\"`JwtIssuer`\" pulumi-lang-go=\"`jwtIssuer`\" pulumi-lang-python=\"`jwt_issuer`\" pulumi-lang-yaml=\"`jwtIssuer`\" pulumi-lang-java=\"`jwtIssuer`\" pulumi-lang-hcl=\"`jwt_issuer`\"\u003e`jwtIssuer`\u003c/span\u003e a token for the same ServiceAccount from any other trusted cluster resolves to the same virtual key:\n\n```hcl\nresource \"litellm_jwt_key_mapping\" \"payments_cluster_a\" {\n  jwt_issuer      = \"https://container.googleapis.com/v1/projects/my-project/locations/europe-west1/clusters/cluster-a\"\n  jwt_claim_name  = \"sub\"\n  jwt_claim_value = \"system:serviceaccount:payments:default\"\n  token_id        = litellm_key.payments_cluster_a.token_id\n}\n```\n\nSeveral clients at once, with the key values coming from a map of secrets:\n\n```hcl\nvariable \"jwt_client_keys\" {\n  type      = map(string)\n  sensitive = true\n}\n\nresource \"litellm_jwt_key_mapping\" \"developer\" {\n  for_each = var.jwt_client_keys\n\n  jwt_claim_name  = \"client_id\"\n  jwt_claim_value = each.key\n  key             = each.value\n  description     = \"Developer JWT client ${each.key}\"\n}\n```\n\n## Notes\n\nThe proxy stores only a hash of \u003cspan pulumi-lang-nodejs=\"`key`\" pulumi-lang-dotnet=\"`Key`\" pulumi-lang-go=\"`key`\" pulumi-lang-python=\"`key`\" pulumi-lang-yaml=\"`key`\" pulumi-lang-java=\"`key`\" pulumi-lang-hcl=\"`key`\"\u003e`key`\u003c/span\u003e and never returns it, so drift on that attribute cannot be detected and Terraform tracks the value from your configuration. Changing \u003cspan pulumi-lang-nodejs=\"`key`\" pulumi-lang-dotnet=\"`Key`\" pulumi-lang-go=\"`key`\" pulumi-lang-python=\"`key`\" pulumi-lang-yaml=\"`key`\" pulumi-lang-java=\"`key`\" pulumi-lang-hcl=\"`key`\"\u003e`key`\u003c/span\u003e rotates the mapping onto the new virtual key in place, with no replacement. Like the other secrets this provider accepts, such as \u003cspan pulumi-lang-nodejs=\"`credentialValues`\" pulumi-lang-dotnet=\"`CredentialValues`\" pulumi-lang-go=\"`credentialValues`\" pulumi-lang-python=\"`credential_values`\" pulumi-lang-yaml=\"`credentialValues`\" pulumi-lang-java=\"`credentialValues`\" pulumi-lang-hcl=\"`credential_values`\"\u003e`credentialValues`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`modelApiKey`\" pulumi-lang-dotnet=\"`ModelApiKey`\" pulumi-lang-go=\"`modelApiKey`\" pulumi-lang-python=\"`model_api_key`\" pulumi-lang-yaml=\"`modelApiKey`\" pulumi-lang-java=\"`modelApiKey`\" pulumi-lang-hcl=\"`model_api_key`\"\u003e`modelApiKey`\u003c/span\u003e, the configured value is kept in state, so treat the state as sensitive\n\nOnly proxy admins can create, update or delete mappings, so the provider \u003cspan pulumi-lang-nodejs=\"`apiKey`\" pulumi-lang-dotnet=\"`ApiKey`\" pulumi-lang-go=\"`apiKey`\" pulumi-lang-python=\"`api_key`\" pulumi-lang-yaml=\"`apiKey`\" pulumi-lang-java=\"`apiKey`\" pulumi-lang-hcl=\"`api_key`\"\u003e`apiKey`\u003c/span\u003e has to be a master key or an admin key\n\n## Import\n\nMappings are imported by their mapping ID:\n\n```sh\n$ pulumi import litellm:index/jwtKeyMapping:JwtKeyMapping alice 297a5536-1aeb-4cf1-b666-b3809c2750a8\n```\n\nBecause the API does not return the mapped key, \u003cspan pulumi-lang-nodejs=\"`key`\" pulumi-lang-dotnet=\"`Key`\" pulumi-lang-go=\"`key`\" pulumi-lang-python=\"`key`\" pulumi-lang-yaml=\"`key`\" pulumi-lang-java=\"`key`\" pulumi-lang-hcl=\"`key`\"\u003e`key`\u003c/span\u003e is empty in state right after an import, so the first plan shows an in-place update that pushes the configured key back to the proxy. That update is harmless, the proxy just rehashes the same value when the key has not actually changed\n\n\n{{% /examples %}}",
             "properties": {
                 "createdAt": {
                     "type": "string",
@@ -2033,7 +2604,11 @@
                 },
                 "jwtClaimValue": {
                     "type": "string",
-                    "description": "Value of the claim identifying the JWT client. Unique together with \u003cspan pulumi-lang-nodejs=\"`jwtClaimName`\" pulumi-lang-dotnet=\"`JwtClaimName`\" pulumi-lang-go=\"`jwtClaimName`\" pulumi-lang-python=\"`jwt_claim_name`\" pulumi-lang-yaml=\"`jwtClaimName`\" pulumi-lang-java=\"`jwtClaimName`\" pulumi-lang-hcl=\"`jwt_claim_name`\"\u003e`jwtClaimName`\u003c/span\u003e, so a second mapping for the same pair fails with a 409\n"
+                    "description": "Value of the claim identifying the JWT client. Unique together with \u003cspan pulumi-lang-nodejs=\"`jwtClaimName`\" pulumi-lang-dotnet=\"`JwtClaimName`\" pulumi-lang-go=\"`jwtClaimName`\" pulumi-lang-python=\"`jwt_claim_name`\" pulumi-lang-yaml=\"`jwtClaimName`\" pulumi-lang-java=\"`jwtClaimName`\" pulumi-lang-hcl=\"`jwt_claim_name`\"\u003e`jwtClaimName`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`jwtIssuer`\" pulumi-lang-dotnet=\"`JwtIssuer`\" pulumi-lang-go=\"`jwtIssuer`\" pulumi-lang-python=\"`jwt_issuer`\" pulumi-lang-yaml=\"`jwtIssuer`\" pulumi-lang-java=\"`jwtIssuer`\" pulumi-lang-hcl=\"`jwt_issuer`\"\u003e`jwtIssuer`\u003c/span\u003e, so a second mapping for the same combination fails with a 409\n"
+                },
+                "jwtIssuer": {
+                    "type": "string",
+                    "description": "Issuer (\u003cspan pulumi-lang-nodejs=\"`iss`\" pulumi-lang-dotnet=\"`Iss`\" pulumi-lang-go=\"`iss`\" pulumi-lang-python=\"`iss`\" pulumi-lang-yaml=\"`iss`\" pulumi-lang-java=\"`iss`\" pulumi-lang-hcl=\"`iss`\"\u003e`iss`\u003c/span\u003e) the mapping is scoped to. Must match an issuer configured in `litellm_jwtauth.issuers` exactly. The proxy does not check this when the mapping is written, so a typo creates a mapping that never matches any token. When unset the mapping is global and matches the claim value in a token from any trusted issuer. Changing or removing it updates the mapping in place, so the claim never goes unmapped during the apply. Needs a proxy that includes [#41281](https://github.com/BerriAI/litellm/pull/41281), since older proxies drop the field and every plan then shows a diff\n"
                 },
                 "key": {
                     "type": "string",
@@ -2077,8 +2652,12 @@
                 },
                 "jwtClaimValue": {
                     "type": "string",
-                    "description": "Value of the claim identifying the JWT client. Unique together with \u003cspan pulumi-lang-nodejs=\"`jwtClaimName`\" pulumi-lang-dotnet=\"`JwtClaimName`\" pulumi-lang-go=\"`jwtClaimName`\" pulumi-lang-python=\"`jwt_claim_name`\" pulumi-lang-yaml=\"`jwtClaimName`\" pulumi-lang-java=\"`jwtClaimName`\" pulumi-lang-hcl=\"`jwt_claim_name`\"\u003e`jwtClaimName`\u003c/span\u003e, so a second mapping for the same pair fails with a 409\n",
+                    "description": "Value of the claim identifying the JWT client. Unique together with \u003cspan pulumi-lang-nodejs=\"`jwtClaimName`\" pulumi-lang-dotnet=\"`JwtClaimName`\" pulumi-lang-go=\"`jwtClaimName`\" pulumi-lang-python=\"`jwt_claim_name`\" pulumi-lang-yaml=\"`jwtClaimName`\" pulumi-lang-java=\"`jwtClaimName`\" pulumi-lang-hcl=\"`jwt_claim_name`\"\u003e`jwtClaimName`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`jwtIssuer`\" pulumi-lang-dotnet=\"`JwtIssuer`\" pulumi-lang-go=\"`jwtIssuer`\" pulumi-lang-python=\"`jwt_issuer`\" pulumi-lang-yaml=\"`jwtIssuer`\" pulumi-lang-java=\"`jwtIssuer`\" pulumi-lang-hcl=\"`jwt_issuer`\"\u003e`jwtIssuer`\u003c/span\u003e, so a second mapping for the same combination fails with a 409\n",
                     "willReplaceOnChanges": true
+                },
+                "jwtIssuer": {
+                    "type": "string",
+                    "description": "Issuer (\u003cspan pulumi-lang-nodejs=\"`iss`\" pulumi-lang-dotnet=\"`Iss`\" pulumi-lang-go=\"`iss`\" pulumi-lang-python=\"`iss`\" pulumi-lang-yaml=\"`iss`\" pulumi-lang-java=\"`iss`\" pulumi-lang-hcl=\"`iss`\"\u003e`iss`\u003c/span\u003e) the mapping is scoped to. Must match an issuer configured in `litellm_jwtauth.issuers` exactly. The proxy does not check this when the mapping is written, so a typo creates a mapping that never matches any token. When unset the mapping is global and matches the claim value in a token from any trusted issuer. Changing or removing it updates the mapping in place, so the claim never goes unmapped during the apply. Needs a proxy that includes [#41281](https://github.com/BerriAI/litellm/pull/41281), since older proxies drop the field and every plan then shows a diff\n"
                 },
                 "key": {
                     "type": "string",
@@ -2120,8 +2699,12 @@
                     },
                     "jwtClaimValue": {
                         "type": "string",
-                        "description": "Value of the claim identifying the JWT client. Unique together with \u003cspan pulumi-lang-nodejs=\"`jwtClaimName`\" pulumi-lang-dotnet=\"`JwtClaimName`\" pulumi-lang-go=\"`jwtClaimName`\" pulumi-lang-python=\"`jwt_claim_name`\" pulumi-lang-yaml=\"`jwtClaimName`\" pulumi-lang-java=\"`jwtClaimName`\" pulumi-lang-hcl=\"`jwt_claim_name`\"\u003e`jwtClaimName`\u003c/span\u003e, so a second mapping for the same pair fails with a 409\n",
+                        "description": "Value of the claim identifying the JWT client. Unique together with \u003cspan pulumi-lang-nodejs=\"`jwtClaimName`\" pulumi-lang-dotnet=\"`JwtClaimName`\" pulumi-lang-go=\"`jwtClaimName`\" pulumi-lang-python=\"`jwt_claim_name`\" pulumi-lang-yaml=\"`jwtClaimName`\" pulumi-lang-java=\"`jwtClaimName`\" pulumi-lang-hcl=\"`jwt_claim_name`\"\u003e`jwtClaimName`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`jwtIssuer`\" pulumi-lang-dotnet=\"`JwtIssuer`\" pulumi-lang-go=\"`jwtIssuer`\" pulumi-lang-python=\"`jwt_issuer`\" pulumi-lang-yaml=\"`jwtIssuer`\" pulumi-lang-java=\"`jwtIssuer`\" pulumi-lang-hcl=\"`jwt_issuer`\"\u003e`jwtIssuer`\u003c/span\u003e, so a second mapping for the same combination fails with a 409\n",
                         "willReplaceOnChanges": true
+                    },
+                    "jwtIssuer": {
+                        "type": "string",
+                        "description": "Issuer (\u003cspan pulumi-lang-nodejs=\"`iss`\" pulumi-lang-dotnet=\"`Iss`\" pulumi-lang-go=\"`iss`\" pulumi-lang-python=\"`iss`\" pulumi-lang-yaml=\"`iss`\" pulumi-lang-java=\"`iss`\" pulumi-lang-hcl=\"`iss`\"\u003e`iss`\u003c/span\u003e) the mapping is scoped to. Must match an issuer configured in `litellm_jwtauth.issuers` exactly. The proxy does not check this when the mapping is written, so a typo creates a mapping that never matches any token. When unset the mapping is global and matches the claim value in a token from any trusted issuer. Changing or removing it updates the mapping in place, so the claim never goes unmapped during the apply. Needs a proxy that includes [#41281](https://github.com/BerriAI/litellm/pull/41281), since older proxies drop the field and every plan then shows a diff\n"
                     },
                     "key": {
                         "type": "string",
@@ -4657,6 +5240,227 @@
                 "type": "object"
             }
         },
+        "litellm:index/skill:Skill": {
+            "description": "## #\u003cspan pulumi-lang-nodejs=\" litellm.Skill \" pulumi-lang-dotnet=\" litellm.Skill \" pulumi-lang-go=\" Skill \" pulumi-lang-python=\" Skill \" pulumi-lang-yaml=\" litellm.Skill \" pulumi-lang-java=\" litellm.Skill \" pulumi-lang-hcl=\" litellm_skill \"\u003e litellm.Skill \u003c/span\u003eResource\n\nManages a skill in the LiteLLM Claude Code plugin marketplace (`/claude-code/plugins`).\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as litellm from \"@pulumi/litellm\";\n\nconst codeReview = new litellm.Skill(\"code_review\", {\n    author: {\n        name: \"Platform Team\",\n        email: \"platform@example.com\",\n    },\n    name: \"code-review\",\n    version: \"1.0.0\",\n    description: \"Automated pull request review skill\",\n    category: \"development\",\n    homepage: \"https://example.com/code-review\",\n    keywords: [\n        \"review\",\n        \"ci\",\n    ],\n    source: {\n        source: \"github\",\n        repo: \"org/code-review-skill\",\n    },\n    enabled: true,\n});\n```\n```python\nimport pulumi\nimport pulumi_litellm as litellm\n\ncode_review = litellm.Skill(\"code_review\",\n    author={\n        \"name\": \"Platform Team\",\n        \"email\": \"platform@example.com\",\n    },\n    name=\"code-review\",\n    version=\"1.0.0\",\n    description=\"Automated pull request review skill\",\n    category=\"development\",\n    homepage=\"https://example.com/code-review\",\n    keywords=[\n        \"review\",\n        \"ci\",\n    ],\n    source={\n        \"source\": \"github\",\n        \"repo\": \"org/code-review-skill\",\n    },\n    enabled=True)\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Litellm = Pulumi.Litellm;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var codeReview = new Litellm.Skill(\"code_review\", new()\n    {\n        Author = new Litellm.Inputs.SkillAuthorArgs\n        {\n            Name = \"Platform Team\",\n            Email = \"platform@example.com\",\n        },\n        Name = \"code-review\",\n        Version = \"1.0.0\",\n        Description = \"Automated pull request review skill\",\n        Category = \"development\",\n        Homepage = \"https://example.com/code-review\",\n        Keywords = new[]\n        {\n            \"review\",\n            \"ci\",\n        },\n        Source = \n        {\n            { \"source\", \"github\" },\n            { \"repo\", \"org/code-review-skill\" },\n        },\n        Enabled = true,\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/primait/pulumi-litellm/sdk/go/litellm\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := litellm.NewSkill(ctx, \"code_review\", \u0026litellm.SkillArgs{\n\t\t\tAuthor: \u0026litellm.SkillAuthorArgs{\n\t\t\t\tName:  pulumi.String(\"Platform Team\"),\n\t\t\t\tEmail: pulumi.String(\"platform@example.com\"),\n\t\t\t},\n\t\t\tName:        pulumi.String(\"code-review\"),\n\t\t\tVersion:     pulumi.String(\"1.0.0\"),\n\t\t\tDescription: pulumi.String(\"Automated pull request review skill\"),\n\t\t\tCategory:    pulumi.String(\"development\"),\n\t\t\tHomepage:    pulumi.String(\"https://example.com/code-review\"),\n\t\t\tKeywords: pulumi.StringArray{\n\t\t\t\tpulumi.String(\"review\"),\n\t\t\t\tpulumi.String(\"ci\"),\n\t\t\t},\n\t\t\tSource: pulumi.StringMap{\n\t\t\t\t\"source\": pulumi.String(\"github\"),\n\t\t\t\t\"repo\":   pulumi.String(\"org/code-review-skill\"),\n\t\t\t},\n\t\t\tEnabled: pulumi.Bool(true),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    litellm = {\n      source = \"pulumi/litellm\"\n    }\n  }\n}\n\nresource \"litellm_skill\" \"code_review\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  author {\n    name  = \"Platform Team\"\n    email = \"platform@example.com\"\n  }\n  name        = \"code-review\"\n  version     = \"1.0.0\"\n  description = \"Automated pull request review skill\"\n  category    = \"development\"\n  homepage    = \"https://example.com/code-review\"\n  keywords    = [\"review\", \"ci\"]\n  source = {\n    \"source\" = \"github\"\n    \"repo\"   = \"org/code-review-skill\"\n  }\n  enabled = true\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.litellm.Skill;\nimport com.pulumi.litellm.SkillArgs;\nimport com.pulumi.litellm.inputs.SkillAuthorArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var codeReview = new Skill(\"codeReview\", SkillArgs.builder()\n            .author(SkillAuthorArgs.builder()\n                .name(\"Platform Team\")\n                .email(\"platform@example.com\")\n                .build())\n            .name(\"code-review\")\n            .version(\"1.0.0\")\n            .description(\"Automated pull request review skill\")\n            .category(\"development\")\n            .homepage(\"https://example.com/code-review\")\n            .keywords(            \n                \"review\",\n                \"ci\")\n            .source(Map.ofEntries(\n                Map.entry(\"source\", \"github\"),\n                Map.entry(\"repo\", \"org/code-review-skill\")\n            ))\n            .enabled(true)\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  codeReview:\n    type: litellm:Skill\n    name: code_review\n    properties:\n      author:\n        name: Platform Team\n        email: platform@example.com\n      name: code-review\n      version: 1.0.0\n      description: Automated pull request review skill\n      category: development\n      homepage: https://example.com/code-review\n      keywords:\n        - review\n        - ci\n      source:\n        source: github\n        repo: org/code-review-skill\n      enabled: true\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\nSkills can be imported using the skill name:\n\n```sh\n$ pulumi import litellm:index/skill:Skill code_review code-review\n```\n\n",
+            "properties": {
+                "author": {
+                    "$ref": "#/types/litellm:index/SkillAuthor:SkillAuthor",
+                    "description": "Single block describing the skill author with \u003cspan pulumi-lang-nodejs=\"`name`\" pulumi-lang-dotnet=\"`Name`\" pulumi-lang-go=\"`name`\" pulumi-lang-python=\"`name`\" pulumi-lang-yaml=\"`name`\" pulumi-lang-java=\"`name`\" pulumi-lang-hcl=\"`name`\"\u003e`name`\u003c/span\u003e (Required) and \u003cspan pulumi-lang-nodejs=\"`email`\" pulumi-lang-dotnet=\"`Email`\" pulumi-lang-go=\"`email`\" pulumi-lang-python=\"`email`\" pulumi-lang-yaml=\"`email`\" pulumi-lang-java=\"`email`\" pulumi-lang-hcl=\"`email`\"\u003e`email`\u003c/span\u003e (Optional).\n"
+                },
+                "category": {
+                    "type": "string",
+                    "description": "Category for organizing the skill.\n"
+                },
+                "createdAt": {
+                    "type": "string",
+                    "description": "Timestamp when the skill was created.\n"
+                },
+                "createdBy": {
+                    "type": "string",
+                    "description": "User that created the skill.\n"
+                },
+                "description": {
+                    "type": "string",
+                    "description": "Description of the skill.\n"
+                },
+                "domain": {
+                    "type": "string",
+                    "description": "Domain classification for the skill.\n"
+                },
+                "enabled": {
+                    "type": "boolean",
+                    "description": "Whether the skill is enabled in the marketplace.\n"
+                },
+                "homepage": {
+                    "type": "string",
+                    "description": "Homepage or documentation URL for the skill.\n"
+                },
+                "installationPreference": {
+                    "type": "string",
+                    "description": "How clients should install the skill: \u003cspan pulumi-lang-nodejs=\"`available`\" pulumi-lang-dotnet=\"`Available`\" pulumi-lang-go=\"`available`\" pulumi-lang-python=\"`available`\" pulumi-lang-yaml=\"`available`\" pulumi-lang-java=\"`available`\" pulumi-lang-hcl=\"`available`\"\u003e`available`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`autoInstall`\" pulumi-lang-dotnet=\"`AutoInstall`\" pulumi-lang-go=\"`autoInstall`\" pulumi-lang-python=\"`auto_install`\" pulumi-lang-yaml=\"`autoInstall`\" pulumi-lang-java=\"`autoInstall`\" pulumi-lang-hcl=\"`auto_install`\"\u003e`autoInstall`\u003c/span\u003e, or \u003cspan pulumi-lang-nodejs=\"`required`\" pulumi-lang-dotnet=\"`Required`\" pulumi-lang-go=\"`required`\" pulumi-lang-python=\"`required`\" pulumi-lang-yaml=\"`required`\" pulumi-lang-java=\"`required`\" pulumi-lang-hcl=\"`required`\"\u003e`required`\u003c/span\u003e. Supported only for \u003cspan pulumi-lang-nodejs=\"`archive`\" pulumi-lang-dotnet=\"`Archive`\" pulumi-lang-go=\"`archive`\" pulumi-lang-python=\"`archive`\" pulumi-lang-yaml=\"`archive`\" pulumi-lang-java=\"`archive`\" pulumi-lang-hcl=\"`archive`\"\u003e`archive`\u003c/span\u003e sources.\n"
+                },
+                "keywords": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "List of search keywords for the skill.\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Unique kebab-case name of the skill (`^[a-z0-9-]+$`). Also used as the resource ID.\n"
+                },
+                "namespace": {
+                    "type": "string",
+                    "description": "Namespace scoping the skill.\n"
+                },
+                "pluginId": {
+                    "type": "string",
+                    "description": "Server-assigned unique ID of the skill.\n"
+                },
+                "source": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "Map describing the skill source, for example `{ source = \"github\", repo = \"org/repo\" }`, `{ source = \"url\", url = \"https://...\" }`, `{ source = \"git-subdir\", url = \"https://...\", path = \"skills/my-skill\" }`, or `{ source = \"archive\", url = \"https://...\" }`.\n"
+                },
+                "updatedAt": {
+                    "type": "string",
+                    "description": "Timestamp when the skill was last updated.\n"
+                },
+                "version": {
+                    "type": "string",
+                    "description": "Semantic version of the skill. When omitted, the proxy defaults to `1.0.0` on create and automatically bumps the patch version on metadata updates. When set explicitly, metadata updates must supply a strictly higher version.\n"
+                }
+            },
+            "required": [
+                "createdAt",
+                "createdBy",
+                "name",
+                "pluginId",
+                "source",
+                "updatedAt",
+                "version"
+            ],
+            "inputProperties": {
+                "author": {
+                    "$ref": "#/types/litellm:index/SkillAuthor:SkillAuthor",
+                    "description": "Single block describing the skill author with \u003cspan pulumi-lang-nodejs=\"`name`\" pulumi-lang-dotnet=\"`Name`\" pulumi-lang-go=\"`name`\" pulumi-lang-python=\"`name`\" pulumi-lang-yaml=\"`name`\" pulumi-lang-java=\"`name`\" pulumi-lang-hcl=\"`name`\"\u003e`name`\u003c/span\u003e (Required) and \u003cspan pulumi-lang-nodejs=\"`email`\" pulumi-lang-dotnet=\"`Email`\" pulumi-lang-go=\"`email`\" pulumi-lang-python=\"`email`\" pulumi-lang-yaml=\"`email`\" pulumi-lang-java=\"`email`\" pulumi-lang-hcl=\"`email`\"\u003e`email`\u003c/span\u003e (Optional).\n"
+                },
+                "category": {
+                    "type": "string",
+                    "description": "Category for organizing the skill.\n"
+                },
+                "description": {
+                    "type": "string",
+                    "description": "Description of the skill.\n"
+                },
+                "domain": {
+                    "type": "string",
+                    "description": "Domain classification for the skill.\n"
+                },
+                "enabled": {
+                    "type": "boolean",
+                    "description": "Whether the skill is enabled in the marketplace.\n"
+                },
+                "homepage": {
+                    "type": "string",
+                    "description": "Homepage or documentation URL for the skill.\n"
+                },
+                "installationPreference": {
+                    "type": "string",
+                    "description": "How clients should install the skill: \u003cspan pulumi-lang-nodejs=\"`available`\" pulumi-lang-dotnet=\"`Available`\" pulumi-lang-go=\"`available`\" pulumi-lang-python=\"`available`\" pulumi-lang-yaml=\"`available`\" pulumi-lang-java=\"`available`\" pulumi-lang-hcl=\"`available`\"\u003e`available`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`autoInstall`\" pulumi-lang-dotnet=\"`AutoInstall`\" pulumi-lang-go=\"`autoInstall`\" pulumi-lang-python=\"`auto_install`\" pulumi-lang-yaml=\"`autoInstall`\" pulumi-lang-java=\"`autoInstall`\" pulumi-lang-hcl=\"`auto_install`\"\u003e`autoInstall`\u003c/span\u003e, or \u003cspan pulumi-lang-nodejs=\"`required`\" pulumi-lang-dotnet=\"`Required`\" pulumi-lang-go=\"`required`\" pulumi-lang-python=\"`required`\" pulumi-lang-yaml=\"`required`\" pulumi-lang-java=\"`required`\" pulumi-lang-hcl=\"`required`\"\u003e`required`\u003c/span\u003e. Supported only for \u003cspan pulumi-lang-nodejs=\"`archive`\" pulumi-lang-dotnet=\"`Archive`\" pulumi-lang-go=\"`archive`\" pulumi-lang-python=\"`archive`\" pulumi-lang-yaml=\"`archive`\" pulumi-lang-java=\"`archive`\" pulumi-lang-hcl=\"`archive`\"\u003e`archive`\u003c/span\u003e sources.\n"
+                },
+                "keywords": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "List of search keywords for the skill.\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Unique kebab-case name of the skill (`^[a-z0-9-]+$`). Also used as the resource ID.\n",
+                    "willReplaceOnChanges": true
+                },
+                "namespace": {
+                    "type": "string",
+                    "description": "Namespace scoping the skill.\n"
+                },
+                "source": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "Map describing the skill source, for example `{ source = \"github\", repo = \"org/repo\" }`, `{ source = \"url\", url = \"https://...\" }`, `{ source = \"git-subdir\", url = \"https://...\", path = \"skills/my-skill\" }`, or `{ source = \"archive\", url = \"https://...\" }`.\n"
+                },
+                "version": {
+                    "type": "string",
+                    "description": "Semantic version of the skill. When omitted, the proxy defaults to `1.0.0` on create and automatically bumps the patch version on metadata updates. When set explicitly, metadata updates must supply a strictly higher version.\n"
+                }
+            },
+            "requiredInputs": [
+                "source"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering Skill resources.\n",
+                "properties": {
+                    "author": {
+                        "$ref": "#/types/litellm:index/SkillAuthor:SkillAuthor",
+                        "description": "Single block describing the skill author with \u003cspan pulumi-lang-nodejs=\"`name`\" pulumi-lang-dotnet=\"`Name`\" pulumi-lang-go=\"`name`\" pulumi-lang-python=\"`name`\" pulumi-lang-yaml=\"`name`\" pulumi-lang-java=\"`name`\" pulumi-lang-hcl=\"`name`\"\u003e`name`\u003c/span\u003e (Required) and \u003cspan pulumi-lang-nodejs=\"`email`\" pulumi-lang-dotnet=\"`Email`\" pulumi-lang-go=\"`email`\" pulumi-lang-python=\"`email`\" pulumi-lang-yaml=\"`email`\" pulumi-lang-java=\"`email`\" pulumi-lang-hcl=\"`email`\"\u003e`email`\u003c/span\u003e (Optional).\n"
+                    },
+                    "category": {
+                        "type": "string",
+                        "description": "Category for organizing the skill.\n"
+                    },
+                    "createdAt": {
+                        "type": "string",
+                        "description": "Timestamp when the skill was created.\n"
+                    },
+                    "createdBy": {
+                        "type": "string",
+                        "description": "User that created the skill.\n"
+                    },
+                    "description": {
+                        "type": "string",
+                        "description": "Description of the skill.\n"
+                    },
+                    "domain": {
+                        "type": "string",
+                        "description": "Domain classification for the skill.\n"
+                    },
+                    "enabled": {
+                        "type": "boolean",
+                        "description": "Whether the skill is enabled in the marketplace.\n"
+                    },
+                    "homepage": {
+                        "type": "string",
+                        "description": "Homepage or documentation URL for the skill.\n"
+                    },
+                    "installationPreference": {
+                        "type": "string",
+                        "description": "How clients should install the skill: \u003cspan pulumi-lang-nodejs=\"`available`\" pulumi-lang-dotnet=\"`Available`\" pulumi-lang-go=\"`available`\" pulumi-lang-python=\"`available`\" pulumi-lang-yaml=\"`available`\" pulumi-lang-java=\"`available`\" pulumi-lang-hcl=\"`available`\"\u003e`available`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`autoInstall`\" pulumi-lang-dotnet=\"`AutoInstall`\" pulumi-lang-go=\"`autoInstall`\" pulumi-lang-python=\"`auto_install`\" pulumi-lang-yaml=\"`autoInstall`\" pulumi-lang-java=\"`autoInstall`\" pulumi-lang-hcl=\"`auto_install`\"\u003e`autoInstall`\u003c/span\u003e, or \u003cspan pulumi-lang-nodejs=\"`required`\" pulumi-lang-dotnet=\"`Required`\" pulumi-lang-go=\"`required`\" pulumi-lang-python=\"`required`\" pulumi-lang-yaml=\"`required`\" pulumi-lang-java=\"`required`\" pulumi-lang-hcl=\"`required`\"\u003e`required`\u003c/span\u003e. Supported only for \u003cspan pulumi-lang-nodejs=\"`archive`\" pulumi-lang-dotnet=\"`Archive`\" pulumi-lang-go=\"`archive`\" pulumi-lang-python=\"`archive`\" pulumi-lang-yaml=\"`archive`\" pulumi-lang-java=\"`archive`\" pulumi-lang-hcl=\"`archive`\"\u003e`archive`\u003c/span\u003e sources.\n"
+                    },
+                    "keywords": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "List of search keywords for the skill.\n"
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Unique kebab-case name of the skill (`^[a-z0-9-]+$`). Also used as the resource ID.\n",
+                        "willReplaceOnChanges": true
+                    },
+                    "namespace": {
+                        "type": "string",
+                        "description": "Namespace scoping the skill.\n"
+                    },
+                    "pluginId": {
+                        "type": "string",
+                        "description": "Server-assigned unique ID of the skill.\n"
+                    },
+                    "source": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "type": "string"
+                        },
+                        "description": "Map describing the skill source, for example `{ source = \"github\", repo = \"org/repo\" }`, `{ source = \"url\", url = \"https://...\" }`, `{ source = \"git-subdir\", url = \"https://...\", path = \"skills/my-skill\" }`, or `{ source = \"archive\", url = \"https://...\" }`.\n"
+                    },
+                    "updatedAt": {
+                        "type": "string",
+                        "description": "Timestamp when the skill was last updated.\n"
+                    },
+                    "version": {
+                        "type": "string",
+                        "description": "Semantic version of the skill. When omitted, the proxy defaults to `1.0.0` on create and automatically bumps the patch version on metadata updates. When set explicitly, metadata updates must supply a strictly higher version.\n"
+                    }
+                },
+                "type": "object"
+            }
+        },
         "litellm:index/tag:Tag": {
             "description": "## #\u003cspan pulumi-lang-nodejs=\" litellm.Tag \" pulumi-lang-dotnet=\" litellm.Tag \" pulumi-lang-go=\" Tag \" pulumi-lang-python=\" Tag \" pulumi-lang-yaml=\" litellm.Tag \" pulumi-lang-java=\" litellm.Tag \" pulumi-lang-hcl=\" litellm_tag \"\u003e litellm.Tag \u003c/span\u003eResource\n\nManages a tag in LiteLLM. Tags are used for spend tracking, budgets, and tag-based routing to specific model deployments\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as litellm from \"@pulumi/litellm\";\n\nconst production = new litellm.Tag(\"production\", {\n    name: \"production\",\n    description: \"Production traffic\",\n    models: [\"4a422a4c-e246-4d02-a1eb-13e835cd0725\"],\n    maxBudget: 500,\n    softBudget: 400,\n    budgetDuration: \"30d\",\n    tpmLimit: 100000,\n    rpmLimit: 1000,\n});\n```\n```python\nimport pulumi\nimport pulumi_litellm as litellm\n\nproduction = litellm.Tag(\"production\",\n    name=\"production\",\n    description=\"Production traffic\",\n    models=[\"4a422a4c-e246-4d02-a1eb-13e835cd0725\"],\n    max_budget=float(500),\n    soft_budget=float(400),\n    budget_duration=\"30d\",\n    tpm_limit=100000,\n    rpm_limit=1000)\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Litellm = Pulumi.Litellm;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var production = new Litellm.Tag(\"production\", new()\n    {\n        Name = \"production\",\n        Description = \"Production traffic\",\n        Models = new[]\n        {\n            \"4a422a4c-e246-4d02-a1eb-13e835cd0725\",\n        },\n        MaxBudget = 500.0,\n        SoftBudget = 400.0,\n        BudgetDuration = \"30d\",\n        TpmLimit = 100000,\n        RpmLimit = 1000,\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/primait/pulumi-litellm/sdk/go/litellm\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := litellm.NewTag(ctx, \"production\", \u0026litellm.TagArgs{\n\t\t\tName:        pulumi.String(\"production\"),\n\t\t\tDescription: pulumi.String(\"Production traffic\"),\n\t\t\tModels: pulumi.StringArray{\n\t\t\t\tpulumi.String(\"4a422a4c-e246-4d02-a1eb-13e835cd0725\"),\n\t\t\t},\n\t\t\tMaxBudget:      pulumi.Float64(500),\n\t\t\tSoftBudget:     pulumi.Float64(400),\n\t\t\tBudgetDuration: pulumi.String(\"30d\"),\n\t\t\tTpmLimit:       pulumi.Int(100000),\n\t\t\tRpmLimit:       pulumi.Int(1000),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    litellm = {\n      source = \"pulumi/litellm\"\n    }\n  }\n}\n\nresource \"litellm_tag\" \"production\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  name            = \"production\"\n  description     = \"Production traffic\"\n  models          = [\"4a422a4c-e246-4d02-a1eb-13e835cd0725\"]\n  max_budget      = 500\n  soft_budget     = 400\n  budget_duration = \"30d\"\n  tpm_limit       = 100000\n  rpm_limit       = 1000\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.litellm.Tag;\nimport com.pulumi.litellm.TagArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var production = new Tag(\"production\", TagArgs.builder()\n            .name(\"production\")\n            .description(\"Production traffic\")\n            .models(\"4a422a4c-e246-4d02-a1eb-13e835cd0725\")\n            .maxBudget(500.0)\n            .softBudget(400.0)\n            .budgetDuration(\"30d\")\n            .tpmLimit(100000)\n            .rpmLimit(1000)\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  production:\n    type: litellm:Tag\n    properties:\n      name: production\n      description: Production traffic\n      models:\n        - 4a422a4c-e246-4d02-a1eb-13e835cd0725\n      maxBudget: 500\n      softBudget: 400\n      budgetDuration: 30d\n      tpmLimit: 100000\n      rpmLimit: 1000\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\nTags can be imported using the tag name:\n\n```sh\n$ pulumi import litellm:index/tag:Tag example production\n```\n\n",
             "properties": {
@@ -6637,6 +7441,186 @@
                 "type": "object"
             }
         },
+        "litellm:index/getCustomer:getCustomer": {
+            "description": "## #\u003cspan pulumi-lang-nodejs=\" litellm.Customer \" pulumi-lang-dotnet=\" litellm.Customer \" pulumi-lang-go=\" Customer \" pulumi-lang-python=\" Customer \" pulumi-lang-yaml=\" litellm.Customer \" pulumi-lang-java=\" litellm.Customer \" pulumi-lang-hcl=\" litellm_customer \"\u003e litellm.Customer \u003c/span\u003eData Source\n\nRetrieves information about a single LiteLLM customer (end-user) via `GET /customer/info`.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as litellm from \"@pulumi/litellm\";\n\nconst enterprise = litellm.getCustomer({\n    userId: \"enterprise-prod-customer\",\n});\nexport const enterpriseSpend = enterprise.then(enterprise =\u003e enterprise.spend);\n```\n```python\nimport pulumi\nimport pulumi_litellm as litellm\n\nenterprise = litellm.get_customer(user_id=\"enterprise-prod-customer\")\npulumi.export(\"enterpriseSpend\", enterprise.spend)\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Litellm = Pulumi.Litellm;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var enterprise = Litellm.GetCustomer.Invoke(new()\n    {\n        UserId = \"enterprise-prod-customer\",\n    });\n\n    return new Dictionary\u003cstring, object?\u003e\n    {\n        [\"enterpriseSpend\"] = enterprise.Apply(getCustomerResult =\u003e getCustomerResult.Spend),\n    };\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/primait/pulumi-litellm/sdk/go/litellm\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\tenterprise, err := litellm.GetCustomer(ctx, \u0026litellm.LookupCustomerArgs{\n\t\t\tUserId: \"enterprise-prod-customer\",\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\tctx.Export(\"enterpriseSpend\", enterprise.Spend)\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    litellm = {\n      source = \"pulumi/litellm\"\n    }\n  }\n}\n\ndata \"litellm_customer\" \"enterprise\" {\n  user_id = \"enterprise-prod-customer\"\n}\n\noutput \"enterpriseSpend\" {\n  value = data.litellm_customer.enterprise.spend\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.litellm.LitellmFunctions;\nimport com.pulumi.litellm.inputs.GetCustomerArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        final var enterprise = LitellmFunctions.getCustomer(GetCustomerArgs.builder()\n            .userId(\"enterprise-prod-customer\")\n            .build());\n\n        ctx.export(\"enterpriseSpend\", enterprise.spend());\n    }\n}\n```\n```yaml\nvariables:\n  enterprise:\n    fn::invoke:\n      function: litellm:getCustomer\n      arguments:\n        userId: enterprise-prod-customer\noutputs:\n  enterpriseSpend: ${enterprise.spend}\n```\n\u003c!--End PulumiCodeChooser --\u003e\n",
+            "inputs": {
+                "description": "A collection of arguments for invoking getCustomer.\n",
+                "properties": {
+                    "userId": {
+                        "type": "string",
+                        "description": "Unique identifier of the customer (end-user) to look up.\n"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "userId"
+                ]
+            },
+            "outputs": {
+                "description": "A collection of values returned by getCustomer.\n",
+                "properties": {
+                    "alias": {
+                        "description": "Human-friendly alias for the customer.\n",
+                        "type": "string"
+                    },
+                    "allowedModelRegion": {
+                        "description": "Allowed model region for this customer.\n",
+                        "type": "string"
+                    },
+                    "blocked": {
+                        "description": "Whether requests are blocked for this customer.\n",
+                        "type": "boolean"
+                    },
+                    "budgetDuration": {
+                        "description": "Budget reset period from the attached budget.\n",
+                        "type": "string"
+                    },
+                    "budgetId": {
+                        "description": "ID of the budget attached to this customer.\n",
+                        "type": "string"
+                    },
+                    "budgetResetAt": {
+                        "description": "Datetime when the customer's budget resets.\n",
+                        "type": "string"
+                    },
+                    "defaultModel": {
+                        "description": "Default model for this customer.\n",
+                        "type": "string"
+                    },
+                    "id": {
+                        "description": "The provider-assigned unique ID for this managed resource.",
+                        "type": "string"
+                    },
+                    "maxBudget": {
+                        "description": "Maximum budget in USD from the attached budget.\n",
+                        "type": "number"
+                    },
+                    "maxParallelRequests": {
+                        "description": "Maximum concurrent requests from the attached budget.\n",
+                        "type": "integer"
+                    },
+                    "models": {
+                        "description": "List of models this customer is allowed to call.\n",
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array"
+                    },
+                    "objectPermission": {
+                        "description": "JSON object string of customer-specific object permissions.\n",
+                        "type": "string"
+                    },
+                    "objectPermissionId": {
+                        "description": "Server-assigned identifier for the customer's object permissions.\n",
+                        "type": "string"
+                    },
+                    "rpmLimit": {
+                        "description": "Maximum requests per minute from the attached budget.\n",
+                        "type": "integer"
+                    },
+                    "softBudget": {
+                        "description": "Soft budget in USD from the attached budget.\n",
+                        "type": "number"
+                    },
+                    "spend": {
+                        "description": "Current spend in USD for this customer.\n",
+                        "type": "number"
+                    },
+                    "tpdLimit": {
+                        "description": "Maximum tokens per day from the attached budget.\n",
+                        "type": "integer"
+                    },
+                    "tpmLimit": {
+                        "description": "Maximum tokens per minute from the attached budget.\n",
+                        "type": "integer"
+                    },
+                    "userId": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "alias",
+                    "allowedModelRegion",
+                    "blocked",
+                    "budgetDuration",
+                    "budgetId",
+                    "budgetResetAt",
+                    "defaultModel",
+                    "maxBudget",
+                    "maxParallelRequests",
+                    "models",
+                    "objectPermission",
+                    "objectPermissionId",
+                    "rpmLimit",
+                    "softBudget",
+                    "spend",
+                    "tpdLimit",
+                    "tpmLimit",
+                    "userId",
+                    "id"
+                ],
+                "type": "object"
+            }
+        },
+        "litellm:index/getCustomers:getCustomers": {
+            "description": "## #\u003cspan pulumi-lang-nodejs=\" litellm.getCustomers \" pulumi-lang-dotnet=\" litellm.getCustomers \" pulumi-lang-go=\" getCustomers \" pulumi-lang-python=\" get_customers \" pulumi-lang-yaml=\" litellm.getCustomers \" pulumi-lang-java=\" litellm.getCustomers \" pulumi-lang-hcl=\" data.litellm_customers \"\u003e litellm.getCustomers \u003c/span\u003eData Source\n\nLists LiteLLM customers (end-users) via `GET /customer/list`, with optional pagination and search filtering.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as litellm from \"@pulumi/litellm\";\n\nconst all = litellm.getCustomers({\n    page: 1,\n    pageSize: 50,\n});\nconst enterprise = litellm.getCustomers({\n    search: \"enterprise\",\n});\nexport const customerIds = all.then(all =\u003e all.ids);\n```\n```python\nimport pulumi\nimport pulumi_litellm as litellm\n\nall = litellm.get_customers(page=1,\n    page_size=50)\nenterprise = litellm.get_customers(search=\"enterprise\")\npulumi.export(\"customerIds\", all.ids)\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Litellm = Pulumi.Litellm;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var all = Litellm.GetCustomers.Invoke(new()\n    {\n        Page = 1,\n        PageSize = 50,\n    });\n\n    var enterprise = Litellm.GetCustomers.Invoke(new()\n    {\n        Search = \"enterprise\",\n    });\n\n    return new Dictionary\u003cstring, object?\u003e\n    {\n        [\"customerIds\"] = all.Apply(getCustomersResult =\u003e getCustomersResult.Ids),\n    };\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/primait/pulumi-litellm/sdk/go/litellm\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\tall, err := litellm.GetCustomers(ctx, \u0026litellm.GetCustomersArgs{\n\t\t\tPage:     pulumi.IntRef(1),\n\t\t\tPageSize: pulumi.IntRef(50),\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t_, err = litellm.GetCustomers(ctx, \u0026litellm.GetCustomersArgs{\n\t\t\tSearch: pulumi.StringRef(\"enterprise\"),\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\tctx.Export(\"customerIds\", all.Ids)\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    litellm = {\n      source = \"pulumi/litellm\"\n    }\n  }\n}\n\ndata \"litellm_customers\" \"all\" {\n  page      = 1\n  page_size = 50\n}\ndata \"litellm_customers\" \"enterprise\" {\n  search = \"enterprise\"\n}\n\noutput \"customerIds\" {\n  value = data.litellm_customers.all.ids\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.litellm.LitellmFunctions;\nimport com.pulumi.litellm.inputs.GetCustomersArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        final var all = LitellmFunctions.getCustomers(GetCustomersArgs.builder()\n            .page(1)\n            .pageSize(50)\n            .build());\n\n        final var enterprise = LitellmFunctions.getCustomers(GetCustomersArgs.builder()\n            .search(\"enterprise\")\n            .build());\n\n        ctx.export(\"customerIds\", all.ids());\n    }\n}\n```\n```yaml\nvariables:\n  all:\n    fn::invoke:\n      function: litellm:getCustomers\n      arguments:\n        page: 1\n        pageSize: 50\n  enterprise:\n    fn::invoke:\n      function: litellm:getCustomers\n      arguments:\n        search: enterprise\noutputs:\n  customerIds: ${all.ids}\n```\n\u003c!--End PulumiCodeChooser --\u003e\n",
+            "inputs": {
+                "description": "A collection of arguments for invoking getCustomers.\n",
+                "properties": {
+                    "page": {
+                        "type": "integer",
+                        "description": "Page number to retrieve (1-indexed). Defaults to \u003cspan pulumi-lang-nodejs=\"`1`\" pulumi-lang-dotnet=\"`1`\" pulumi-lang-go=\"`1`\" pulumi-lang-python=\"`1`\" pulumi-lang-yaml=\"`1`\" pulumi-lang-java=\"`1`\" pulumi-lang-hcl=\"`1`\"\u003e`1`\u003c/span\u003e.\n"
+                    },
+                    "pageSize": {
+                        "type": "integer",
+                        "description": "Number of customers per page (\u003cspan pulumi-lang-nodejs=\"`1`\" pulumi-lang-dotnet=\"`1`\" pulumi-lang-go=\"`1`\" pulumi-lang-python=\"`1`\" pulumi-lang-yaml=\"`1`\" pulumi-lang-java=\"`1`\" pulumi-lang-hcl=\"`1`\"\u003e`1`\u003c/span\u003e to \u003cspan pulumi-lang-nodejs=\"`100`\" pulumi-lang-dotnet=\"`100`\" pulumi-lang-go=\"`100`\" pulumi-lang-python=\"`100`\" pulumi-lang-yaml=\"`100`\" pulumi-lang-java=\"`100`\" pulumi-lang-hcl=\"`100`\"\u003e`100`\u003c/span\u003e). Defaults to \u003cspan pulumi-lang-nodejs=\"`50`\" pulumi-lang-dotnet=\"`50`\" pulumi-lang-go=\"`50`\" pulumi-lang-python=\"`50`\" pulumi-lang-yaml=\"`50`\" pulumi-lang-java=\"`50`\" pulumi-lang-hcl=\"`50`\"\u003e`50`\u003c/span\u003e.\n"
+                    },
+                    "search": {
+                        "type": "string",
+                        "description": "Case-insensitive search filter matching customer \u003cspan pulumi-lang-nodejs=\"`userId`\" pulumi-lang-dotnet=\"`UserId`\" pulumi-lang-go=\"`userId`\" pulumi-lang-python=\"`user_id`\" pulumi-lang-yaml=\"`userId`\" pulumi-lang-java=\"`userId`\" pulumi-lang-hcl=\"`user_id`\"\u003e`userId`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`alias`\" pulumi-lang-dotnet=\"`Alias`\" pulumi-lang-go=\"`alias`\" pulumi-lang-python=\"`alias`\" pulumi-lang-yaml=\"`alias`\" pulumi-lang-java=\"`alias`\" pulumi-lang-hcl=\"`alias`\"\u003e`alias`\u003c/span\u003e.\n"
+                    }
+                },
+                "type": "object"
+            },
+            "outputs": {
+                "description": "A collection of values returned by getCustomers.\n",
+                "properties": {
+                    "customers": {
+                        "description": "List of customer objects, each exporting \u003cspan pulumi-lang-nodejs=\"`userId`\" pulumi-lang-dotnet=\"`UserId`\" pulumi-lang-go=\"`userId`\" pulumi-lang-python=\"`user_id`\" pulumi-lang-yaml=\"`userId`\" pulumi-lang-java=\"`userId`\" pulumi-lang-hcl=\"`user_id`\"\u003e`userId`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`alias`\" pulumi-lang-dotnet=\"`Alias`\" pulumi-lang-go=\"`alias`\" pulumi-lang-python=\"`alias`\" pulumi-lang-yaml=\"`alias`\" pulumi-lang-java=\"`alias`\" pulumi-lang-hcl=\"`alias`\"\u003e`alias`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`blocked`\" pulumi-lang-dotnet=\"`Blocked`\" pulumi-lang-go=\"`blocked`\" pulumi-lang-python=\"`blocked`\" pulumi-lang-yaml=\"`blocked`\" pulumi-lang-java=\"`blocked`\" pulumi-lang-hcl=\"`blocked`\"\u003e`blocked`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`spend`\" pulumi-lang-dotnet=\"`Spend`\" pulumi-lang-go=\"`spend`\" pulumi-lang-python=\"`spend`\" pulumi-lang-yaml=\"`spend`\" pulumi-lang-java=\"`spend`\" pulumi-lang-hcl=\"`spend`\"\u003e`spend`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`allowedModelRegion`\" pulumi-lang-dotnet=\"`AllowedModelRegion`\" pulumi-lang-go=\"`allowedModelRegion`\" pulumi-lang-python=\"`allowed_model_region`\" pulumi-lang-yaml=\"`allowedModelRegion`\" pulumi-lang-java=\"`allowedModelRegion`\" pulumi-lang-hcl=\"`allowed_model_region`\"\u003e`allowedModelRegion`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`defaultModel`\" pulumi-lang-dotnet=\"`DefaultModel`\" pulumi-lang-go=\"`defaultModel`\" pulumi-lang-python=\"`default_model`\" pulumi-lang-yaml=\"`defaultModel`\" pulumi-lang-java=\"`defaultModel`\" pulumi-lang-hcl=\"`default_model`\"\u003e`defaultModel`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`models`\" pulumi-lang-dotnet=\"`Models`\" pulumi-lang-go=\"`models`\" pulumi-lang-python=\"`models`\" pulumi-lang-yaml=\"`models`\" pulumi-lang-java=\"`models`\" pulumi-lang-hcl=\"`models`\"\u003e`models`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`budgetId`\" pulumi-lang-dotnet=\"`BudgetId`\" pulumi-lang-go=\"`budgetId`\" pulumi-lang-python=\"`budget_id`\" pulumi-lang-yaml=\"`budgetId`\" pulumi-lang-java=\"`budgetId`\" pulumi-lang-hcl=\"`budget_id`\"\u003e`budgetId`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`maxBudget`\" pulumi-lang-dotnet=\"`MaxBudget`\" pulumi-lang-go=\"`maxBudget`\" pulumi-lang-python=\"`max_budget`\" pulumi-lang-yaml=\"`maxBudget`\" pulumi-lang-java=\"`maxBudget`\" pulumi-lang-hcl=\"`max_budget`\"\u003e`maxBudget`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`softBudget`\" pulumi-lang-dotnet=\"`SoftBudget`\" pulumi-lang-go=\"`softBudget`\" pulumi-lang-python=\"`soft_budget`\" pulumi-lang-yaml=\"`softBudget`\" pulumi-lang-java=\"`softBudget`\" pulumi-lang-hcl=\"`soft_budget`\"\u003e`softBudget`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`maxParallelRequests`\" pulumi-lang-dotnet=\"`MaxParallelRequests`\" pulumi-lang-go=\"`maxParallelRequests`\" pulumi-lang-python=\"`max_parallel_requests`\" pulumi-lang-yaml=\"`maxParallelRequests`\" pulumi-lang-java=\"`maxParallelRequests`\" pulumi-lang-hcl=\"`max_parallel_requests`\"\u003e`maxParallelRequests`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`tpmLimit`\" pulumi-lang-dotnet=\"`TpmLimit`\" pulumi-lang-go=\"`tpmLimit`\" pulumi-lang-python=\"`tpm_limit`\" pulumi-lang-yaml=\"`tpmLimit`\" pulumi-lang-java=\"`tpmLimit`\" pulumi-lang-hcl=\"`tpm_limit`\"\u003e`tpmLimit`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`rpmLimit`\" pulumi-lang-dotnet=\"`RpmLimit`\" pulumi-lang-go=\"`rpmLimit`\" pulumi-lang-python=\"`rpm_limit`\" pulumi-lang-yaml=\"`rpmLimit`\" pulumi-lang-java=\"`rpmLimit`\" pulumi-lang-hcl=\"`rpm_limit`\"\u003e`rpmLimit`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`tpdLimit`\" pulumi-lang-dotnet=\"`TpdLimit`\" pulumi-lang-go=\"`tpdLimit`\" pulumi-lang-python=\"`tpd_limit`\" pulumi-lang-yaml=\"`tpdLimit`\" pulumi-lang-java=\"`tpdLimit`\" pulumi-lang-hcl=\"`tpd_limit`\"\u003e`tpdLimit`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`budgetDuration`\" pulumi-lang-dotnet=\"`BudgetDuration`\" pulumi-lang-go=\"`budgetDuration`\" pulumi-lang-python=\"`budget_duration`\" pulumi-lang-yaml=\"`budgetDuration`\" pulumi-lang-java=\"`budgetDuration`\" pulumi-lang-hcl=\"`budget_duration`\"\u003e`budgetDuration`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`budgetResetAt`\" pulumi-lang-dotnet=\"`BudgetResetAt`\" pulumi-lang-go=\"`budgetResetAt`\" pulumi-lang-python=\"`budget_reset_at`\" pulumi-lang-yaml=\"`budgetResetAt`\" pulumi-lang-java=\"`budgetResetAt`\" pulumi-lang-hcl=\"`budget_reset_at`\"\u003e`budgetResetAt`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`objectPermissionId`\" pulumi-lang-dotnet=\"`ObjectPermissionId`\" pulumi-lang-go=\"`objectPermissionId`\" pulumi-lang-python=\"`object_permission_id`\" pulumi-lang-yaml=\"`objectPermissionId`\" pulumi-lang-java=\"`objectPermissionId`\" pulumi-lang-hcl=\"`object_permission_id`\"\u003e`objectPermissionId`\u003c/span\u003e, and \u003cspan pulumi-lang-nodejs=\"`objectPermission`\" pulumi-lang-dotnet=\"`ObjectPermission`\" pulumi-lang-go=\"`objectPermission`\" pulumi-lang-python=\"`object_permission`\" pulumi-lang-yaml=\"`objectPermission`\" pulumi-lang-java=\"`objectPermission`\" pulumi-lang-hcl=\"`object_permission`\"\u003e`objectPermission`\u003c/span\u003e.\n",
+                        "items": {
+                            "$ref": "#/types/litellm:index/getCustomersCustomer:getCustomersCustomer"
+                        },
+                        "type": "array"
+                    },
+                    "id": {
+                        "description": "The provider-assigned unique ID for this managed resource.",
+                        "type": "string"
+                    },
+                    "ids": {
+                        "description": "List of customer \u003cspan pulumi-lang-nodejs=\"`userId`\" pulumi-lang-dotnet=\"`UserId`\" pulumi-lang-go=\"`userId`\" pulumi-lang-python=\"`user_id`\" pulumi-lang-yaml=\"`userId`\" pulumi-lang-java=\"`userId`\" pulumi-lang-hcl=\"`user_id`\"\u003e`userId`\u003c/span\u003e values returned by the query.\n",
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array"
+                    },
+                    "page": {
+                        "type": "integer"
+                    },
+                    "pageSize": {
+                        "type": "integer"
+                    },
+                    "search": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "customers",
+                    "ids",
+                    "id"
+                ],
+                "type": "object"
+            }
+        },
         "litellm:index/getFallback:getFallback": {
             "description": "## #\u003cspan pulumi-lang-nodejs=\" litellm.Fallback \" pulumi-lang-dotnet=\" litellm.Fallback \" pulumi-lang-go=\" Fallback \" pulumi-lang-python=\" Fallback \" pulumi-lang-yaml=\" litellm.Fallback \" pulumi-lang-java=\" litellm.Fallback \" pulumi-lang-hcl=\" litellm_fallback \"\u003e litellm.Fallback \u003c/span\u003e(Data Source)\n\nRetrieves the fallback configuration for a LiteLLM model. Use this to reference fallbacks that were configured outside of Terraform.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as litellm from \"@pulumi/litellm\";\n\nconst gpt4 = litellm.getFallback({\n    model: \"gpt-4\",\n});\nexport const gpt4FallbackModels = gpt4.then(gpt4 =\u003e gpt4.fallbackModels);\n```\n```python\nimport pulumi\nimport pulumi_litellm as litellm\n\ngpt4 = litellm.get_fallback(model=\"gpt-4\")\npulumi.export(\"gpt4FallbackModels\", gpt4.fallback_models)\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Litellm = Pulumi.Litellm;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var gpt4 = Litellm.GetFallback.Invoke(new()\n    {\n        Model = \"gpt-4\",\n    });\n\n    return new Dictionary\u003cstring, object?\u003e\n    {\n        [\"gpt4FallbackModels\"] = gpt4.Apply(getFallbackResult =\u003e getFallbackResult.FallbackModels),\n    };\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/primait/pulumi-litellm/sdk/go/litellm\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\tgpt4, err := litellm.GetFallback(ctx, \u0026litellm.LookupFallbackArgs{\n\t\t\tModel: \"gpt-4\",\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\tctx.Export(\"gpt4FallbackModels\", gpt4.FallbackModels)\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    litellm = {\n      source = \"pulumi/litellm\"\n    }\n  }\n}\n\ndata \"litellm_fallback\" \"gpt4\" {\n  model = \"gpt-4\"\n}\n\noutput \"gpt4FallbackModels\" {\n  value = data.litellm_fallback.gpt4.fallback_models\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.litellm.LitellmFunctions;\nimport com.pulumi.litellm.inputs.GetFallbackArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        final var gpt4 = LitellmFunctions.getFallback(GetFallbackArgs.builder()\n            .model(\"gpt-4\")\n            .build());\n\n        ctx.export(\"gpt4FallbackModels\", gpt4.fallbackModels());\n    }\n}\n```\n```yaml\nvariables:\n  gpt4:\n    fn::invoke:\n      function: litellm:getFallback\n      arguments:\n        model: gpt-4\noutputs:\n  gpt4FallbackModels: ${gpt4.fallbackModels}\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n### Specific Fallback Type\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as litellm from \"@pulumi/litellm\";\n\nconst gpt4ContextWindow = litellm.getFallback({\n    model: \"gpt-4\",\n    fallbackType: \"context_window\",\n});\n```\n```python\nimport pulumi\nimport pulumi_litellm as litellm\n\ngpt4_context_window = litellm.get_fallback(model=\"gpt-4\",\n    fallback_type=\"context_window\")\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Litellm = Pulumi.Litellm;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var gpt4ContextWindow = Litellm.GetFallback.Invoke(new()\n    {\n        Model = \"gpt-4\",\n        FallbackType = \"context_window\",\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/primait/pulumi-litellm/sdk/go/litellm\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := litellm.GetFallback(ctx, \u0026litellm.LookupFallbackArgs{\n\t\t\tModel:        \"gpt-4\",\n\t\t\tFallbackType: pulumi.StringRef(\"context_window\"),\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    litellm = {\n      source = \"pulumi/litellm\"\n    }\n  }\n}\n\ndata \"litellm_fallback\" \"gpt4ContextWindow\" {\n  model         = \"gpt-4\"\n  fallback_type = \"context_window\"\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.litellm.LitellmFunctions;\nimport com.pulumi.litellm.inputs.GetFallbackArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        final var gpt4ContextWindow = LitellmFunctions.getFallback(GetFallbackArgs.builder()\n            .model(\"gpt-4\")\n            .fallbackType(\"context_window\")\n            .build());\n\n    }\n}\n```\n```yaml\nvariables:\n  gpt4ContextWindow:\n    fn::invoke:\n      function: litellm:getFallback\n      arguments:\n        model: gpt-4\n        fallbackType: context_window\n```\n\u003c!--End PulumiCodeChooser --\u003e\n",
             "inputs": {
@@ -7883,6 +8867,168 @@
                 "required": [
                     "ids",
                     "searchTools",
+                    "id"
+                ],
+                "type": "object"
+            }
+        },
+        "litellm:index/getSkill:getSkill": {
+            "description": "## #\u003cspan pulumi-lang-nodejs=\" litellm.Skill \" pulumi-lang-dotnet=\" litellm.Skill \" pulumi-lang-go=\" Skill \" pulumi-lang-python=\" Skill \" pulumi-lang-yaml=\" litellm.Skill \" pulumi-lang-java=\" litellm.Skill \" pulumi-lang-hcl=\" litellm_skill \"\u003e litellm.Skill \u003c/span\u003e(Data Source)\n\nRetrieves information about an existing LiteLLM marketplace skill by name.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as litellm from \"@pulumi/litellm\";\n\nconst codeReview = litellm.getSkill({\n    name: \"code-review\",\n});\nexport const codeReviewVersion = codeReview.then(codeReview =\u003e codeReview.version);\n```\n```python\nimport pulumi\nimport pulumi_litellm as litellm\n\ncode_review = litellm.get_skill(name=\"code-review\")\npulumi.export(\"codeReviewVersion\", code_review.version)\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Litellm = Pulumi.Litellm;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var codeReview = Litellm.GetSkill.Invoke(new()\n    {\n        Name = \"code-review\",\n    });\n\n    return new Dictionary\u003cstring, object?\u003e\n    {\n        [\"codeReviewVersion\"] = codeReview.Apply(getSkillResult =\u003e getSkillResult.Version),\n    };\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/primait/pulumi-litellm/sdk/go/litellm\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\tcodeReview, err := litellm.GetSkill(ctx, \u0026litellm.LookupSkillArgs{\n\t\t\tName: \"code-review\",\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\tctx.Export(\"codeReviewVersion\", codeReview.Version)\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    litellm = {\n      source = \"pulumi/litellm\"\n    }\n  }\n}\n\ndata \"litellm_skill\" \"codeReview\" {\n  name = \"code-review\"\n}\n\noutput \"codeReviewVersion\" {\n  value = data.litellm_skill.codeReview.version\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.litellm.LitellmFunctions;\nimport com.pulumi.litellm.inputs.GetSkillArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        final var codeReview = LitellmFunctions.getSkill(GetSkillArgs.builder()\n            .name(\"code-review\")\n            .build());\n\n        ctx.export(\"codeReviewVersion\", codeReview.version());\n    }\n}\n```\n```yaml\nvariables:\n  codeReview:\n    fn::invoke:\n      function: litellm:getSkill\n      arguments:\n        name: code-review\noutputs:\n  codeReviewVersion: ${codeReview.version}\n```\n\u003c!--End PulumiCodeChooser --\u003e\n",
+            "inputs": {
+                "description": "A collection of arguments for invoking getSkill.\n",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "description": "Name of the skill to retrieve.\n"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "name"
+                ]
+            },
+            "outputs": {
+                "description": "A collection of values returned by getSkill.\n",
+                "properties": {
+                    "authors": {
+                        "description": "Single-element list with \u003cspan pulumi-lang-nodejs=\"`name`\" pulumi-lang-dotnet=\"`Name`\" pulumi-lang-go=\"`name`\" pulumi-lang-python=\"`name`\" pulumi-lang-yaml=\"`name`\" pulumi-lang-java=\"`name`\" pulumi-lang-hcl=\"`name`\"\u003e`name`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`email`\" pulumi-lang-dotnet=\"`Email`\" pulumi-lang-go=\"`email`\" pulumi-lang-python=\"`email`\" pulumi-lang-yaml=\"`email`\" pulumi-lang-java=\"`email`\" pulumi-lang-hcl=\"`email`\"\u003e`email`\u003c/span\u003e for the skill author.\n",
+                        "items": {
+                            "$ref": "#/types/litellm:index/getSkillAuthor:getSkillAuthor"
+                        },
+                        "type": "array"
+                    },
+                    "category": {
+                        "description": "Category for organizing the skill.\n",
+                        "type": "string"
+                    },
+                    "createdAt": {
+                        "description": "Timestamp when the skill was created.\n",
+                        "type": "string"
+                    },
+                    "createdBy": {
+                        "description": "User that created the skill.\n",
+                        "type": "string"
+                    },
+                    "description": {
+                        "description": "Description of the skill.\n",
+                        "type": "string"
+                    },
+                    "domain": {
+                        "description": "Domain classification for the skill.\n",
+                        "type": "string"
+                    },
+                    "enabled": {
+                        "description": "Whether the skill is enabled in the marketplace.\n",
+                        "type": "boolean"
+                    },
+                    "homepage": {
+                        "description": "Homepage or documentation URL for the skill.\n",
+                        "type": "string"
+                    },
+                    "id": {
+                        "description": "The provider-assigned unique ID for this managed resource.",
+                        "type": "string"
+                    },
+                    "installationPreference": {
+                        "description": "Client installation preference for the skill.\n",
+                        "type": "string"
+                    },
+                    "keywords": {
+                        "description": "List of search keywords for the skill.\n",
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "namespace": {
+                        "description": "Namespace scoping the skill.\n",
+                        "type": "string"
+                    },
+                    "pluginId": {
+                        "description": "Server-assigned unique ID of the skill.\n",
+                        "type": "string"
+                    },
+                    "source": {
+                        "additionalProperties": {
+                            "type": "string"
+                        },
+                        "description": "Map describing the skill source.\n",
+                        "type": "object"
+                    },
+                    "updatedAt": {
+                        "description": "Timestamp when the skill was last updated.\n",
+                        "type": "string"
+                    },
+                    "version": {
+                        "description": "Semantic version of the skill.\n",
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "authors",
+                    "category",
+                    "createdAt",
+                    "createdBy",
+                    "description",
+                    "domain",
+                    "enabled",
+                    "homepage",
+                    "installationPreference",
+                    "keywords",
+                    "name",
+                    "namespace",
+                    "pluginId",
+                    "source",
+                    "updatedAt",
+                    "version",
+                    "id"
+                ],
+                "type": "object"
+            }
+        },
+        "litellm:index/getSkills:getSkills": {
+            "description": "## #\u003cspan pulumi-lang-nodejs=\" litellm.getSkills \" pulumi-lang-dotnet=\" litellm.getSkills \" pulumi-lang-go=\" getSkills \" pulumi-lang-python=\" get_skills \" pulumi-lang-yaml=\" litellm.getSkills \" pulumi-lang-java=\" litellm.getSkills \" pulumi-lang-hcl=\" data.litellm_skills \"\u003e litellm.getSkills \u003c/span\u003e(Data Source)\n\nRetrieves the list of LiteLLM marketplace skills registered under `/claude-code/plugins`.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as litellm from \"@pulumi/litellm\";\n\nconst all = litellm.getSkills({});\nexport const skillNames = all.then(all =\u003e all.ids);\n```\n```python\nimport pulumi\nimport pulumi_litellm as litellm\n\nall = litellm.get_skills()\npulumi.export(\"skillNames\", all.ids)\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Litellm = Pulumi.Litellm;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var all = Litellm.GetSkills.Invoke();\n\n    return new Dictionary\u003cstring, object?\u003e\n    {\n        [\"skillNames\"] = all.Apply(getSkillsResult =\u003e getSkillsResult.Ids),\n    };\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/primait/pulumi-litellm/sdk/go/litellm\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\tall, err := litellm.GetSkills(ctx, \u0026litellm.GetSkillsArgs{}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\tctx.Export(\"skillNames\", all.Ids)\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    litellm = {\n      source = \"pulumi/litellm\"\n    }\n  }\n}\n\ndata \"litellm_skills\" \"all\" {\n}\n\noutput \"skillNames\" {\n  value = data.litellm_skills.all.ids\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.litellm.LitellmFunctions;\nimport com.pulumi.litellm.inputs.GetSkillsArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        final var all = LitellmFunctions.getSkills(GetSkillsArgs.builder()\n            .build());\n\n        ctx.export(\"skillNames\", all.ids());\n    }\n}\n```\n```yaml\nvariables:\n  all:\n    fn::invoke:\n      function: litellm:getSkills\n      arguments: {}\noutputs:\n  skillNames: ${all.ids}\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n\n### With Enabled Filter\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as litellm from \"@pulumi/litellm\";\n\nconst enabled = litellm.getSkills({\n    enabledOnly: true,\n});\n```\n```python\nimport pulumi\nimport pulumi_litellm as litellm\n\nenabled = litellm.get_skills(enabled_only=True)\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Litellm = Pulumi.Litellm;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var enabled = Litellm.GetSkills.Invoke(new()\n    {\n        EnabledOnly = true,\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/primait/pulumi-litellm/sdk/go/litellm\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := litellm.GetSkills(ctx, \u0026litellm.GetSkillsArgs{\n\t\t\tEnabledOnly: pulumi.BoolRef(true),\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    litellm = {\n      source = \"pulumi/litellm\"\n    }\n  }\n}\n\ndata \"litellm_skills\" \"enabled\" {\n  enabled_only = true\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.litellm.LitellmFunctions;\nimport com.pulumi.litellm.inputs.GetSkillsArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        final var enabled = LitellmFunctions.getSkills(GetSkillsArgs.builder()\n            .enabledOnly(true)\n            .build());\n\n    }\n}\n```\n```yaml\nvariables:\n  enabled:\n    fn::invoke:\n      function: litellm:getSkills\n      arguments:\n        enabledOnly: true\n```\n\u003c!--End PulumiCodeChooser --\u003e\n",
+            "inputs": {
+                "description": "A collection of arguments for invoking getSkills.\n",
+                "properties": {
+                    "enabledOnly": {
+                        "type": "boolean",
+                        "description": "When true, only return enabled skills.\n"
+                    }
+                },
+                "type": "object"
+            },
+            "outputs": {
+                "description": "A collection of values returned by getSkills.\n",
+                "properties": {
+                    "enabledOnly": {
+                        "type": "boolean"
+                    },
+                    "id": {
+                        "description": "The provider-assigned unique ID for this managed resource.",
+                        "type": "string"
+                    },
+                    "ids": {
+                        "description": "Names of all returned skills (skill names are their IDs).\n",
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array"
+                    },
+                    "skills": {
+                        "description": "List of skills. Each entry exports:\n",
+                        "items": {
+                            "$ref": "#/types/litellm:index/getSkillsSkill:getSkillsSkill"
+                        },
+                        "type": "array"
+                    }
+                },
+                "required": [
+                    "ids",
+                    "skills",
                     "id"
                 ],
                 "type": "object"
