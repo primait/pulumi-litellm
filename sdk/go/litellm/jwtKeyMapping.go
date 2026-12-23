@@ -26,6 +26,8 @@ import (
 //
 // Per-client limits live on the virtual key, so one mapping per client is how each JWT client gets its own budget and quota:
 //
+// When the proxy trusts several issuers through `litellm_jwtauth.issuers`, scope each mapping to the issuer that minted the token. A Kubernetes ServiceAccount `sub` names the namespace and account but not the cluster, so without `jwtIssuer` a token for the same ServiceAccount from any other trusted cluster resolves to the same virtual key:
+//
 // Several clients at once, with the key values coming from a map of secrets:
 //
 // ## Notes
@@ -56,8 +58,10 @@ type JwtKeyMapping struct {
 	IsActive pulumi.BoolPtrOutput `pulumi:"isActive"`
 	// Name of the JWT claim to match on, for example `clientId`, `azp` or `sub`. Must match `virtualKeyClaimField` in the proxy JWT config
 	JwtClaimName pulumi.StringOutput `pulumi:"jwtClaimName"`
-	// Value of the claim identifying the JWT client. Unique together with `jwtClaimName`, so a second mapping for the same pair fails with a 409
+	// Value of the claim identifying the JWT client. Unique together with `jwtClaimName` and `jwtIssuer`, so a second mapping for the same combination fails with a 409
 	JwtClaimValue pulumi.StringOutput `pulumi:"jwtClaimValue"`
+	// Issuer (`iss`) the mapping is scoped to. Must match an issuer configured in `litellm_jwtauth.issuers` exactly. The proxy does not check this when the mapping is written, so a typo creates a mapping that never matches any token. When unset the mapping is global and matches the claim value in a token from any trusted issuer. Changing or removing it updates the mapping in place, so the claim never goes unmapped during the apply. Needs a proxy that includes [#41281](https://github.com/BerriAI/litellm/pull/41281), since older proxies drop the field and every plan then shows a diff
+	JwtIssuer pulumi.StringPtrOutput `pulumi:"jwtIssuer"`
 	// The virtual key this claim value maps to, as plaintext. It has to exist already, otherwise the proxy rejects the mapping with `The provided key does not match an existing virtual key`. Exactly one of `key` or `tokenId` is required. `Key` marks its generated `key` write-only, so this cannot reference a `Key` resource -- use `tokenId` for that, or supply the plaintext from a variable or a secret manager
 	Key pulumi.StringPtrOutput `pulumi:"key"`
 	// The SHA-256 hash of the virtual key this claim value maps to, which is what the proxy stores. `Key` exposes it as `tokenId`, so unlike `key` it can be referenced directly from a `Key` resource. Not a secret, so it is not marked sensitive. Exactly one of `key` or `tokenId` is required
@@ -121,8 +125,10 @@ type jwtKeyMappingState struct {
 	IsActive *bool `pulumi:"isActive"`
 	// Name of the JWT claim to match on, for example `clientId`, `azp` or `sub`. Must match `virtualKeyClaimField` in the proxy JWT config
 	JwtClaimName *string `pulumi:"jwtClaimName"`
-	// Value of the claim identifying the JWT client. Unique together with `jwtClaimName`, so a second mapping for the same pair fails with a 409
+	// Value of the claim identifying the JWT client. Unique together with `jwtClaimName` and `jwtIssuer`, so a second mapping for the same combination fails with a 409
 	JwtClaimValue *string `pulumi:"jwtClaimValue"`
+	// Issuer (`iss`) the mapping is scoped to. Must match an issuer configured in `litellm_jwtauth.issuers` exactly. The proxy does not check this when the mapping is written, so a typo creates a mapping that never matches any token. When unset the mapping is global and matches the claim value in a token from any trusted issuer. Changing or removing it updates the mapping in place, so the claim never goes unmapped during the apply. Needs a proxy that includes [#41281](https://github.com/BerriAI/litellm/pull/41281), since older proxies drop the field and every plan then shows a diff
+	JwtIssuer *string `pulumi:"jwtIssuer"`
 	// The virtual key this claim value maps to, as plaintext. It has to exist already, otherwise the proxy rejects the mapping with `The provided key does not match an existing virtual key`. Exactly one of `key` or `tokenId` is required. `Key` marks its generated `key` write-only, so this cannot reference a `Key` resource -- use `tokenId` for that, or supply the plaintext from a variable or a secret manager
 	Key *string `pulumi:"key"`
 	// The SHA-256 hash of the virtual key this claim value maps to, which is what the proxy stores. `Key` exposes it as `tokenId`, so unlike `key` it can be referenced directly from a `Key` resource. Not a secret, so it is not marked sensitive. Exactly one of `key` or `tokenId` is required
@@ -144,8 +150,10 @@ type JwtKeyMappingState struct {
 	IsActive pulumi.BoolPtrInput
 	// Name of the JWT claim to match on, for example `clientId`, `azp` or `sub`. Must match `virtualKeyClaimField` in the proxy JWT config
 	JwtClaimName pulumi.StringPtrInput
-	// Value of the claim identifying the JWT client. Unique together with `jwtClaimName`, so a second mapping for the same pair fails with a 409
+	// Value of the claim identifying the JWT client. Unique together with `jwtClaimName` and `jwtIssuer`, so a second mapping for the same combination fails with a 409
 	JwtClaimValue pulumi.StringPtrInput
+	// Issuer (`iss`) the mapping is scoped to. Must match an issuer configured in `litellm_jwtauth.issuers` exactly. The proxy does not check this when the mapping is written, so a typo creates a mapping that never matches any token. When unset the mapping is global and matches the claim value in a token from any trusted issuer. Changing or removing it updates the mapping in place, so the claim never goes unmapped during the apply. Needs a proxy that includes [#41281](https://github.com/BerriAI/litellm/pull/41281), since older proxies drop the field and every plan then shows a diff
+	JwtIssuer pulumi.StringPtrInput
 	// The virtual key this claim value maps to, as plaintext. It has to exist already, otherwise the proxy rejects the mapping with `The provided key does not match an existing virtual key`. Exactly one of `key` or `tokenId` is required. `Key` marks its generated `key` write-only, so this cannot reference a `Key` resource -- use `tokenId` for that, or supply the plaintext from a variable or a secret manager
 	Key pulumi.StringPtrInput
 	// The SHA-256 hash of the virtual key this claim value maps to, which is what the proxy stores. `Key` exposes it as `tokenId`, so unlike `key` it can be referenced directly from a `Key` resource. Not a secret, so it is not marked sensitive. Exactly one of `key` or `tokenId` is required
@@ -173,8 +181,10 @@ type jwtKeyMappingArgs struct {
 	IsActive *bool `pulumi:"isActive"`
 	// Name of the JWT claim to match on, for example `clientId`, `azp` or `sub`. Must match `virtualKeyClaimField` in the proxy JWT config
 	JwtClaimName string `pulumi:"jwtClaimName"`
-	// Value of the claim identifying the JWT client. Unique together with `jwtClaimName`, so a second mapping for the same pair fails with a 409
+	// Value of the claim identifying the JWT client. Unique together with `jwtClaimName` and `jwtIssuer`, so a second mapping for the same combination fails with a 409
 	JwtClaimValue string `pulumi:"jwtClaimValue"`
+	// Issuer (`iss`) the mapping is scoped to. Must match an issuer configured in `litellm_jwtauth.issuers` exactly. The proxy does not check this when the mapping is written, so a typo creates a mapping that never matches any token. When unset the mapping is global and matches the claim value in a token from any trusted issuer. Changing or removing it updates the mapping in place, so the claim never goes unmapped during the apply. Needs a proxy that includes [#41281](https://github.com/BerriAI/litellm/pull/41281), since older proxies drop the field and every plan then shows a diff
+	JwtIssuer *string `pulumi:"jwtIssuer"`
 	// The virtual key this claim value maps to, as plaintext. It has to exist already, otherwise the proxy rejects the mapping with `The provided key does not match an existing virtual key`. Exactly one of `key` or `tokenId` is required. `Key` marks its generated `key` write-only, so this cannot reference a `Key` resource -- use `tokenId` for that, or supply the plaintext from a variable or a secret manager
 	Key *string `pulumi:"key"`
 	// The SHA-256 hash of the virtual key this claim value maps to, which is what the proxy stores. `Key` exposes it as `tokenId`, so unlike `key` it can be referenced directly from a `Key` resource. Not a secret, so it is not marked sensitive. Exactly one of `key` or `tokenId` is required
@@ -189,8 +199,10 @@ type JwtKeyMappingArgs struct {
 	IsActive pulumi.BoolPtrInput
 	// Name of the JWT claim to match on, for example `clientId`, `azp` or `sub`. Must match `virtualKeyClaimField` in the proxy JWT config
 	JwtClaimName pulumi.StringInput
-	// Value of the claim identifying the JWT client. Unique together with `jwtClaimName`, so a second mapping for the same pair fails with a 409
+	// Value of the claim identifying the JWT client. Unique together with `jwtClaimName` and `jwtIssuer`, so a second mapping for the same combination fails with a 409
 	JwtClaimValue pulumi.StringInput
+	// Issuer (`iss`) the mapping is scoped to. Must match an issuer configured in `litellm_jwtauth.issuers` exactly. The proxy does not check this when the mapping is written, so a typo creates a mapping that never matches any token. When unset the mapping is global and matches the claim value in a token from any trusted issuer. Changing or removing it updates the mapping in place, so the claim never goes unmapped during the apply. Needs a proxy that includes [#41281](https://github.com/BerriAI/litellm/pull/41281), since older proxies drop the field and every plan then shows a diff
+	JwtIssuer pulumi.StringPtrInput
 	// The virtual key this claim value maps to, as plaintext. It has to exist already, otherwise the proxy rejects the mapping with `The provided key does not match an existing virtual key`. Exactly one of `key` or `tokenId` is required. `Key` marks its generated `key` write-only, so this cannot reference a `Key` resource -- use `tokenId` for that, or supply the plaintext from a variable or a secret manager
 	Key pulumi.StringPtrInput
 	// The SHA-256 hash of the virtual key this claim value maps to, which is what the proxy stores. `Key` exposes it as `tokenId`, so unlike `key` it can be referenced directly from a `Key` resource. Not a secret, so it is not marked sensitive. Exactly one of `key` or `tokenId` is required
@@ -309,9 +321,14 @@ func (o JwtKeyMappingOutput) JwtClaimName() pulumi.StringOutput {
 	return o.ApplyT(func(v *JwtKeyMapping) pulumi.StringOutput { return v.JwtClaimName }).(pulumi.StringOutput)
 }
 
-// Value of the claim identifying the JWT client. Unique together with `jwtClaimName`, so a second mapping for the same pair fails with a 409
+// Value of the claim identifying the JWT client. Unique together with `jwtClaimName` and `jwtIssuer`, so a second mapping for the same combination fails with a 409
 func (o JwtKeyMappingOutput) JwtClaimValue() pulumi.StringOutput {
 	return o.ApplyT(func(v *JwtKeyMapping) pulumi.StringOutput { return v.JwtClaimValue }).(pulumi.StringOutput)
+}
+
+// Issuer (`iss`) the mapping is scoped to. Must match an issuer configured in `litellm_jwtauth.issuers` exactly. The proxy does not check this when the mapping is written, so a typo creates a mapping that never matches any token. When unset the mapping is global and matches the claim value in a token from any trusted issuer. Changing or removing it updates the mapping in place, so the claim never goes unmapped during the apply. Needs a proxy that includes [#41281](https://github.com/BerriAI/litellm/pull/41281), since older proxies drop the field and every plan then shows a diff
+func (o JwtKeyMappingOutput) JwtIssuer() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *JwtKeyMapping) pulumi.StringPtrOutput { return v.JwtIssuer }).(pulumi.StringPtrOutput)
 }
 
 // The virtual key this claim value maps to, as plaintext. It has to exist already, otherwise the proxy rejects the mapping with `The provided key does not match an existing virtual key`. Exactly one of `key` or `tokenId` is required. `Key` marks its generated `key` write-only, so this cannot reference a `Key` resource -- use `tokenId` for that, or supply the plaintext from a variable or a secret manager

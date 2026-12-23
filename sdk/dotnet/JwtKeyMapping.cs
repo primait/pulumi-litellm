@@ -24,6 +24,8 @@ namespace Pulumi.Litellm
     /// 
     /// Per-client limits live on the virtual key, so one mapping per client is how each JWT client gets its own budget and quota:
     /// 
+    /// When the proxy trusts several issuers through `litellm_jwtauth.issuers`, scope each mapping to the issuer that minted the token. A Kubernetes ServiceAccount `Sub` names the namespace and account but not the cluster, so without `JwtIssuer` a token for the same ServiceAccount from any other trusted cluster resolves to the same virtual key:
+    /// 
     /// Several clients at once, with the key values coming from a map of secrets:
     /// 
     /// ## Notes
@@ -76,10 +78,16 @@ namespace Pulumi.Litellm
         public Output<string> JwtClaimName { get; private set; } = null!;
 
         /// <summary>
-        /// Value of the claim identifying the JWT client. Unique together with `JwtClaimName`, so a second mapping for the same pair fails with a 409
+        /// Value of the claim identifying the JWT client. Unique together with `JwtClaimName` and `JwtIssuer`, so a second mapping for the same combination fails with a 409
         /// </summary>
         [Output("jwtClaimValue")]
         public Output<string> JwtClaimValue { get; private set; } = null!;
+
+        /// <summary>
+        /// Issuer (`Iss`) the mapping is scoped to. Must match an issuer configured in `litellm_jwtauth.issuers` exactly. The proxy does not check this when the mapping is written, so a typo creates a mapping that never matches any token. When unset the mapping is global and matches the claim value in a token from any trusted issuer. Changing or removing it updates the mapping in place, so the claim never goes unmapped during the apply. Needs a proxy that includes [#41281](https://github.com/BerriAI/litellm/pull/41281), since older proxies drop the field and every plan then shows a diff
+        /// </summary>
+        [Output("jwtIssuer")]
+        public Output<string?> JwtIssuer { get; private set; } = null!;
 
         /// <summary>
         /// The virtual key this claim value maps to, as plaintext. It has to exist already, otherwise the proxy rejects the mapping with `The provided key does not match an existing virtual key`. Exactly one of `Key` or `TokenId` is required. `litellm.Key` marks its generated `Key` write-only, so this cannot reference a `litellm.Key` resource -- use `TokenId` for that, or supply the plaintext from a variable or a secret manager
@@ -175,10 +183,16 @@ namespace Pulumi.Litellm
         public Input<string> JwtClaimName { get; set; } = null!;
 
         /// <summary>
-        /// Value of the claim identifying the JWT client. Unique together with `JwtClaimName`, so a second mapping for the same pair fails with a 409
+        /// Value of the claim identifying the JWT client. Unique together with `JwtClaimName` and `JwtIssuer`, so a second mapping for the same combination fails with a 409
         /// </summary>
         [Input("jwtClaimValue", required: true)]
         public Input<string> JwtClaimValue { get; set; } = null!;
+
+        /// <summary>
+        /// Issuer (`Iss`) the mapping is scoped to. Must match an issuer configured in `litellm_jwtauth.issuers` exactly. The proxy does not check this when the mapping is written, so a typo creates a mapping that never matches any token. When unset the mapping is global and matches the claim value in a token from any trusted issuer. Changing or removing it updates the mapping in place, so the claim never goes unmapped during the apply. Needs a proxy that includes [#41281](https://github.com/BerriAI/litellm/pull/41281), since older proxies drop the field and every plan then shows a diff
+        /// </summary>
+        [Input("jwtIssuer")]
+        public Input<string>? JwtIssuer { get; set; }
 
         [Input("key")]
         private Input<string>? _key;
@@ -241,10 +255,16 @@ namespace Pulumi.Litellm
         public Input<string>? JwtClaimName { get; set; }
 
         /// <summary>
-        /// Value of the claim identifying the JWT client. Unique together with `JwtClaimName`, so a second mapping for the same pair fails with a 409
+        /// Value of the claim identifying the JWT client. Unique together with `JwtClaimName` and `JwtIssuer`, so a second mapping for the same combination fails with a 409
         /// </summary>
         [Input("jwtClaimValue")]
         public Input<string>? JwtClaimValue { get; set; }
+
+        /// <summary>
+        /// Issuer (`Iss`) the mapping is scoped to. Must match an issuer configured in `litellm_jwtauth.issuers` exactly. The proxy does not check this when the mapping is written, so a typo creates a mapping that never matches any token. When unset the mapping is global and matches the claim value in a token from any trusted issuer. Changing or removing it updates the mapping in place, so the claim never goes unmapped during the apply. Needs a proxy that includes [#41281](https://github.com/BerriAI/litellm/pull/41281), since older proxies drop the field and every plan then shows a diff
+        /// </summary>
+        [Input("jwtIssuer")]
+        public Input<string>? JwtIssuer { get; set; }
 
         [Input("key")]
         private Input<string>? _key;

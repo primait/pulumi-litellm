@@ -590,6 +590,162 @@ func (o OrganizationMemberAddMemberArrayOutput) Index(i pulumi.IntInput) Organiz
 	}).(OrganizationMemberAddMemberOutput)
 }
 
+type SkillAuthor struct {
+	// Author email address.
+	Email *string `pulumi:"email"`
+	// Unique kebab-case name of the skill (`^[a-z0-9-]+$`). Also used as the resource ID.
+	Name string `pulumi:"name"`
+}
+
+// SkillAuthorInput is an input type that accepts SkillAuthorArgs and SkillAuthorOutput values.
+// You can construct a concrete instance of `SkillAuthorInput` via:
+//
+//	SkillAuthorArgs{...}
+type SkillAuthorInput interface {
+	pulumi.Input
+
+	ToSkillAuthorOutput() SkillAuthorOutput
+	ToSkillAuthorOutputWithContext(context.Context) SkillAuthorOutput
+}
+
+type SkillAuthorArgs struct {
+	// Author email address.
+	Email pulumi.StringPtrInput `pulumi:"email"`
+	// Unique kebab-case name of the skill (`^[a-z0-9-]+$`). Also used as the resource ID.
+	Name pulumi.StringInput `pulumi:"name"`
+}
+
+func (SkillAuthorArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*SkillAuthor)(nil)).Elem()
+}
+
+func (i SkillAuthorArgs) ToSkillAuthorOutput() SkillAuthorOutput {
+	return i.ToSkillAuthorOutputWithContext(context.Background())
+}
+
+func (i SkillAuthorArgs) ToSkillAuthorOutputWithContext(ctx context.Context) SkillAuthorOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SkillAuthorOutput)
+}
+
+func (i SkillAuthorArgs) ToSkillAuthorPtrOutput() SkillAuthorPtrOutput {
+	return i.ToSkillAuthorPtrOutputWithContext(context.Background())
+}
+
+func (i SkillAuthorArgs) ToSkillAuthorPtrOutputWithContext(ctx context.Context) SkillAuthorPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SkillAuthorOutput).ToSkillAuthorPtrOutputWithContext(ctx)
+}
+
+// SkillAuthorPtrInput is an input type that accepts SkillAuthorArgs, SkillAuthorPtr and SkillAuthorPtrOutput values.
+// You can construct a concrete instance of `SkillAuthorPtrInput` via:
+//
+//	        SkillAuthorArgs{...}
+//
+//	or:
+//
+//	        nil
+type SkillAuthorPtrInput interface {
+	pulumi.Input
+
+	ToSkillAuthorPtrOutput() SkillAuthorPtrOutput
+	ToSkillAuthorPtrOutputWithContext(context.Context) SkillAuthorPtrOutput
+}
+
+type skillAuthorPtrType SkillAuthorArgs
+
+func SkillAuthorPtr(v *SkillAuthorArgs) SkillAuthorPtrInput {
+	return (*skillAuthorPtrType)(v)
+}
+
+func (*skillAuthorPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**SkillAuthor)(nil)).Elem()
+}
+
+func (i *skillAuthorPtrType) ToSkillAuthorPtrOutput() SkillAuthorPtrOutput {
+	return i.ToSkillAuthorPtrOutputWithContext(context.Background())
+}
+
+func (i *skillAuthorPtrType) ToSkillAuthorPtrOutputWithContext(ctx context.Context) SkillAuthorPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SkillAuthorPtrOutput)
+}
+
+type SkillAuthorOutput struct{ *pulumi.OutputState }
+
+func (SkillAuthorOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SkillAuthor)(nil)).Elem()
+}
+
+func (o SkillAuthorOutput) ToSkillAuthorOutput() SkillAuthorOutput {
+	return o
+}
+
+func (o SkillAuthorOutput) ToSkillAuthorOutputWithContext(ctx context.Context) SkillAuthorOutput {
+	return o
+}
+
+func (o SkillAuthorOutput) ToSkillAuthorPtrOutput() SkillAuthorPtrOutput {
+	return o.ToSkillAuthorPtrOutputWithContext(context.Background())
+}
+
+func (o SkillAuthorOutput) ToSkillAuthorPtrOutputWithContext(ctx context.Context) SkillAuthorPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v SkillAuthor) *SkillAuthor {
+		return &v
+	}).(SkillAuthorPtrOutput)
+}
+
+// Author email address.
+func (o SkillAuthorOutput) Email() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SkillAuthor) *string { return v.Email }).(pulumi.StringPtrOutput)
+}
+
+// Unique kebab-case name of the skill (`^[a-z0-9-]+$`). Also used as the resource ID.
+func (o SkillAuthorOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v SkillAuthor) string { return v.Name }).(pulumi.StringOutput)
+}
+
+type SkillAuthorPtrOutput struct{ *pulumi.OutputState }
+
+func (SkillAuthorPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**SkillAuthor)(nil)).Elem()
+}
+
+func (o SkillAuthorPtrOutput) ToSkillAuthorPtrOutput() SkillAuthorPtrOutput {
+	return o
+}
+
+func (o SkillAuthorPtrOutput) ToSkillAuthorPtrOutputWithContext(ctx context.Context) SkillAuthorPtrOutput {
+	return o
+}
+
+func (o SkillAuthorPtrOutput) Elem() SkillAuthorOutput {
+	return o.ApplyT(func(v *SkillAuthor) SkillAuthor {
+		if v != nil {
+			return *v
+		}
+		var ret SkillAuthor
+		return ret
+	}).(SkillAuthorOutput)
+}
+
+// Author email address.
+func (o SkillAuthorPtrOutput) Email() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SkillAuthor) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Email
+	}).(pulumi.StringPtrOutput)
+}
+
+// Unique kebab-case name of the skill (`^[a-z0-9-]+$`). Also used as the resource ID.
+func (o SkillAuthorPtrOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SkillAuthor) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
 type TeamBudgetLimit struct {
 	// Duration for the budget cycle. Valid values are:
 	BudgetDuration string `pulumi:"budgetDuration"`
@@ -1401,6 +1557,256 @@ func (o GetBudgetsBudgetArrayOutput) Index(i pulumi.IntInput) GetBudgetsBudgetOu
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetBudgetsBudget {
 		return vs[0].([]GetBudgetsBudget)[vs[1].(int)]
 	}).(GetBudgetsBudgetOutput)
+}
+
+type GetCustomersCustomer struct {
+	// Human-friendly alias for the customer
+	Alias string `pulumi:"alias"`
+	// Allowed model region for this customer
+	AllowedModelRegion string `pulumi:"allowedModelRegion"`
+	// Whether requests are blocked for this customer
+	Blocked bool `pulumi:"blocked"`
+	// Budget reset period from the attached budget
+	BudgetDuration string `pulumi:"budgetDuration"`
+	// ID of the budget attached to this customer
+	BudgetId string `pulumi:"budgetId"`
+	// Datetime when the customer's budget resets
+	BudgetResetAt string `pulumi:"budgetResetAt"`
+	// Default model for this customer
+	DefaultModel string `pulumi:"defaultModel"`
+	// Maximum budget in USD from the attached budget
+	MaxBudget float64 `pulumi:"maxBudget"`
+	// Maximum concurrent requests from the attached budget
+	MaxParallelRequests int `pulumi:"maxParallelRequests"`
+	// List of models this customer is allowed to call
+	Models []string `pulumi:"models"`
+	// JSON object string of customer-specific object permissions
+	ObjectPermission string `pulumi:"objectPermission"`
+	// Server-assigned identifier for the customer's object permissions
+	ObjectPermissionId string `pulumi:"objectPermissionId"`
+	// Maximum requests per minute from the attached budget
+	RpmLimit int `pulumi:"rpmLimit"`
+	// Soft budget in USD from the attached budget
+	SoftBudget float64 `pulumi:"softBudget"`
+	// Current spend in USD for this customer
+	Spend float64 `pulumi:"spend"`
+	// Maximum tokens per day from the attached budget
+	TpdLimit int `pulumi:"tpdLimit"`
+	// Maximum tokens per minute from the attached budget
+	TpmLimit int `pulumi:"tpmLimit"`
+	// Unique identifier for the customer (end-user)
+	UserId string `pulumi:"userId"`
+}
+
+// GetCustomersCustomerInput is an input type that accepts GetCustomersCustomerArgs and GetCustomersCustomerOutput values.
+// You can construct a concrete instance of `GetCustomersCustomerInput` via:
+//
+//	GetCustomersCustomerArgs{...}
+type GetCustomersCustomerInput interface {
+	pulumi.Input
+
+	ToGetCustomersCustomerOutput() GetCustomersCustomerOutput
+	ToGetCustomersCustomerOutputWithContext(context.Context) GetCustomersCustomerOutput
+}
+
+type GetCustomersCustomerArgs struct {
+	// Human-friendly alias for the customer
+	Alias pulumi.StringInput `pulumi:"alias"`
+	// Allowed model region for this customer
+	AllowedModelRegion pulumi.StringInput `pulumi:"allowedModelRegion"`
+	// Whether requests are blocked for this customer
+	Blocked pulumi.BoolInput `pulumi:"blocked"`
+	// Budget reset period from the attached budget
+	BudgetDuration pulumi.StringInput `pulumi:"budgetDuration"`
+	// ID of the budget attached to this customer
+	BudgetId pulumi.StringInput `pulumi:"budgetId"`
+	// Datetime when the customer's budget resets
+	BudgetResetAt pulumi.StringInput `pulumi:"budgetResetAt"`
+	// Default model for this customer
+	DefaultModel pulumi.StringInput `pulumi:"defaultModel"`
+	// Maximum budget in USD from the attached budget
+	MaxBudget pulumi.Float64Input `pulumi:"maxBudget"`
+	// Maximum concurrent requests from the attached budget
+	MaxParallelRequests pulumi.IntInput `pulumi:"maxParallelRequests"`
+	// List of models this customer is allowed to call
+	Models pulumi.StringArrayInput `pulumi:"models"`
+	// JSON object string of customer-specific object permissions
+	ObjectPermission pulumi.StringInput `pulumi:"objectPermission"`
+	// Server-assigned identifier for the customer's object permissions
+	ObjectPermissionId pulumi.StringInput `pulumi:"objectPermissionId"`
+	// Maximum requests per minute from the attached budget
+	RpmLimit pulumi.IntInput `pulumi:"rpmLimit"`
+	// Soft budget in USD from the attached budget
+	SoftBudget pulumi.Float64Input `pulumi:"softBudget"`
+	// Current spend in USD for this customer
+	Spend pulumi.Float64Input `pulumi:"spend"`
+	// Maximum tokens per day from the attached budget
+	TpdLimit pulumi.IntInput `pulumi:"tpdLimit"`
+	// Maximum tokens per minute from the attached budget
+	TpmLimit pulumi.IntInput `pulumi:"tpmLimit"`
+	// Unique identifier for the customer (end-user)
+	UserId pulumi.StringInput `pulumi:"userId"`
+}
+
+func (GetCustomersCustomerArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCustomersCustomer)(nil)).Elem()
+}
+
+func (i GetCustomersCustomerArgs) ToGetCustomersCustomerOutput() GetCustomersCustomerOutput {
+	return i.ToGetCustomersCustomerOutputWithContext(context.Background())
+}
+
+func (i GetCustomersCustomerArgs) ToGetCustomersCustomerOutputWithContext(ctx context.Context) GetCustomersCustomerOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetCustomersCustomerOutput)
+}
+
+// GetCustomersCustomerArrayInput is an input type that accepts GetCustomersCustomerArray and GetCustomersCustomerArrayOutput values.
+// You can construct a concrete instance of `GetCustomersCustomerArrayInput` via:
+//
+//	GetCustomersCustomerArray{ GetCustomersCustomerArgs{...} }
+type GetCustomersCustomerArrayInput interface {
+	pulumi.Input
+
+	ToGetCustomersCustomerArrayOutput() GetCustomersCustomerArrayOutput
+	ToGetCustomersCustomerArrayOutputWithContext(context.Context) GetCustomersCustomerArrayOutput
+}
+
+type GetCustomersCustomerArray []GetCustomersCustomerInput
+
+func (GetCustomersCustomerArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetCustomersCustomer)(nil)).Elem()
+}
+
+func (i GetCustomersCustomerArray) ToGetCustomersCustomerArrayOutput() GetCustomersCustomerArrayOutput {
+	return i.ToGetCustomersCustomerArrayOutputWithContext(context.Background())
+}
+
+func (i GetCustomersCustomerArray) ToGetCustomersCustomerArrayOutputWithContext(ctx context.Context) GetCustomersCustomerArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetCustomersCustomerArrayOutput)
+}
+
+type GetCustomersCustomerOutput struct{ *pulumi.OutputState }
+
+func (GetCustomersCustomerOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCustomersCustomer)(nil)).Elem()
+}
+
+func (o GetCustomersCustomerOutput) ToGetCustomersCustomerOutput() GetCustomersCustomerOutput {
+	return o
+}
+
+func (o GetCustomersCustomerOutput) ToGetCustomersCustomerOutputWithContext(ctx context.Context) GetCustomersCustomerOutput {
+	return o
+}
+
+// Human-friendly alias for the customer
+func (o GetCustomersCustomerOutput) Alias() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCustomersCustomer) string { return v.Alias }).(pulumi.StringOutput)
+}
+
+// Allowed model region for this customer
+func (o GetCustomersCustomerOutput) AllowedModelRegion() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCustomersCustomer) string { return v.AllowedModelRegion }).(pulumi.StringOutput)
+}
+
+// Whether requests are blocked for this customer
+func (o GetCustomersCustomerOutput) Blocked() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetCustomersCustomer) bool { return v.Blocked }).(pulumi.BoolOutput)
+}
+
+// Budget reset period from the attached budget
+func (o GetCustomersCustomerOutput) BudgetDuration() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCustomersCustomer) string { return v.BudgetDuration }).(pulumi.StringOutput)
+}
+
+// ID of the budget attached to this customer
+func (o GetCustomersCustomerOutput) BudgetId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCustomersCustomer) string { return v.BudgetId }).(pulumi.StringOutput)
+}
+
+// Datetime when the customer's budget resets
+func (o GetCustomersCustomerOutput) BudgetResetAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCustomersCustomer) string { return v.BudgetResetAt }).(pulumi.StringOutput)
+}
+
+// Default model for this customer
+func (o GetCustomersCustomerOutput) DefaultModel() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCustomersCustomer) string { return v.DefaultModel }).(pulumi.StringOutput)
+}
+
+// Maximum budget in USD from the attached budget
+func (o GetCustomersCustomerOutput) MaxBudget() pulumi.Float64Output {
+	return o.ApplyT(func(v GetCustomersCustomer) float64 { return v.MaxBudget }).(pulumi.Float64Output)
+}
+
+// Maximum concurrent requests from the attached budget
+func (o GetCustomersCustomerOutput) MaxParallelRequests() pulumi.IntOutput {
+	return o.ApplyT(func(v GetCustomersCustomer) int { return v.MaxParallelRequests }).(pulumi.IntOutput)
+}
+
+// List of models this customer is allowed to call
+func (o GetCustomersCustomerOutput) Models() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetCustomersCustomer) []string { return v.Models }).(pulumi.StringArrayOutput)
+}
+
+// JSON object string of customer-specific object permissions
+func (o GetCustomersCustomerOutput) ObjectPermission() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCustomersCustomer) string { return v.ObjectPermission }).(pulumi.StringOutput)
+}
+
+// Server-assigned identifier for the customer's object permissions
+func (o GetCustomersCustomerOutput) ObjectPermissionId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCustomersCustomer) string { return v.ObjectPermissionId }).(pulumi.StringOutput)
+}
+
+// Maximum requests per minute from the attached budget
+func (o GetCustomersCustomerOutput) RpmLimit() pulumi.IntOutput {
+	return o.ApplyT(func(v GetCustomersCustomer) int { return v.RpmLimit }).(pulumi.IntOutput)
+}
+
+// Soft budget in USD from the attached budget
+func (o GetCustomersCustomerOutput) SoftBudget() pulumi.Float64Output {
+	return o.ApplyT(func(v GetCustomersCustomer) float64 { return v.SoftBudget }).(pulumi.Float64Output)
+}
+
+// Current spend in USD for this customer
+func (o GetCustomersCustomerOutput) Spend() pulumi.Float64Output {
+	return o.ApplyT(func(v GetCustomersCustomer) float64 { return v.Spend }).(pulumi.Float64Output)
+}
+
+// Maximum tokens per day from the attached budget
+func (o GetCustomersCustomerOutput) TpdLimit() pulumi.IntOutput {
+	return o.ApplyT(func(v GetCustomersCustomer) int { return v.TpdLimit }).(pulumi.IntOutput)
+}
+
+// Maximum tokens per minute from the attached budget
+func (o GetCustomersCustomerOutput) TpmLimit() pulumi.IntOutput {
+	return o.ApplyT(func(v GetCustomersCustomer) int { return v.TpmLimit }).(pulumi.IntOutput)
+}
+
+// Unique identifier for the customer (end-user)
+func (o GetCustomersCustomerOutput) UserId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCustomersCustomer) string { return v.UserId }).(pulumi.StringOutput)
+}
+
+type GetCustomersCustomerArrayOutput struct{ *pulumi.OutputState }
+
+func (GetCustomersCustomerArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetCustomersCustomer)(nil)).Elem()
+}
+
+func (o GetCustomersCustomerArrayOutput) ToGetCustomersCustomerArrayOutput() GetCustomersCustomerArrayOutput {
+	return o
+}
+
+func (o GetCustomersCustomerArrayOutput) ToGetCustomersCustomerArrayOutputWithContext(ctx context.Context) GetCustomersCustomerArrayOutput {
+	return o
+}
+
+func (o GetCustomersCustomerArrayOutput) Index(i pulumi.IntInput) GetCustomersCustomerOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetCustomersCustomer {
+		return vs[0].([]GetCustomersCustomer)[vs[1].(int)]
+	}).(GetCustomersCustomerOutput)
 }
 
 type GetGuardrailsGuardrail struct {
@@ -2836,6 +3242,459 @@ func (o GetSearchToolsSearchToolArrayOutput) Index(i pulumi.IntInput) GetSearchT
 	}).(GetSearchToolsSearchToolOutput)
 }
 
+type GetSkillAuthor struct {
+	// Author email address.
+	Email string `pulumi:"email"`
+	// Name of the skill to retrieve.
+	Name string `pulumi:"name"`
+}
+
+// GetSkillAuthorInput is an input type that accepts GetSkillAuthorArgs and GetSkillAuthorOutput values.
+// You can construct a concrete instance of `GetSkillAuthorInput` via:
+//
+//	GetSkillAuthorArgs{...}
+type GetSkillAuthorInput interface {
+	pulumi.Input
+
+	ToGetSkillAuthorOutput() GetSkillAuthorOutput
+	ToGetSkillAuthorOutputWithContext(context.Context) GetSkillAuthorOutput
+}
+
+type GetSkillAuthorArgs struct {
+	// Author email address.
+	Email pulumi.StringInput `pulumi:"email"`
+	// Name of the skill to retrieve.
+	Name pulumi.StringInput `pulumi:"name"`
+}
+
+func (GetSkillAuthorArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSkillAuthor)(nil)).Elem()
+}
+
+func (i GetSkillAuthorArgs) ToGetSkillAuthorOutput() GetSkillAuthorOutput {
+	return i.ToGetSkillAuthorOutputWithContext(context.Background())
+}
+
+func (i GetSkillAuthorArgs) ToGetSkillAuthorOutputWithContext(ctx context.Context) GetSkillAuthorOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSkillAuthorOutput)
+}
+
+// GetSkillAuthorArrayInput is an input type that accepts GetSkillAuthorArray and GetSkillAuthorArrayOutput values.
+// You can construct a concrete instance of `GetSkillAuthorArrayInput` via:
+//
+//	GetSkillAuthorArray{ GetSkillAuthorArgs{...} }
+type GetSkillAuthorArrayInput interface {
+	pulumi.Input
+
+	ToGetSkillAuthorArrayOutput() GetSkillAuthorArrayOutput
+	ToGetSkillAuthorArrayOutputWithContext(context.Context) GetSkillAuthorArrayOutput
+}
+
+type GetSkillAuthorArray []GetSkillAuthorInput
+
+func (GetSkillAuthorArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSkillAuthor)(nil)).Elem()
+}
+
+func (i GetSkillAuthorArray) ToGetSkillAuthorArrayOutput() GetSkillAuthorArrayOutput {
+	return i.ToGetSkillAuthorArrayOutputWithContext(context.Background())
+}
+
+func (i GetSkillAuthorArray) ToGetSkillAuthorArrayOutputWithContext(ctx context.Context) GetSkillAuthorArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSkillAuthorArrayOutput)
+}
+
+type GetSkillAuthorOutput struct{ *pulumi.OutputState }
+
+func (GetSkillAuthorOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSkillAuthor)(nil)).Elem()
+}
+
+func (o GetSkillAuthorOutput) ToGetSkillAuthorOutput() GetSkillAuthorOutput {
+	return o
+}
+
+func (o GetSkillAuthorOutput) ToGetSkillAuthorOutputWithContext(ctx context.Context) GetSkillAuthorOutput {
+	return o
+}
+
+// Author email address.
+func (o GetSkillAuthorOutput) Email() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSkillAuthor) string { return v.Email }).(pulumi.StringOutput)
+}
+
+// Name of the skill to retrieve.
+func (o GetSkillAuthorOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSkillAuthor) string { return v.Name }).(pulumi.StringOutput)
+}
+
+type GetSkillAuthorArrayOutput struct{ *pulumi.OutputState }
+
+func (GetSkillAuthorArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSkillAuthor)(nil)).Elem()
+}
+
+func (o GetSkillAuthorArrayOutput) ToGetSkillAuthorArrayOutput() GetSkillAuthorArrayOutput {
+	return o
+}
+
+func (o GetSkillAuthorArrayOutput) ToGetSkillAuthorArrayOutputWithContext(ctx context.Context) GetSkillAuthorArrayOutput {
+	return o
+}
+
+func (o GetSkillAuthorArrayOutput) Index(i pulumi.IntInput) GetSkillAuthorOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSkillAuthor {
+		return vs[0].([]GetSkillAuthor)[vs[1].(int)]
+	}).(GetSkillAuthorOutput)
+}
+
+type GetSkillsSkill struct {
+	// Single-element list with `name` and `email` for the skill author.
+	Authors []GetSkillsSkillAuthor `pulumi:"authors"`
+	// Category for organizing the skill.
+	Category string `pulumi:"category"`
+	// Timestamp when the skill was created.
+	CreatedAt string `pulumi:"createdAt"`
+	// User that created the skill.
+	CreatedBy string `pulumi:"createdBy"`
+	// Description of the skill.
+	Description string `pulumi:"description"`
+	// Domain classification for the skill.
+	Domain string `pulumi:"domain"`
+	// Number of recorded downloads for the skill.
+	DownloadCount int `pulumi:"downloadCount"`
+	// Whether the skill is enabled in the marketplace.
+	Enabled bool `pulumi:"enabled"`
+	// Homepage or documentation URL for the skill.
+	Homepage string `pulumi:"homepage"`
+	// Client installation preference for the skill.
+	InstallationPreference string `pulumi:"installationPreference"`
+	// List of search keywords for the skill.
+	Keywords []string `pulumi:"keywords"`
+	// Name of the skill.
+	Name string `pulumi:"name"`
+	// Namespace scoping the skill.
+	Namespace string `pulumi:"namespace"`
+	// Server-assigned unique ID of the skill.
+	PluginId string `pulumi:"pluginId"`
+	// Map describing the skill source.
+	Source map[string]string `pulumi:"source"`
+	// Timestamp when the skill was last updated.
+	UpdatedAt string `pulumi:"updatedAt"`
+	// Semantic version of the skill.
+	Version string `pulumi:"version"`
+}
+
+// GetSkillsSkillInput is an input type that accepts GetSkillsSkillArgs and GetSkillsSkillOutput values.
+// You can construct a concrete instance of `GetSkillsSkillInput` via:
+//
+//	GetSkillsSkillArgs{...}
+type GetSkillsSkillInput interface {
+	pulumi.Input
+
+	ToGetSkillsSkillOutput() GetSkillsSkillOutput
+	ToGetSkillsSkillOutputWithContext(context.Context) GetSkillsSkillOutput
+}
+
+type GetSkillsSkillArgs struct {
+	// Single-element list with `name` and `email` for the skill author.
+	Authors GetSkillsSkillAuthorArrayInput `pulumi:"authors"`
+	// Category for organizing the skill.
+	Category pulumi.StringInput `pulumi:"category"`
+	// Timestamp when the skill was created.
+	CreatedAt pulumi.StringInput `pulumi:"createdAt"`
+	// User that created the skill.
+	CreatedBy pulumi.StringInput `pulumi:"createdBy"`
+	// Description of the skill.
+	Description pulumi.StringInput `pulumi:"description"`
+	// Domain classification for the skill.
+	Domain pulumi.StringInput `pulumi:"domain"`
+	// Number of recorded downloads for the skill.
+	DownloadCount pulumi.IntInput `pulumi:"downloadCount"`
+	// Whether the skill is enabled in the marketplace.
+	Enabled pulumi.BoolInput `pulumi:"enabled"`
+	// Homepage or documentation URL for the skill.
+	Homepage pulumi.StringInput `pulumi:"homepage"`
+	// Client installation preference for the skill.
+	InstallationPreference pulumi.StringInput `pulumi:"installationPreference"`
+	// List of search keywords for the skill.
+	Keywords pulumi.StringArrayInput `pulumi:"keywords"`
+	// Name of the skill.
+	Name pulumi.StringInput `pulumi:"name"`
+	// Namespace scoping the skill.
+	Namespace pulumi.StringInput `pulumi:"namespace"`
+	// Server-assigned unique ID of the skill.
+	PluginId pulumi.StringInput `pulumi:"pluginId"`
+	// Map describing the skill source.
+	Source pulumi.StringMapInput `pulumi:"source"`
+	// Timestamp when the skill was last updated.
+	UpdatedAt pulumi.StringInput `pulumi:"updatedAt"`
+	// Semantic version of the skill.
+	Version pulumi.StringInput `pulumi:"version"`
+}
+
+func (GetSkillsSkillArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSkillsSkill)(nil)).Elem()
+}
+
+func (i GetSkillsSkillArgs) ToGetSkillsSkillOutput() GetSkillsSkillOutput {
+	return i.ToGetSkillsSkillOutputWithContext(context.Background())
+}
+
+func (i GetSkillsSkillArgs) ToGetSkillsSkillOutputWithContext(ctx context.Context) GetSkillsSkillOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSkillsSkillOutput)
+}
+
+// GetSkillsSkillArrayInput is an input type that accepts GetSkillsSkillArray and GetSkillsSkillArrayOutput values.
+// You can construct a concrete instance of `GetSkillsSkillArrayInput` via:
+//
+//	GetSkillsSkillArray{ GetSkillsSkillArgs{...} }
+type GetSkillsSkillArrayInput interface {
+	pulumi.Input
+
+	ToGetSkillsSkillArrayOutput() GetSkillsSkillArrayOutput
+	ToGetSkillsSkillArrayOutputWithContext(context.Context) GetSkillsSkillArrayOutput
+}
+
+type GetSkillsSkillArray []GetSkillsSkillInput
+
+func (GetSkillsSkillArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSkillsSkill)(nil)).Elem()
+}
+
+func (i GetSkillsSkillArray) ToGetSkillsSkillArrayOutput() GetSkillsSkillArrayOutput {
+	return i.ToGetSkillsSkillArrayOutputWithContext(context.Background())
+}
+
+func (i GetSkillsSkillArray) ToGetSkillsSkillArrayOutputWithContext(ctx context.Context) GetSkillsSkillArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSkillsSkillArrayOutput)
+}
+
+type GetSkillsSkillOutput struct{ *pulumi.OutputState }
+
+func (GetSkillsSkillOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSkillsSkill)(nil)).Elem()
+}
+
+func (o GetSkillsSkillOutput) ToGetSkillsSkillOutput() GetSkillsSkillOutput {
+	return o
+}
+
+func (o GetSkillsSkillOutput) ToGetSkillsSkillOutputWithContext(ctx context.Context) GetSkillsSkillOutput {
+	return o
+}
+
+// Single-element list with `name` and `email` for the skill author.
+func (o GetSkillsSkillOutput) Authors() GetSkillsSkillAuthorArrayOutput {
+	return o.ApplyT(func(v GetSkillsSkill) []GetSkillsSkillAuthor { return v.Authors }).(GetSkillsSkillAuthorArrayOutput)
+}
+
+// Category for organizing the skill.
+func (o GetSkillsSkillOutput) Category() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSkillsSkill) string { return v.Category }).(pulumi.StringOutput)
+}
+
+// Timestamp when the skill was created.
+func (o GetSkillsSkillOutput) CreatedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSkillsSkill) string { return v.CreatedAt }).(pulumi.StringOutput)
+}
+
+// User that created the skill.
+func (o GetSkillsSkillOutput) CreatedBy() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSkillsSkill) string { return v.CreatedBy }).(pulumi.StringOutput)
+}
+
+// Description of the skill.
+func (o GetSkillsSkillOutput) Description() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSkillsSkill) string { return v.Description }).(pulumi.StringOutput)
+}
+
+// Domain classification for the skill.
+func (o GetSkillsSkillOutput) Domain() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSkillsSkill) string { return v.Domain }).(pulumi.StringOutput)
+}
+
+// Number of recorded downloads for the skill.
+func (o GetSkillsSkillOutput) DownloadCount() pulumi.IntOutput {
+	return o.ApplyT(func(v GetSkillsSkill) int { return v.DownloadCount }).(pulumi.IntOutput)
+}
+
+// Whether the skill is enabled in the marketplace.
+func (o GetSkillsSkillOutput) Enabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetSkillsSkill) bool { return v.Enabled }).(pulumi.BoolOutput)
+}
+
+// Homepage or documentation URL for the skill.
+func (o GetSkillsSkillOutput) Homepage() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSkillsSkill) string { return v.Homepage }).(pulumi.StringOutput)
+}
+
+// Client installation preference for the skill.
+func (o GetSkillsSkillOutput) InstallationPreference() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSkillsSkill) string { return v.InstallationPreference }).(pulumi.StringOutput)
+}
+
+// List of search keywords for the skill.
+func (o GetSkillsSkillOutput) Keywords() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetSkillsSkill) []string { return v.Keywords }).(pulumi.StringArrayOutput)
+}
+
+// Name of the skill.
+func (o GetSkillsSkillOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSkillsSkill) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// Namespace scoping the skill.
+func (o GetSkillsSkillOutput) Namespace() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSkillsSkill) string { return v.Namespace }).(pulumi.StringOutput)
+}
+
+// Server-assigned unique ID of the skill.
+func (o GetSkillsSkillOutput) PluginId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSkillsSkill) string { return v.PluginId }).(pulumi.StringOutput)
+}
+
+// Map describing the skill source.
+func (o GetSkillsSkillOutput) Source() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetSkillsSkill) map[string]string { return v.Source }).(pulumi.StringMapOutput)
+}
+
+// Timestamp when the skill was last updated.
+func (o GetSkillsSkillOutput) UpdatedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSkillsSkill) string { return v.UpdatedAt }).(pulumi.StringOutput)
+}
+
+// Semantic version of the skill.
+func (o GetSkillsSkillOutput) Version() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSkillsSkill) string { return v.Version }).(pulumi.StringOutput)
+}
+
+type GetSkillsSkillArrayOutput struct{ *pulumi.OutputState }
+
+func (GetSkillsSkillArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSkillsSkill)(nil)).Elem()
+}
+
+func (o GetSkillsSkillArrayOutput) ToGetSkillsSkillArrayOutput() GetSkillsSkillArrayOutput {
+	return o
+}
+
+func (o GetSkillsSkillArrayOutput) ToGetSkillsSkillArrayOutputWithContext(ctx context.Context) GetSkillsSkillArrayOutput {
+	return o
+}
+
+func (o GetSkillsSkillArrayOutput) Index(i pulumi.IntInput) GetSkillsSkillOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSkillsSkill {
+		return vs[0].([]GetSkillsSkill)[vs[1].(int)]
+	}).(GetSkillsSkillOutput)
+}
+
+type GetSkillsSkillAuthor struct {
+	// Author email address.
+	Email string `pulumi:"email"`
+	// Name of the skill.
+	Name string `pulumi:"name"`
+}
+
+// GetSkillsSkillAuthorInput is an input type that accepts GetSkillsSkillAuthorArgs and GetSkillsSkillAuthorOutput values.
+// You can construct a concrete instance of `GetSkillsSkillAuthorInput` via:
+//
+//	GetSkillsSkillAuthorArgs{...}
+type GetSkillsSkillAuthorInput interface {
+	pulumi.Input
+
+	ToGetSkillsSkillAuthorOutput() GetSkillsSkillAuthorOutput
+	ToGetSkillsSkillAuthorOutputWithContext(context.Context) GetSkillsSkillAuthorOutput
+}
+
+type GetSkillsSkillAuthorArgs struct {
+	// Author email address.
+	Email pulumi.StringInput `pulumi:"email"`
+	// Name of the skill.
+	Name pulumi.StringInput `pulumi:"name"`
+}
+
+func (GetSkillsSkillAuthorArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSkillsSkillAuthor)(nil)).Elem()
+}
+
+func (i GetSkillsSkillAuthorArgs) ToGetSkillsSkillAuthorOutput() GetSkillsSkillAuthorOutput {
+	return i.ToGetSkillsSkillAuthorOutputWithContext(context.Background())
+}
+
+func (i GetSkillsSkillAuthorArgs) ToGetSkillsSkillAuthorOutputWithContext(ctx context.Context) GetSkillsSkillAuthorOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSkillsSkillAuthorOutput)
+}
+
+// GetSkillsSkillAuthorArrayInput is an input type that accepts GetSkillsSkillAuthorArray and GetSkillsSkillAuthorArrayOutput values.
+// You can construct a concrete instance of `GetSkillsSkillAuthorArrayInput` via:
+//
+//	GetSkillsSkillAuthorArray{ GetSkillsSkillAuthorArgs{...} }
+type GetSkillsSkillAuthorArrayInput interface {
+	pulumi.Input
+
+	ToGetSkillsSkillAuthorArrayOutput() GetSkillsSkillAuthorArrayOutput
+	ToGetSkillsSkillAuthorArrayOutputWithContext(context.Context) GetSkillsSkillAuthorArrayOutput
+}
+
+type GetSkillsSkillAuthorArray []GetSkillsSkillAuthorInput
+
+func (GetSkillsSkillAuthorArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSkillsSkillAuthor)(nil)).Elem()
+}
+
+func (i GetSkillsSkillAuthorArray) ToGetSkillsSkillAuthorArrayOutput() GetSkillsSkillAuthorArrayOutput {
+	return i.ToGetSkillsSkillAuthorArrayOutputWithContext(context.Background())
+}
+
+func (i GetSkillsSkillAuthorArray) ToGetSkillsSkillAuthorArrayOutputWithContext(ctx context.Context) GetSkillsSkillAuthorArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSkillsSkillAuthorArrayOutput)
+}
+
+type GetSkillsSkillAuthorOutput struct{ *pulumi.OutputState }
+
+func (GetSkillsSkillAuthorOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSkillsSkillAuthor)(nil)).Elem()
+}
+
+func (o GetSkillsSkillAuthorOutput) ToGetSkillsSkillAuthorOutput() GetSkillsSkillAuthorOutput {
+	return o
+}
+
+func (o GetSkillsSkillAuthorOutput) ToGetSkillsSkillAuthorOutputWithContext(ctx context.Context) GetSkillsSkillAuthorOutput {
+	return o
+}
+
+// Author email address.
+func (o GetSkillsSkillAuthorOutput) Email() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSkillsSkillAuthor) string { return v.Email }).(pulumi.StringOutput)
+}
+
+// Name of the skill.
+func (o GetSkillsSkillAuthorOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSkillsSkillAuthor) string { return v.Name }).(pulumi.StringOutput)
+}
+
+type GetSkillsSkillAuthorArrayOutput struct{ *pulumi.OutputState }
+
+func (GetSkillsSkillAuthorArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSkillsSkillAuthor)(nil)).Elem()
+}
+
+func (o GetSkillsSkillAuthorArrayOutput) ToGetSkillsSkillAuthorArrayOutput() GetSkillsSkillAuthorArrayOutput {
+	return o
+}
+
+func (o GetSkillsSkillAuthorArrayOutput) ToGetSkillsSkillAuthorArrayOutputWithContext(ctx context.Context) GetSkillsSkillAuthorArrayOutput {
+	return o
+}
+
+func (o GetSkillsSkillAuthorArrayOutput) Index(i pulumi.IntInput) GetSkillsSkillAuthorOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSkillsSkillAuthor {
+		return vs[0].([]GetSkillsSkillAuthor)[vs[1].(int)]
+	}).(GetSkillsSkillAuthorOutput)
+}
+
 type GetTagsTag struct {
 	// Duration for budget reset
 	BudgetDuration string `pulumi:"budgetDuration"`
@@ -3602,6 +4461,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*McpServerMcpInfoMcpServerCostInfoPtrInput)(nil)).Elem(), McpServerMcpInfoMcpServerCostInfoArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OrganizationMemberAddMemberInput)(nil)).Elem(), OrganizationMemberAddMemberArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OrganizationMemberAddMemberArrayInput)(nil)).Elem(), OrganizationMemberAddMemberArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SkillAuthorInput)(nil)).Elem(), SkillAuthorArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SkillAuthorPtrInput)(nil)).Elem(), SkillAuthorArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TeamBudgetLimitInput)(nil)).Elem(), TeamBudgetLimitArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TeamBudgetLimitArrayInput)(nil)).Elem(), TeamBudgetLimitArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TeamLoggingCallbackInput)(nil)).Elem(), TeamLoggingCallbackArgs{})
@@ -3614,6 +4475,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAgentsAgentArrayInput)(nil)).Elem(), GetAgentsAgentArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetBudgetsBudgetInput)(nil)).Elem(), GetBudgetsBudgetArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetBudgetsBudgetArrayInput)(nil)).Elem(), GetBudgetsBudgetArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetCustomersCustomerInput)(nil)).Elem(), GetCustomersCustomerArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetCustomersCustomerArrayInput)(nil)).Elem(), GetCustomersCustomerArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetGuardrailsGuardrailInput)(nil)).Elem(), GetGuardrailsGuardrailArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetGuardrailsGuardrailArrayInput)(nil)).Elem(), GetGuardrailsGuardrailArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetKeysKeyInput)(nil)).Elem(), GetKeysKeyArgs{})
@@ -3630,6 +4493,12 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetPromptsPromptArrayInput)(nil)).Elem(), GetPromptsPromptArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSearchToolsSearchToolInput)(nil)).Elem(), GetSearchToolsSearchToolArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSearchToolsSearchToolArrayInput)(nil)).Elem(), GetSearchToolsSearchToolArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSkillAuthorInput)(nil)).Elem(), GetSkillAuthorArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSkillAuthorArrayInput)(nil)).Elem(), GetSkillAuthorArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSkillsSkillInput)(nil)).Elem(), GetSkillsSkillArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSkillsSkillArrayInput)(nil)).Elem(), GetSkillsSkillArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSkillsSkillAuthorInput)(nil)).Elem(), GetSkillsSkillAuthorArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSkillsSkillAuthorArrayInput)(nil)).Elem(), GetSkillsSkillAuthorArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetTagsTagInput)(nil)).Elem(), GetTagsTagArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetTagsTagArrayInput)(nil)).Elem(), GetTagsTagArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetTeamsTeamInput)(nil)).Elem(), GetTeamsTeamArgs{})
@@ -3646,6 +4515,8 @@ func init() {
 	pulumi.RegisterOutputType(McpServerMcpInfoMcpServerCostInfoPtrOutput{})
 	pulumi.RegisterOutputType(OrganizationMemberAddMemberOutput{})
 	pulumi.RegisterOutputType(OrganizationMemberAddMemberArrayOutput{})
+	pulumi.RegisterOutputType(SkillAuthorOutput{})
+	pulumi.RegisterOutputType(SkillAuthorPtrOutput{})
 	pulumi.RegisterOutputType(TeamBudgetLimitOutput{})
 	pulumi.RegisterOutputType(TeamBudgetLimitArrayOutput{})
 	pulumi.RegisterOutputType(TeamLoggingCallbackOutput{})
@@ -3658,6 +4529,8 @@ func init() {
 	pulumi.RegisterOutputType(GetAgentsAgentArrayOutput{})
 	pulumi.RegisterOutputType(GetBudgetsBudgetOutput{})
 	pulumi.RegisterOutputType(GetBudgetsBudgetArrayOutput{})
+	pulumi.RegisterOutputType(GetCustomersCustomerOutput{})
+	pulumi.RegisterOutputType(GetCustomersCustomerArrayOutput{})
 	pulumi.RegisterOutputType(GetGuardrailsGuardrailOutput{})
 	pulumi.RegisterOutputType(GetGuardrailsGuardrailArrayOutput{})
 	pulumi.RegisterOutputType(GetKeysKeyOutput{})
@@ -3674,6 +4547,12 @@ func init() {
 	pulumi.RegisterOutputType(GetPromptsPromptArrayOutput{})
 	pulumi.RegisterOutputType(GetSearchToolsSearchToolOutput{})
 	pulumi.RegisterOutputType(GetSearchToolsSearchToolArrayOutput{})
+	pulumi.RegisterOutputType(GetSkillAuthorOutput{})
+	pulumi.RegisterOutputType(GetSkillAuthorArrayOutput{})
+	pulumi.RegisterOutputType(GetSkillsSkillOutput{})
+	pulumi.RegisterOutputType(GetSkillsSkillArrayOutput{})
+	pulumi.RegisterOutputType(GetSkillsSkillAuthorOutput{})
+	pulumi.RegisterOutputType(GetSkillsSkillAuthorArrayOutput{})
 	pulumi.RegisterOutputType(GetTagsTagOutput{})
 	pulumi.RegisterOutputType(GetTagsTagArrayOutput{})
 	pulumi.RegisterOutputType(GetTeamsTeamOutput{})

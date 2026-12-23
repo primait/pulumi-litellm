@@ -23,6 +23,8 @@ __all__ = [
     'McpServerMcpInfoMcpServerCostInfoArgsDict',
     'OrganizationMemberAddMemberArgs',
     'OrganizationMemberAddMemberArgsDict',
+    'SkillAuthorArgs',
+    'SkillAuthorArgsDict',
     'TeamBudgetLimitArgs',
     'TeamBudgetLimitArgsDict',
     'TeamLoggingCallbackArgs',
@@ -287,6 +289,54 @@ class OrganizationMemberAddMemberArgs:
     @user_id.setter
     def user_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "user_id", value)
+
+
+class SkillAuthorArgsDict(TypedDict):
+    name: pulumi.Input[_builtins.str]
+    """
+    Unique kebab-case name of the skill (`^[a-z0-9-]+$`). Also used as the resource ID.
+    """
+    email: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Author email address.
+    """
+
+@pulumi.input_type
+class SkillAuthorArgs:
+    def __init__(__self__, *,
+                 name: pulumi.Input[_builtins.str],
+                 email: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] name: Unique kebab-case name of the skill (`^[a-z0-9-]+$`). Also used as the resource ID.
+        :param pulumi.Input[_builtins.str] email: Author email address.
+        """
+        pulumi.set(__self__, "name", name)
+        if email is not None:
+            pulumi.set(__self__, "email", email)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[_builtins.str]:
+        """
+        Unique kebab-case name of the skill (`^[a-z0-9-]+$`). Also used as the resource ID.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def email(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Author email address.
+        """
+        return pulumi.get(self, "email")
+
+    @email.setter
+    def email(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "email", value)
 
 
 class TeamBudgetLimitArgsDict(TypedDict):

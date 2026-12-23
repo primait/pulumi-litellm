@@ -55,6 +55,17 @@ export interface OrganizationMemberAddMember {
     userId?: pulumi.Input<string | undefined>;
 }
 
+export interface SkillAuthor {
+    /**
+     * Author email address.
+     */
+    email?: pulumi.Input<string | undefined>;
+    /**
+     * Unique kebab-case name of the skill (`^[a-z0-9-]+$`). Also used as the resource ID.
+     */
+    name: pulumi.Input<string>;
+}
+
 export interface TeamBudgetLimit {
     /**
      * Duration for the budget cycle. Valid values are:

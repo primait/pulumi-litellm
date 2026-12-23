@@ -16,59 +16,17 @@ namespace Pulumi.Litellm
     /// 
     /// ## Example Usage
     /// 
-    /// ```csharp
-    /// using System.Collections.Generic;
-    /// using System.Linq;
-    /// using System.Text.Json;
-    /// using Pulumi;
-    /// using Litellm = Pulumi.Litellm;
-    /// 
-    /// return await Deployment.RunAsync(() =&gt; 
-    /// {
-    ///     var bedrockGuard = new Litellm.Guardrail("bedrock_guard", new()
-    ///     {
-    ///         GuardrailName = "my-bedrock-guard",
-    ///         GuardrailValue = "bedrock",
-    ///         Mode = "pre_call",
-    ///         DefaultOn = true,
-    ///         LitellmParams = JsonSerializer.Serialize(new Dictionary&lt;string, object?&gt;
-    ///         {
-    ///             ["guardrailIdentifier"] = "ff6ujrregl1q",
-    ///             ["guardrailVersion"] = "DRAFT",
-    ///         }),
-    ///         GuardrailInfo = 
-    ///         {
-    ///             { "description", "Bedrock content moderation guardrail" },
-    ///         },
-    ///     });
-    /// 
-    /// });
-    /// ```
-    /// 
     /// ### Multiple Modes
     /// 
-    /// ```csharp
-    /// using System.Collections.Generic;
-    /// using System.Linq;
-    /// using System.Text.Json;
-    /// using Pulumi;
-    /// using Litellm = Pulumi.Litellm;
+    /// ## Mounted Python guardrails
     /// 
-    /// return await Deployment.RunAsync(() =&gt; 
-    /// {
-    ///     var piiGuard = new Litellm.Guardrail("pii_guard", new()
-    ///     {
-    ///         GuardrailName = "presidio-pii",
-    ///         GuardrailValue = "presidio",
-    ///         Mode = JsonSerializer.Serialize(new[]
-    ///         {
-    ///             "pre_call",
-    ///             "post_call",
-    ///         }),
-    ///     });
+    /// Mount your Python file beside the proxy's local config.yaml on every worker. Declare the class once in config.yaml and restart the proxy. For a file named order_mask.py containing a CustomGuardrail subclass named OrderMask, use:
     /// 
-    /// });
-    /// ```
+    /// Terraform can then create instances with their own settings:
+    /// 
+    /// The declaration only registers the class name. The proxy loads the file when it creates or restores the rule from the database. The constructor receives the settings in `LitellmParams`.
+    /// 
+    /// Rules saved before their class was registered stay inactive after a restart, including rules with `DefaultOn` enabled. To activate one, change its Terraform configuration and apply, or explicitly replace the resource with `pulumi up -replace=litellm_guardrail.order_mask`. An apply with no changes sends no update. After a successful create or update, other workers can restore the rule from the database.
     /// 
     /// ## Import
     /// 

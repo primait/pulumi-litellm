@@ -11,40 +11,17 @@ import * as utilities from "./utilities";
  *
  * ## Example Usage
  *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as litellm from "@pulumi/litellm";
- *
- * const bedrockGuard = new litellm.Guardrail("bedrock_guard", {
- *     guardrailName: "my-bedrock-guard",
- *     guardrail: "bedrock",
- *     mode: "pre_call",
- *     defaultOn: true,
- *     litellmParams: JSON.stringify({
- *         guardrailIdentifier: "ff6ujrregl1q",
- *         guardrailVersion: "DRAFT",
- *     }),
- *     guardrailInfo: {
- *         description: "Bedrock content moderation guardrail",
- *     },
- * });
- * ```
- *
  * ### Multiple Modes
  *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as litellm from "@pulumi/litellm";
+ * ## Mounted Python guardrails
  *
- * const piiGuard = new litellm.Guardrail("pii_guard", {
- *     guardrailName: "presidio-pii",
- *     guardrail: "presidio",
- *     mode: JSON.stringify([
- *         "pre_call",
- *         "post_call",
- *     ]),
- * });
- * ```
+ * Mount your Python file beside the proxy's local config.yaml on every worker. Declare the class once in config.yaml and restart the proxy. For a file named order_mask.py containing a CustomGuardrail subclass named OrderMask, use:
+ *
+ * Terraform can then create instances with their own settings:
+ *
+ * The declaration only registers the class name. The proxy loads the file when it creates or restores the rule from the database. The constructor receives the settings in `litellmParams`.
+ *
+ * Rules saved before their class was registered stay inactive after a restart, including rules with `defaultOn` enabled. To activate one, change its Terraform configuration and apply, or explicitly replace the resource with `pulumi up -replace=litellm_guardrail.order_mask`. An apply with no changes sends no update. After a successful create or update, other workers can restore the rule from the database.
  *
  * ## Import
  *

@@ -20,12 +20,14 @@ __all__ = [
     'McpServerMcpInfo',
     'McpServerMcpInfoMcpServerCostInfo',
     'OrganizationMemberAddMember',
+    'SkillAuthor',
     'TeamBudgetLimit',
     'TeamLoggingCallback',
     'TeamMemberAddMember',
     'GetAccessGroupsAccessGroupResult',
     'GetAgentsAgentResult',
     'GetBudgetsBudgetResult',
+    'GetCustomersCustomerResult',
     'GetGuardrailsGuardrailResult',
     'GetKeysKeyResult',
     'GetMcpServersMcpServerResult',
@@ -34,6 +36,9 @@ __all__ = [
     'GetProjectsProjectResult',
     'GetPromptsPromptResult',
     'GetSearchToolsSearchToolResult',
+    'GetSkillAuthorResult',
+    'GetSkillsSkillResult',
+    'GetSkillsSkillAuthorResult',
     'GetTagsTagResult',
     'GetTeamsTeamResult',
     'GetUnifiedAccessGroupsAccessGroupResult',
@@ -280,6 +285,36 @@ class OrganizationMemberAddMember(dict):
     @pulumi.getter(name="userId")
     def user_id(self) -> Optional[_builtins.str]:
         return pulumi.get(self, "user_id")
+
+
+@pulumi.output_type
+class SkillAuthor(dict):
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 email: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str name: Unique kebab-case name of the skill (`^[a-z0-9-]+$`). Also used as the resource ID.
+        :param _builtins.str email: Author email address.
+        """
+        pulumi.set(__self__, "name", name)
+        if email is not None:
+            pulumi.set(__self__, "email", email)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Unique kebab-case name of the skill (`^[a-z0-9-]+$`). Also used as the resource ID.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def email(self) -> Optional[_builtins.str]:
+        """
+        Author email address.
+        """
+        return pulumi.get(self, "email")
 
 
 @pulumi.output_type
@@ -732,6 +767,211 @@ class GetBudgetsBudgetResult(dict):
         Maximum tokens per minute allowed for this budget
         """
         return pulumi.get(self, "tpm_limit")
+
+
+@pulumi.output_type
+class GetCustomersCustomerResult(dict):
+    def __init__(__self__, *,
+                 alias: _builtins.str,
+                 allowed_model_region: _builtins.str,
+                 blocked: _builtins.bool,
+                 budget_duration: _builtins.str,
+                 budget_id: _builtins.str,
+                 budget_reset_at: _builtins.str,
+                 default_model: _builtins.str,
+                 max_budget: _builtins.float,
+                 max_parallel_requests: _builtins.int,
+                 models: Sequence[_builtins.str],
+                 object_permission: _builtins.str,
+                 object_permission_id: _builtins.str,
+                 rpm_limit: _builtins.int,
+                 soft_budget: _builtins.float,
+                 spend: _builtins.float,
+                 tpd_limit: _builtins.int,
+                 tpm_limit: _builtins.int,
+                 user_id: _builtins.str):
+        """
+        :param _builtins.str alias: Human-friendly alias for the customer
+        :param _builtins.str allowed_model_region: Allowed model region for this customer
+        :param _builtins.bool blocked: Whether requests are blocked for this customer
+        :param _builtins.str budget_duration: Budget reset period from the attached budget
+        :param _builtins.str budget_id: ID of the budget attached to this customer
+        :param _builtins.str budget_reset_at: Datetime when the customer's budget resets
+        :param _builtins.str default_model: Default model for this customer
+        :param _builtins.float max_budget: Maximum budget in USD from the attached budget
+        :param _builtins.int max_parallel_requests: Maximum concurrent requests from the attached budget
+        :param Sequence[_builtins.str] models: List of models this customer is allowed to call
+        :param _builtins.str object_permission: JSON object string of customer-specific object permissions
+        :param _builtins.str object_permission_id: Server-assigned identifier for the customer's object permissions
+        :param _builtins.int rpm_limit: Maximum requests per minute from the attached budget
+        :param _builtins.float soft_budget: Soft budget in USD from the attached budget
+        :param _builtins.float spend: Current spend in USD for this customer
+        :param _builtins.int tpd_limit: Maximum tokens per day from the attached budget
+        :param _builtins.int tpm_limit: Maximum tokens per minute from the attached budget
+        :param _builtins.str user_id: Unique identifier for the customer (end-user)
+        """
+        pulumi.set(__self__, "alias", alias)
+        pulumi.set(__self__, "allowed_model_region", allowed_model_region)
+        pulumi.set(__self__, "blocked", blocked)
+        pulumi.set(__self__, "budget_duration", budget_duration)
+        pulumi.set(__self__, "budget_id", budget_id)
+        pulumi.set(__self__, "budget_reset_at", budget_reset_at)
+        pulumi.set(__self__, "default_model", default_model)
+        pulumi.set(__self__, "max_budget", max_budget)
+        pulumi.set(__self__, "max_parallel_requests", max_parallel_requests)
+        pulumi.set(__self__, "models", models)
+        pulumi.set(__self__, "object_permission", object_permission)
+        pulumi.set(__self__, "object_permission_id", object_permission_id)
+        pulumi.set(__self__, "rpm_limit", rpm_limit)
+        pulumi.set(__self__, "soft_budget", soft_budget)
+        pulumi.set(__self__, "spend", spend)
+        pulumi.set(__self__, "tpd_limit", tpd_limit)
+        pulumi.set(__self__, "tpm_limit", tpm_limit)
+        pulumi.set(__self__, "user_id", user_id)
+
+    @_builtins.property
+    @pulumi.getter
+    def alias(self) -> _builtins.str:
+        """
+        Human-friendly alias for the customer
+        """
+        return pulumi.get(self, "alias")
+
+    @_builtins.property
+    @pulumi.getter(name="allowedModelRegion")
+    def allowed_model_region(self) -> _builtins.str:
+        """
+        Allowed model region for this customer
+        """
+        return pulumi.get(self, "allowed_model_region")
+
+    @_builtins.property
+    @pulumi.getter
+    def blocked(self) -> _builtins.bool:
+        """
+        Whether requests are blocked for this customer
+        """
+        return pulumi.get(self, "blocked")
+
+    @_builtins.property
+    @pulumi.getter(name="budgetDuration")
+    def budget_duration(self) -> _builtins.str:
+        """
+        Budget reset period from the attached budget
+        """
+        return pulumi.get(self, "budget_duration")
+
+    @_builtins.property
+    @pulumi.getter(name="budgetId")
+    def budget_id(self) -> _builtins.str:
+        """
+        ID of the budget attached to this customer
+        """
+        return pulumi.get(self, "budget_id")
+
+    @_builtins.property
+    @pulumi.getter(name="budgetResetAt")
+    def budget_reset_at(self) -> _builtins.str:
+        """
+        Datetime when the customer's budget resets
+        """
+        return pulumi.get(self, "budget_reset_at")
+
+    @_builtins.property
+    @pulumi.getter(name="defaultModel")
+    def default_model(self) -> _builtins.str:
+        """
+        Default model for this customer
+        """
+        return pulumi.get(self, "default_model")
+
+    @_builtins.property
+    @pulumi.getter(name="maxBudget")
+    def max_budget(self) -> _builtins.float:
+        """
+        Maximum budget in USD from the attached budget
+        """
+        return pulumi.get(self, "max_budget")
+
+    @_builtins.property
+    @pulumi.getter(name="maxParallelRequests")
+    def max_parallel_requests(self) -> _builtins.int:
+        """
+        Maximum concurrent requests from the attached budget
+        """
+        return pulumi.get(self, "max_parallel_requests")
+
+    @_builtins.property
+    @pulumi.getter
+    def models(self) -> Sequence[_builtins.str]:
+        """
+        List of models this customer is allowed to call
+        """
+        return pulumi.get(self, "models")
+
+    @_builtins.property
+    @pulumi.getter(name="objectPermission")
+    def object_permission(self) -> _builtins.str:
+        """
+        JSON object string of customer-specific object permissions
+        """
+        return pulumi.get(self, "object_permission")
+
+    @_builtins.property
+    @pulumi.getter(name="objectPermissionId")
+    def object_permission_id(self) -> _builtins.str:
+        """
+        Server-assigned identifier for the customer's object permissions
+        """
+        return pulumi.get(self, "object_permission_id")
+
+    @_builtins.property
+    @pulumi.getter(name="rpmLimit")
+    def rpm_limit(self) -> _builtins.int:
+        """
+        Maximum requests per minute from the attached budget
+        """
+        return pulumi.get(self, "rpm_limit")
+
+    @_builtins.property
+    @pulumi.getter(name="softBudget")
+    def soft_budget(self) -> _builtins.float:
+        """
+        Soft budget in USD from the attached budget
+        """
+        return pulumi.get(self, "soft_budget")
+
+    @_builtins.property
+    @pulumi.getter
+    def spend(self) -> _builtins.float:
+        """
+        Current spend in USD for this customer
+        """
+        return pulumi.get(self, "spend")
+
+    @_builtins.property
+    @pulumi.getter(name="tpdLimit")
+    def tpd_limit(self) -> _builtins.int:
+        """
+        Maximum tokens per day from the attached budget
+        """
+        return pulumi.get(self, "tpd_limit")
+
+    @_builtins.property
+    @pulumi.getter(name="tpmLimit")
+    def tpm_limit(self) -> _builtins.int:
+        """
+        Maximum tokens per minute from the attached budget
+        """
+        return pulumi.get(self, "tpm_limit")
+
+    @_builtins.property
+    @pulumi.getter(name="userId")
+    def user_id(self) -> _builtins.str:
+        """
+        Unique identifier for the customer (end-user)
+        """
+        return pulumi.get(self, "user_id")
 
 
 @pulumi.output_type
@@ -1679,6 +1919,258 @@ class GetSearchToolsSearchToolResult(dict):
         Timestamp when the search tool was last updated.
         """
         return pulumi.get(self, "updated_at")
+
+
+@pulumi.output_type
+class GetSkillAuthorResult(dict):
+    def __init__(__self__, *,
+                 email: _builtins.str,
+                 name: _builtins.str):
+        """
+        :param _builtins.str email: Author email address.
+        :param _builtins.str name: Name of the skill to retrieve.
+        """
+        pulumi.set(__self__, "email", email)
+        pulumi.set(__self__, "name", name)
+
+    @_builtins.property
+    @pulumi.getter
+    def email(self) -> _builtins.str:
+        """
+        Author email address.
+        """
+        return pulumi.get(self, "email")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Name of the skill to retrieve.
+        """
+        return pulumi.get(self, "name")
+
+
+@pulumi.output_type
+class GetSkillsSkillResult(dict):
+    def __init__(__self__, *,
+                 authors: Sequence['outputs.GetSkillsSkillAuthorResult'],
+                 category: _builtins.str,
+                 created_at: _builtins.str,
+                 created_by: _builtins.str,
+                 description: _builtins.str,
+                 domain: _builtins.str,
+                 download_count: _builtins.int,
+                 enabled: _builtins.bool,
+                 homepage: _builtins.str,
+                 installation_preference: _builtins.str,
+                 keywords: Sequence[_builtins.str],
+                 name: _builtins.str,
+                 namespace: _builtins.str,
+                 plugin_id: _builtins.str,
+                 source: Mapping[str, _builtins.str],
+                 updated_at: _builtins.str,
+                 version: _builtins.str):
+        """
+        :param Sequence['GetSkillsSkillAuthorArgs'] authors: Single-element list with `name` and `email` for the skill author.
+        :param _builtins.str category: Category for organizing the skill.
+        :param _builtins.str created_at: Timestamp when the skill was created.
+        :param _builtins.str created_by: User that created the skill.
+        :param _builtins.str description: Description of the skill.
+        :param _builtins.str domain: Domain classification for the skill.
+        :param _builtins.int download_count: Number of recorded downloads for the skill.
+        :param _builtins.bool enabled: Whether the skill is enabled in the marketplace.
+        :param _builtins.str homepage: Homepage or documentation URL for the skill.
+        :param _builtins.str installation_preference: Client installation preference for the skill.
+        :param Sequence[_builtins.str] keywords: List of search keywords for the skill.
+        :param _builtins.str name: Name of the skill.
+        :param _builtins.str namespace: Namespace scoping the skill.
+        :param _builtins.str plugin_id: Server-assigned unique ID of the skill.
+        :param Mapping[str, _builtins.str] source: Map describing the skill source.
+        :param _builtins.str updated_at: Timestamp when the skill was last updated.
+        :param _builtins.str version: Semantic version of the skill.
+        """
+        pulumi.set(__self__, "authors", authors)
+        pulumi.set(__self__, "category", category)
+        pulumi.set(__self__, "created_at", created_at)
+        pulumi.set(__self__, "created_by", created_by)
+        pulumi.set(__self__, "description", description)
+        pulumi.set(__self__, "domain", domain)
+        pulumi.set(__self__, "download_count", download_count)
+        pulumi.set(__self__, "enabled", enabled)
+        pulumi.set(__self__, "homepage", homepage)
+        pulumi.set(__self__, "installation_preference", installation_preference)
+        pulumi.set(__self__, "keywords", keywords)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "namespace", namespace)
+        pulumi.set(__self__, "plugin_id", plugin_id)
+        pulumi.set(__self__, "source", source)
+        pulumi.set(__self__, "updated_at", updated_at)
+        pulumi.set(__self__, "version", version)
+
+    @_builtins.property
+    @pulumi.getter
+    def authors(self) -> Sequence['outputs.GetSkillsSkillAuthorResult']:
+        """
+        Single-element list with `name` and `email` for the skill author.
+        """
+        return pulumi.get(self, "authors")
+
+    @_builtins.property
+    @pulumi.getter
+    def category(self) -> _builtins.str:
+        """
+        Category for organizing the skill.
+        """
+        return pulumi.get(self, "category")
+
+    @_builtins.property
+    @pulumi.getter(name="createdAt")
+    def created_at(self) -> _builtins.str:
+        """
+        Timestamp when the skill was created.
+        """
+        return pulumi.get(self, "created_at")
+
+    @_builtins.property
+    @pulumi.getter(name="createdBy")
+    def created_by(self) -> _builtins.str:
+        """
+        User that created the skill.
+        """
+        return pulumi.get(self, "created_by")
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> _builtins.str:
+        """
+        Description of the skill.
+        """
+        return pulumi.get(self, "description")
+
+    @_builtins.property
+    @pulumi.getter
+    def domain(self) -> _builtins.str:
+        """
+        Domain classification for the skill.
+        """
+        return pulumi.get(self, "domain")
+
+    @_builtins.property
+    @pulumi.getter(name="downloadCount")
+    def download_count(self) -> _builtins.int:
+        """
+        Number of recorded downloads for the skill.
+        """
+        return pulumi.get(self, "download_count")
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> _builtins.bool:
+        """
+        Whether the skill is enabled in the marketplace.
+        """
+        return pulumi.get(self, "enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def homepage(self) -> _builtins.str:
+        """
+        Homepage or documentation URL for the skill.
+        """
+        return pulumi.get(self, "homepage")
+
+    @_builtins.property
+    @pulumi.getter(name="installationPreference")
+    def installation_preference(self) -> _builtins.str:
+        """
+        Client installation preference for the skill.
+        """
+        return pulumi.get(self, "installation_preference")
+
+    @_builtins.property
+    @pulumi.getter
+    def keywords(self) -> Sequence[_builtins.str]:
+        """
+        List of search keywords for the skill.
+        """
+        return pulumi.get(self, "keywords")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Name of the skill.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def namespace(self) -> _builtins.str:
+        """
+        Namespace scoping the skill.
+        """
+        return pulumi.get(self, "namespace")
+
+    @_builtins.property
+    @pulumi.getter(name="pluginId")
+    def plugin_id(self) -> _builtins.str:
+        """
+        Server-assigned unique ID of the skill.
+        """
+        return pulumi.get(self, "plugin_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def source(self) -> Mapping[str, _builtins.str]:
+        """
+        Map describing the skill source.
+        """
+        return pulumi.get(self, "source")
+
+    @_builtins.property
+    @pulumi.getter(name="updatedAt")
+    def updated_at(self) -> _builtins.str:
+        """
+        Timestamp when the skill was last updated.
+        """
+        return pulumi.get(self, "updated_at")
+
+    @_builtins.property
+    @pulumi.getter
+    def version(self) -> _builtins.str:
+        """
+        Semantic version of the skill.
+        """
+        return pulumi.get(self, "version")
+
+
+@pulumi.output_type
+class GetSkillsSkillAuthorResult(dict):
+    def __init__(__self__, *,
+                 email: _builtins.str,
+                 name: _builtins.str):
+        """
+        :param _builtins.str email: Author email address.
+        :param _builtins.str name: Name of the skill.
+        """
+        pulumi.set(__self__, "email", email)
+        pulumi.set(__self__, "name", name)
+
+    @_builtins.property
+    @pulumi.getter
+    def email(self) -> _builtins.str:
+        """
+        Author email address.
+        """
+        return pulumi.get(self, "email")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Name of the skill.
+        """
+        return pulumi.get(self, "name")
 
 
 @pulumi.output_type

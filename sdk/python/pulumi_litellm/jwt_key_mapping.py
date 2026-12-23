@@ -23,15 +23,17 @@ class JwtKeyMappingArgs:
                  jwt_claim_value: pulumi.Input[_builtins.str],
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  is_active: pulumi.Input[Optional[_builtins.bool]] = None,
+                 jwt_issuer: pulumi.Input[Optional[_builtins.str]] = None,
                  key: pulumi.Input[Optional[_builtins.str]] = None,
                  token_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a JwtKeyMapping resource.
 
         :param pulumi.Input[_builtins.str] jwt_claim_name: Name of the JWT claim to match on, for example `client_id`, `azp` or `sub`. Must match `virtual_key_claim_field` in the proxy JWT config
-        :param pulumi.Input[_builtins.str] jwt_claim_value: Value of the claim identifying the JWT client. Unique together with `jwt_claim_name`, so a second mapping for the same pair fails with a 409
+        :param pulumi.Input[_builtins.str] jwt_claim_value: Value of the claim identifying the JWT client. Unique together with `jwt_claim_name` and `jwt_issuer`, so a second mapping for the same combination fails with a 409
         :param pulumi.Input[_builtins.str] description: Description of the mapping
         :param pulumi.Input[_builtins.bool] is_active: Whether the mapping is active. Inactive mappings are ignored during JWT auth. Defaults to `true`
+        :param pulumi.Input[_builtins.str] jwt_issuer: Issuer (`iss`) the mapping is scoped to. Must match an issuer configured in `litellm_jwtauth.issuers` exactly. The proxy does not check this when the mapping is written, so a typo creates a mapping that never matches any token. When unset the mapping is global and matches the claim value in a token from any trusted issuer. Changing or removing it updates the mapping in place, so the claim never goes unmapped during the apply. Needs a proxy that includes [#41281](https://github.com/BerriAI/litellm/pull/41281), since older proxies drop the field and every plan then shows a diff
         :param pulumi.Input[_builtins.str] key: The virtual key this claim value maps to, as plaintext. It has to exist already, otherwise the proxy rejects the mapping with `The provided key does not match an existing virtual key`. Exactly one of `key` or `token_id` is required. `Key` marks its generated `key` write-only, so this cannot reference a `Key` resource -- use `token_id` for that, or supply the plaintext from a variable or a secret manager
         :param pulumi.Input[_builtins.str] token_id: The SHA-256 hash of the virtual key this claim value maps to, which is what the proxy stores. `Key` exposes it as `token_id`, so unlike `key` it can be referenced directly from a `Key` resource. Not a secret, so it is not marked sensitive. Exactly one of `key` or `token_id` is required
         """
@@ -41,6 +43,8 @@ class JwtKeyMappingArgs:
             pulumi.set(__self__, "description", description)
         if is_active is not None:
             pulumi.set(__self__, "is_active", is_active)
+        if jwt_issuer is not None:
+            pulumi.set(__self__, "jwt_issuer", jwt_issuer)
         if key is not None:
             pulumi.set(__self__, "key", key)
         if token_id is not None:
@@ -62,7 +66,7 @@ class JwtKeyMappingArgs:
     @pulumi.getter(name="jwtClaimValue")
     def jwt_claim_value(self) -> pulumi.Input[_builtins.str]:
         """
-        Value of the claim identifying the JWT client. Unique together with `jwt_claim_name`, so a second mapping for the same pair fails with a 409
+        Value of the claim identifying the JWT client. Unique together with `jwt_claim_name` and `jwt_issuer`, so a second mapping for the same combination fails with a 409
         """
         return pulumi.get(self, "jwt_claim_value")
 
@@ -93,6 +97,18 @@ class JwtKeyMappingArgs:
     @is_active.setter
     def is_active(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "is_active", value)
+
+    @_builtins.property
+    @pulumi.getter(name="jwtIssuer")
+    def jwt_issuer(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Issuer (`iss`) the mapping is scoped to. Must match an issuer configured in `litellm_jwtauth.issuers` exactly. The proxy does not check this when the mapping is written, so a typo creates a mapping that never matches any token. When unset the mapping is global and matches the claim value in a token from any trusted issuer. Changing or removing it updates the mapping in place, so the claim never goes unmapped during the apply. Needs a proxy that includes [#41281](https://github.com/BerriAI/litellm/pull/41281), since older proxies drop the field and every plan then shows a diff
+        """
+        return pulumi.get(self, "jwt_issuer")
+
+    @jwt_issuer.setter
+    def jwt_issuer(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "jwt_issuer", value)
 
     @_builtins.property
     @pulumi.getter
@@ -128,6 +144,7 @@ class _JwtKeyMappingState:
                  is_active: pulumi.Input[Optional[_builtins.bool]] = None,
                  jwt_claim_name: pulumi.Input[Optional[_builtins.str]] = None,
                  jwt_claim_value: pulumi.Input[Optional[_builtins.str]] = None,
+                 jwt_issuer: pulumi.Input[Optional[_builtins.str]] = None,
                  key: pulumi.Input[Optional[_builtins.str]] = None,
                  token_id: pulumi.Input[Optional[_builtins.str]] = None,
                  updated_at: pulumi.Input[Optional[_builtins.str]] = None,
@@ -140,7 +157,8 @@ class _JwtKeyMappingState:
         :param pulumi.Input[_builtins.str] description: Description of the mapping
         :param pulumi.Input[_builtins.bool] is_active: Whether the mapping is active. Inactive mappings are ignored during JWT auth. Defaults to `true`
         :param pulumi.Input[_builtins.str] jwt_claim_name: Name of the JWT claim to match on, for example `client_id`, `azp` or `sub`. Must match `virtual_key_claim_field` in the proxy JWT config
-        :param pulumi.Input[_builtins.str] jwt_claim_value: Value of the claim identifying the JWT client. Unique together with `jwt_claim_name`, so a second mapping for the same pair fails with a 409
+        :param pulumi.Input[_builtins.str] jwt_claim_value: Value of the claim identifying the JWT client. Unique together with `jwt_claim_name` and `jwt_issuer`, so a second mapping for the same combination fails with a 409
+        :param pulumi.Input[_builtins.str] jwt_issuer: Issuer (`iss`) the mapping is scoped to. Must match an issuer configured in `litellm_jwtauth.issuers` exactly. The proxy does not check this when the mapping is written, so a typo creates a mapping that never matches any token. When unset the mapping is global and matches the claim value in a token from any trusted issuer. Changing or removing it updates the mapping in place, so the claim never goes unmapped during the apply. Needs a proxy that includes [#41281](https://github.com/BerriAI/litellm/pull/41281), since older proxies drop the field and every plan then shows a diff
         :param pulumi.Input[_builtins.str] key: The virtual key this claim value maps to, as plaintext. It has to exist already, otherwise the proxy rejects the mapping with `The provided key does not match an existing virtual key`. Exactly one of `key` or `token_id` is required. `Key` marks its generated `key` write-only, so this cannot reference a `Key` resource -- use `token_id` for that, or supply the plaintext from a variable or a secret manager
         :param pulumi.Input[_builtins.str] token_id: The SHA-256 hash of the virtual key this claim value maps to, which is what the proxy stores. `Key` exposes it as `token_id`, so unlike `key` it can be referenced directly from a `Key` resource. Not a secret, so it is not marked sensitive. Exactly one of `key` or `token_id` is required
         :param pulumi.Input[_builtins.str] updated_at: Timestamp when the mapping was last updated
@@ -158,6 +176,8 @@ class _JwtKeyMappingState:
             pulumi.set(__self__, "jwt_claim_name", jwt_claim_name)
         if jwt_claim_value is not None:
             pulumi.set(__self__, "jwt_claim_value", jwt_claim_value)
+        if jwt_issuer is not None:
+            pulumi.set(__self__, "jwt_issuer", jwt_issuer)
         if key is not None:
             pulumi.set(__self__, "key", key)
         if token_id is not None:
@@ -231,13 +251,25 @@ class _JwtKeyMappingState:
     @pulumi.getter(name="jwtClaimValue")
     def jwt_claim_value(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Value of the claim identifying the JWT client. Unique together with `jwt_claim_name`, so a second mapping for the same pair fails with a 409
+        Value of the claim identifying the JWT client. Unique together with `jwt_claim_name` and `jwt_issuer`, so a second mapping for the same combination fails with a 409
         """
         return pulumi.get(self, "jwt_claim_value")
 
     @jwt_claim_value.setter
     def jwt_claim_value(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "jwt_claim_value", value)
+
+    @_builtins.property
+    @pulumi.getter(name="jwtIssuer")
+    def jwt_issuer(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Issuer (`iss`) the mapping is scoped to. Must match an issuer configured in `litellm_jwtauth.issuers` exactly. The proxy does not check this when the mapping is written, so a typo creates a mapping that never matches any token. When unset the mapping is global and matches the claim value in a token from any trusted issuer. Changing or removing it updates the mapping in place, so the claim never goes unmapped during the apply. Needs a proxy that includes [#41281](https://github.com/BerriAI/litellm/pull/41281), since older proxies drop the field and every plan then shows a diff
+        """
+        return pulumi.get(self, "jwt_issuer")
+
+    @jwt_issuer.setter
+    def jwt_issuer(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "jwt_issuer", value)
 
     @_builtins.property
     @pulumi.getter
@@ -298,6 +330,7 @@ class JwtKeyMapping(pulumi.CustomResource):
                  is_active: pulumi.Input[Optional[_builtins.bool]] = None,
                  jwt_claim_name: pulumi.Input[Optional[_builtins.str]] = None,
                  jwt_claim_value: pulumi.Input[Optional[_builtins.str]] = None,
+                 jwt_issuer: pulumi.Input[Optional[_builtins.str]] = None,
                  key: pulumi.Input[Optional[_builtins.str]] = None,
                  token_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
@@ -315,6 +348,8 @@ class JwtKeyMapping(pulumi.CustomResource):
         The mapped virtual key has to exist already and its value has to be known to Terraform, so it comes from a variable or a secret manager rather than from a `Key` resource. `Key` deliberately made its generated `key` write-only, to avoid storing raw API keys in state, so referencing it here does not merely read back null: Terraform's write-only enforcement turns `key = litellm_key.foo.key` into a static `Missing required argument` error at `pulumi preview`, before any API call, in every apply ordering, including a first apply where both resources are created together:
 
         Per-client limits live on the virtual key, so one mapping per client is how each JWT client gets its own budget and quota:
+
+        When the proxy trusts several issuers through `litellm_jwtauth.issuers`, scope each mapping to the issuer that minted the token. A Kubernetes ServiceAccount `sub` names the namespace and account but not the cluster, so without `jwt_issuer` a token for the same ServiceAccount from any other trusted cluster resolves to the same virtual key:
 
         Several clients at once, with the key values coming from a map of secrets:
 
@@ -339,7 +374,8 @@ class JwtKeyMapping(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] description: Description of the mapping
         :param pulumi.Input[_builtins.bool] is_active: Whether the mapping is active. Inactive mappings are ignored during JWT auth. Defaults to `true`
         :param pulumi.Input[_builtins.str] jwt_claim_name: Name of the JWT claim to match on, for example `client_id`, `azp` or `sub`. Must match `virtual_key_claim_field` in the proxy JWT config
-        :param pulumi.Input[_builtins.str] jwt_claim_value: Value of the claim identifying the JWT client. Unique together with `jwt_claim_name`, so a second mapping for the same pair fails with a 409
+        :param pulumi.Input[_builtins.str] jwt_claim_value: Value of the claim identifying the JWT client. Unique together with `jwt_claim_name` and `jwt_issuer`, so a second mapping for the same combination fails with a 409
+        :param pulumi.Input[_builtins.str] jwt_issuer: Issuer (`iss`) the mapping is scoped to. Must match an issuer configured in `litellm_jwtauth.issuers` exactly. The proxy does not check this when the mapping is written, so a typo creates a mapping that never matches any token. When unset the mapping is global and matches the claim value in a token from any trusted issuer. Changing or removing it updates the mapping in place, so the claim never goes unmapped during the apply. Needs a proxy that includes [#41281](https://github.com/BerriAI/litellm/pull/41281), since older proxies drop the field and every plan then shows a diff
         :param pulumi.Input[_builtins.str] key: The virtual key this claim value maps to, as plaintext. It has to exist already, otherwise the proxy rejects the mapping with `The provided key does not match an existing virtual key`. Exactly one of `key` or `token_id` is required. `Key` marks its generated `key` write-only, so this cannot reference a `Key` resource -- use `token_id` for that, or supply the plaintext from a variable or a secret manager
         :param pulumi.Input[_builtins.str] token_id: The SHA-256 hash of the virtual key this claim value maps to, which is what the proxy stores. `Key` exposes it as `token_id`, so unlike `key` it can be referenced directly from a `Key` resource. Not a secret, so it is not marked sensitive. Exactly one of `key` or `token_id` is required
         """
@@ -363,6 +399,8 @@ class JwtKeyMapping(pulumi.CustomResource):
         The mapped virtual key has to exist already and its value has to be known to Terraform, so it comes from a variable or a secret manager rather than from a `Key` resource. `Key` deliberately made its generated `key` write-only, to avoid storing raw API keys in state, so referencing it here does not merely read back null: Terraform's write-only enforcement turns `key = litellm_key.foo.key` into a static `Missing required argument` error at `pulumi preview`, before any API call, in every apply ordering, including a first apply where both resources are created together:
 
         Per-client limits live on the virtual key, so one mapping per client is how each JWT client gets its own budget and quota:
+
+        When the proxy trusts several issuers through `litellm_jwtauth.issuers`, scope each mapping to the issuer that minted the token. A Kubernetes ServiceAccount `sub` names the namespace and account but not the cluster, so without `jwt_issuer` a token for the same ServiceAccount from any other trusted cluster resolves to the same virtual key:
 
         Several clients at once, with the key values coming from a map of secrets:
 
@@ -401,6 +439,7 @@ class JwtKeyMapping(pulumi.CustomResource):
                  is_active: pulumi.Input[Optional[_builtins.bool]] = None,
                  jwt_claim_name: pulumi.Input[Optional[_builtins.str]] = None,
                  jwt_claim_value: pulumi.Input[Optional[_builtins.str]] = None,
+                 jwt_issuer: pulumi.Input[Optional[_builtins.str]] = None,
                  key: pulumi.Input[Optional[_builtins.str]] = None,
                  token_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
@@ -420,6 +459,7 @@ class JwtKeyMapping(pulumi.CustomResource):
             if jwt_claim_value is None and not opts.urn:
                 raise TypeError("Missing required property 'jwt_claim_value'")
             __props__.__dict__["jwt_claim_value"] = jwt_claim_value
+            __props__.__dict__["jwt_issuer"] = jwt_issuer
             __props__.__dict__["key"] = None if key is None else pulumi.Output.secret(key)
             __props__.__dict__["token_id"] = token_id
             __props__.__dict__["created_at"] = None
@@ -444,6 +484,7 @@ class JwtKeyMapping(pulumi.CustomResource):
             is_active: pulumi.Input[Optional[_builtins.bool]] = None,
             jwt_claim_name: pulumi.Input[Optional[_builtins.str]] = None,
             jwt_claim_value: pulumi.Input[Optional[_builtins.str]] = None,
+            jwt_issuer: pulumi.Input[Optional[_builtins.str]] = None,
             key: pulumi.Input[Optional[_builtins.str]] = None,
             token_id: pulumi.Input[Optional[_builtins.str]] = None,
             updated_at: pulumi.Input[Optional[_builtins.str]] = None,
@@ -460,7 +501,8 @@ class JwtKeyMapping(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] description: Description of the mapping
         :param pulumi.Input[_builtins.bool] is_active: Whether the mapping is active. Inactive mappings are ignored during JWT auth. Defaults to `true`
         :param pulumi.Input[_builtins.str] jwt_claim_name: Name of the JWT claim to match on, for example `client_id`, `azp` or `sub`. Must match `virtual_key_claim_field` in the proxy JWT config
-        :param pulumi.Input[_builtins.str] jwt_claim_value: Value of the claim identifying the JWT client. Unique together with `jwt_claim_name`, so a second mapping for the same pair fails with a 409
+        :param pulumi.Input[_builtins.str] jwt_claim_value: Value of the claim identifying the JWT client. Unique together with `jwt_claim_name` and `jwt_issuer`, so a second mapping for the same combination fails with a 409
+        :param pulumi.Input[_builtins.str] jwt_issuer: Issuer (`iss`) the mapping is scoped to. Must match an issuer configured in `litellm_jwtauth.issuers` exactly. The proxy does not check this when the mapping is written, so a typo creates a mapping that never matches any token. When unset the mapping is global and matches the claim value in a token from any trusted issuer. Changing or removing it updates the mapping in place, so the claim never goes unmapped during the apply. Needs a proxy that includes [#41281](https://github.com/BerriAI/litellm/pull/41281), since older proxies drop the field and every plan then shows a diff
         :param pulumi.Input[_builtins.str] key: The virtual key this claim value maps to, as plaintext. It has to exist already, otherwise the proxy rejects the mapping with `The provided key does not match an existing virtual key`. Exactly one of `key` or `token_id` is required. `Key` marks its generated `key` write-only, so this cannot reference a `Key` resource -- use `token_id` for that, or supply the plaintext from a variable or a secret manager
         :param pulumi.Input[_builtins.str] token_id: The SHA-256 hash of the virtual key this claim value maps to, which is what the proxy stores. `Key` exposes it as `token_id`, so unlike `key` it can be referenced directly from a `Key` resource. Not a secret, so it is not marked sensitive. Exactly one of `key` or `token_id` is required
         :param pulumi.Input[_builtins.str] updated_at: Timestamp when the mapping was last updated
@@ -476,6 +518,7 @@ class JwtKeyMapping(pulumi.CustomResource):
         __props__.__dict__["is_active"] = is_active
         __props__.__dict__["jwt_claim_name"] = jwt_claim_name
         __props__.__dict__["jwt_claim_value"] = jwt_claim_value
+        __props__.__dict__["jwt_issuer"] = jwt_issuer
         __props__.__dict__["key"] = key
         __props__.__dict__["token_id"] = token_id
         __props__.__dict__["updated_at"] = updated_at
@@ -491,6 +534,7 @@ class JwtKeyMapping(pulumi.CustomResource):
             is_active: pulumi.Input[Optional[_builtins.bool]] = None,
             jwt_claim_name: pulumi.Input[Optional[_builtins.str]] = None,
             jwt_claim_value: pulumi.Input[Optional[_builtins.str]] = None,
+            jwt_issuer: pulumi.Input[Optional[_builtins.str]] = None,
             key: pulumi.Input[Optional[_builtins.str]] = None,
             token_id: pulumi.Input[Optional[_builtins.str]] = None,
             updated_at: pulumi.Input[Optional[_builtins.str]] = None,
@@ -502,6 +546,7 @@ class JwtKeyMapping(pulumi.CustomResource):
         __props__["isActive"] = is_active
         __props__["jwtClaimName"] = jwt_claim_name
         __props__["jwtClaimValue"] = jwt_claim_value
+        __props__["jwtIssuer"] = jwt_issuer
         __props__["key"] = key
         __props__["tokenId"] = token_id
         __props__["updatedAt"] = updated_at
@@ -552,9 +597,17 @@ class JwtKeyMapping(pulumi.CustomResource):
     @pulumi.getter(name="jwtClaimValue")
     def jwt_claim_value(self) -> pulumi.Output[_builtins.str]:
         """
-        Value of the claim identifying the JWT client. Unique together with `jwt_claim_name`, so a second mapping for the same pair fails with a 409
+        Value of the claim identifying the JWT client. Unique together with `jwt_claim_name` and `jwt_issuer`, so a second mapping for the same combination fails with a 409
         """
         return pulumi.get(self, "jwt_claim_value")
+
+    @_builtins.property
+    @pulumi.getter(name="jwtIssuer")
+    def jwt_issuer(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        Issuer (`iss`) the mapping is scoped to. Must match an issuer configured in `litellm_jwtauth.issuers` exactly. The proxy does not check this when the mapping is written, so a typo creates a mapping that never matches any token. When unset the mapping is global and matches the claim value in a token from any trusted issuer. Changing or removing it updates the mapping in place, so the claim never goes unmapped during the apply. Needs a proxy that includes [#41281](https://github.com/BerriAI/litellm/pull/41281), since older proxies drop the field and every plan then shows a diff
+        """
+        return pulumi.get(self, "jwt_issuer")
 
     @_builtins.property
     @pulumi.getter
