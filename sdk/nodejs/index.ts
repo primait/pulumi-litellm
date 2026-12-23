@@ -25,6 +25,11 @@ export type Credential = import("./credential").Credential;
 export const Credential: typeof import("./credential").Credential = null as any;
 utilities.lazyLoad(exports, ["Credential"], () => require("./credential"));
 
+export { CustomerArgs, CustomerState } from "./customer";
+export type Customer = import("./customer").Customer;
+export const Customer: typeof import("./customer").Customer = null as any;
+utilities.lazyLoad(exports, ["Customer"], () => require("./customer"));
+
 export { FallbackArgs, FallbackState } from "./fallback";
 export type Fallback = import("./fallback").Fallback;
 export const Fallback: typeof import("./fallback").Fallback = null as any;
@@ -64,6 +69,16 @@ export { GetCredentialArgs, GetCredentialResult, GetCredentialOutputArgs } from 
 export const getCredential: typeof import("./getCredential").getCredential = null as any;
 export const getCredentialOutput: typeof import("./getCredential").getCredentialOutput = null as any;
 utilities.lazyLoad(exports, ["getCredential","getCredentialOutput"], () => require("./getCredential"));
+
+export { GetCustomerArgs, GetCustomerResult, GetCustomerOutputArgs } from "./getCustomer";
+export const getCustomer: typeof import("./getCustomer").getCustomer = null as any;
+export const getCustomerOutput: typeof import("./getCustomer").getCustomerOutput = null as any;
+utilities.lazyLoad(exports, ["getCustomer","getCustomerOutput"], () => require("./getCustomer"));
+
+export { GetCustomersArgs, GetCustomersResult, GetCustomersOutputArgs } from "./getCustomers";
+export const getCustomers: typeof import("./getCustomers").getCustomers = null as any;
+export const getCustomersOutput: typeof import("./getCustomers").getCustomersOutput = null as any;
+utilities.lazyLoad(exports, ["getCustomers","getCustomersOutput"], () => require("./getCustomers"));
 
 export { GetFallbackArgs, GetFallbackResult, GetFallbackOutputArgs } from "./getFallback";
 export const getFallback: typeof import("./getFallback").getFallback = null as any;
@@ -149,6 +164,16 @@ export { GetSearchToolsResult } from "./getSearchTools";
 export const getSearchTools: typeof import("./getSearchTools").getSearchTools = null as any;
 export const getSearchToolsOutput: typeof import("./getSearchTools").getSearchToolsOutput = null as any;
 utilities.lazyLoad(exports, ["getSearchTools","getSearchToolsOutput"], () => require("./getSearchTools"));
+
+export { GetSkillArgs, GetSkillResult, GetSkillOutputArgs } from "./getSkill";
+export const getSkill: typeof import("./getSkill").getSkill = null as any;
+export const getSkillOutput: typeof import("./getSkill").getSkillOutput = null as any;
+utilities.lazyLoad(exports, ["getSkill","getSkillOutput"], () => require("./getSkill"));
+
+export { GetSkillsArgs, GetSkillsResult, GetSkillsOutputArgs } from "./getSkills";
+export const getSkills: typeof import("./getSkills").getSkills = null as any;
+export const getSkillsOutput: typeof import("./getSkills").getSkillsOutput = null as any;
+utilities.lazyLoad(exports, ["getSkills","getSkillsOutput"], () => require("./getSkills"));
 
 export { GetTagArgs, GetTagResult, GetTagOutputArgs } from "./getTag";
 export const getTag: typeof import("./getTag").getTag = null as any;
@@ -258,6 +283,11 @@ export type SearchTool = import("./searchTool").SearchTool;
 export const SearchTool: typeof import("./searchTool").SearchTool = null as any;
 utilities.lazyLoad(exports, ["SearchTool"], () => require("./searchTool"));
 
+export { SkillArgs, SkillState } from "./skill";
+export type Skill = import("./skill").Skill;
+export const Skill: typeof import("./skill").Skill = null as any;
+utilities.lazyLoad(exports, ["Skill"], () => require("./skill"));
+
 export { TagArgs, TagState } from "./tag";
 export type Tag = import("./tag").Tag;
 export const Tag: typeof import("./tag").Tag = null as any;
@@ -320,6 +350,8 @@ const _module = {
                 return new Budget(name, <any>undefined, { urn })
             case "litellm:index/credential:Credential":
                 return new Credential(name, <any>undefined, { urn })
+            case "litellm:index/customer:Customer":
+                return new Customer(name, <any>undefined, { urn })
             case "litellm:index/fallback:Fallback":
                 return new Fallback(name, <any>undefined, { urn })
             case "litellm:index/guardrail:Guardrail":
@@ -346,6 +378,8 @@ const _module = {
                 return new Prompt(name, <any>undefined, { urn })
             case "litellm:index/searchTool:SearchTool":
                 return new SearchTool(name, <any>undefined, { urn })
+            case "litellm:index/skill:Skill":
+                return new Skill(name, <any>undefined, { urn })
             case "litellm:index/tag:Tag":
                 return new Tag(name, <any>undefined, { urn })
             case "litellm:index/team:Team":
@@ -371,6 +405,7 @@ pulumi.runtime.registerResourceModule("litellm", "index/accessGroup", _module)
 pulumi.runtime.registerResourceModule("litellm", "index/agent", _module)
 pulumi.runtime.registerResourceModule("litellm", "index/budget", _module)
 pulumi.runtime.registerResourceModule("litellm", "index/credential", _module)
+pulumi.runtime.registerResourceModule("litellm", "index/customer", _module)
 pulumi.runtime.registerResourceModule("litellm", "index/fallback", _module)
 pulumi.runtime.registerResourceModule("litellm", "index/guardrail", _module)
 pulumi.runtime.registerResourceModule("litellm", "index/jwtKeyMapping", _module)
@@ -384,6 +419,7 @@ pulumi.runtime.registerResourceModule("litellm", "index/organizationMemberAdd", 
 pulumi.runtime.registerResourceModule("litellm", "index/project", _module)
 pulumi.runtime.registerResourceModule("litellm", "index/prompt", _module)
 pulumi.runtime.registerResourceModule("litellm", "index/searchTool", _module)
+pulumi.runtime.registerResourceModule("litellm", "index/skill", _module)
 pulumi.runtime.registerResourceModule("litellm", "index/tag", _module)
 pulumi.runtime.registerResourceModule("litellm", "index/team", _module)
 pulumi.runtime.registerResourceModule("litellm", "index/teamBlock", _module)

@@ -29,6 +29,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &Budget{}
 	case "litellm:index/credential:Credential":
 		r = &Credential{}
+	case "litellm:index/customer:Customer":
+		r = &Customer{}
 	case "litellm:index/fallback:Fallback":
 		r = &Fallback{}
 	case "litellm:index/guardrail:Guardrail":
@@ -55,6 +57,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &Prompt{}
 	case "litellm:index/searchTool:SearchTool":
 		r = &SearchTool{}
+	case "litellm:index/skill:Skill":
+		r = &Skill{}
 	case "litellm:index/tag:Tag":
 		r = &Tag{}
 	case "litellm:index/team:Team":
@@ -124,6 +128,11 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"litellm",
+		"index/customer",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"litellm",
 		"index/fallback",
 		&module{version},
 	)
@@ -185,6 +194,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"litellm",
 		"index/searchTool",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"litellm",
+		"index/skill",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

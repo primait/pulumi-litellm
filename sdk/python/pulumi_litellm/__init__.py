@@ -10,6 +10,7 @@ from .access_group import *
 from .agent import *
 from .budget import *
 from .credential import *
+from .customer import *
 from .fallback import *
 from .get_access_group import *
 from .get_access_groups import *
@@ -18,6 +19,8 @@ from .get_agents import *
 from .get_budget import *
 from .get_budgets import *
 from .get_credential import *
+from .get_customer import *
+from .get_customers import *
 from .get_fallback import *
 from .get_guardrail import *
 from .get_guardrails import *
@@ -35,6 +38,8 @@ from .get_prompt import *
 from .get_prompts import *
 from .get_search_tool import *
 from .get_search_tools import *
+from .get_skill import *
+from .get_skills import *
 from .get_tag import *
 from .get_tags import *
 from .get_team import *
@@ -57,6 +62,7 @@ from .project import *
 from .prompt import *
 from .provider import *
 from .search_tool import *
+from .skill import *
 from .tag import *
 from .team import *
 from .team_block import *
@@ -108,6 +114,14 @@ _utilities.register(
   "fqn": "pulumi_litellm",
   "classes": {
    "litellm:index/credential:Credential": "Credential"
+  }
+ },
+ {
+  "pkg": "litellm",
+  "mod": "index/customer",
+  "fqn": "pulumi_litellm",
+  "classes": {
+   "litellm:index/customer:Customer": "Customer"
   }
  },
  {
@@ -212,6 +226,14 @@ _utilities.register(
   "fqn": "pulumi_litellm",
   "classes": {
    "litellm:index/searchTool:SearchTool": "SearchTool"
+  }
+ },
+ {
+  "pkg": "litellm",
+  "mod": "index/skill",
+  "fqn": "pulumi_litellm",
+  "classes": {
+   "litellm:index/skill:Skill": "Skill"
   }
  },
  {

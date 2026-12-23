@@ -106,6 +106,81 @@ export interface GetBudgetsBudget {
     tpmLimit: number;
 }
 
+export interface GetCustomersCustomer {
+    /**
+     * Human-friendly alias for the customer
+     */
+    alias: string;
+    /**
+     * Allowed model region for this customer
+     */
+    allowedModelRegion: string;
+    /**
+     * Whether requests are blocked for this customer
+     */
+    blocked: boolean;
+    /**
+     * Budget reset period from the attached budget
+     */
+    budgetDuration: string;
+    /**
+     * ID of the budget attached to this customer
+     */
+    budgetId: string;
+    /**
+     * Datetime when the customer's budget resets
+     */
+    budgetResetAt: string;
+    /**
+     * Default model for this customer
+     */
+    defaultModel: string;
+    /**
+     * Maximum budget in USD from the attached budget
+     */
+    maxBudget: number;
+    /**
+     * Maximum concurrent requests from the attached budget
+     */
+    maxParallelRequests: number;
+    /**
+     * List of models this customer is allowed to call
+     */
+    models: string[];
+    /**
+     * JSON object string of customer-specific object permissions
+     */
+    objectPermission: string;
+    /**
+     * Server-assigned identifier for the customer's object permissions
+     */
+    objectPermissionId: string;
+    /**
+     * Maximum requests per minute from the attached budget
+     */
+    rpmLimit: number;
+    /**
+     * Soft budget in USD from the attached budget
+     */
+    softBudget: number;
+    /**
+     * Current spend in USD for this customer
+     */
+    spend: number;
+    /**
+     * Maximum tokens per day from the attached budget
+     */
+    tpdLimit: number;
+    /**
+     * Maximum tokens per minute from the attached budget
+     */
+    tpmLimit: number;
+    /**
+     * Unique identifier for the customer (end-user)
+     */
+    userId: string;
+}
+
 export interface GetGuardrailsGuardrail {
     /**
      * Timestamp when the guardrail was created.
@@ -454,6 +529,99 @@ export interface GetSearchToolsSearchTool {
     updatedAt: string;
 }
 
+export interface GetSkillAuthor {
+    /**
+     * Author email address.
+     */
+    email: string;
+    /**
+     * Name of the skill to retrieve.
+     */
+    name: string;
+}
+
+export interface GetSkillsSkill {
+    /**
+     * Single-element list with `name` and `email` for the skill author.
+     */
+    authors: outputs.GetSkillsSkillAuthor[];
+    /**
+     * Category for organizing the skill.
+     */
+    category: string;
+    /**
+     * Timestamp when the skill was created.
+     */
+    createdAt: string;
+    /**
+     * User that created the skill.
+     */
+    createdBy: string;
+    /**
+     * Description of the skill.
+     */
+    description: string;
+    /**
+     * Domain classification for the skill.
+     */
+    domain: string;
+    /**
+     * Number of recorded downloads for the skill.
+     */
+    downloadCount: number;
+    /**
+     * Whether the skill is enabled in the marketplace.
+     */
+    enabled: boolean;
+    /**
+     * Homepage or documentation URL for the skill.
+     */
+    homepage: string;
+    /**
+     * Client installation preference for the skill.
+     */
+    installationPreference: string;
+    /**
+     * List of search keywords for the skill.
+     */
+    keywords: string[];
+    /**
+     * Name of the skill.
+     */
+    name: string;
+    /**
+     * Namespace scoping the skill.
+     */
+    namespace: string;
+    /**
+     * Server-assigned unique ID of the skill.
+     */
+    pluginId: string;
+    /**
+     * Map describing the skill source.
+     */
+    source: {[key: string]: string};
+    /**
+     * Timestamp when the skill was last updated.
+     */
+    updatedAt: string;
+    /**
+     * Semantic version of the skill.
+     */
+    version: string;
+}
+
+export interface GetSkillsSkillAuthor {
+    /**
+     * Author email address.
+     */
+    email: string;
+    /**
+     * Name of the skill.
+     */
+    name: string;
+}
+
 export interface GetTagsTag {
     /**
      * Duration for budget reset
@@ -674,6 +842,17 @@ export interface OrganizationMemberAddMember {
     role: string;
     userEmail?: string;
     userId?: string;
+}
+
+export interface SkillAuthor {
+    /**
+     * Author email address.
+     */
+    email?: string;
+    /**
+     * Unique kebab-case name of the skill (`^[a-z0-9-]+$`). Also used as the resource ID.
+     */
+    name: string;
 }
 
 export interface TeamBudgetLimit {

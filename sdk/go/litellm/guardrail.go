@@ -18,84 +18,17 @@ import (
 //
 // ## Example Usage
 //
-// ```go
-// package main
-//
-// import (
-//
-//	"encoding/json"
-//
-//	"github.com/primait/pulumi-litellm/sdk/go/litellm"
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			tmpJSON0, err := json.Marshal(map[string]string{
-//				"guardrailIdentifier": "ff6ujrregl1q",
-//				"guardrailVersion":    "DRAFT",
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			json0 := string(tmpJSON0)
-//			_, err = litellm.NewGuardrail(ctx, "bedrock_guard", &litellm.GuardrailArgs{
-//				GuardrailName: pulumi.String("my-bedrock-guard"),
-//				Guardrail:     pulumi.String("bedrock"),
-//				Mode:          pulumi.String("pre_call"),
-//				DefaultOn:     pulumi.Bool(true),
-//				LitellmParams: pulumi.String(json0),
-//				GuardrailInfo: pulumi.StringMap{
-//					"description": pulumi.String("Bedrock content moderation guardrail"),
-//				},
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
-//
 // ### Multiple Modes
 //
-// ```go
-// package main
+// ## Mounted Python guardrails
 //
-// import (
+// Mount your Python file beside the proxy's local config.yaml on every worker. Declare the class once in config.yaml and restart the proxy. For a file named order_mask.py containing a CustomGuardrail subclass named OrderMask, use:
 //
-//	"encoding/json"
+// Terraform can then create instances with their own settings:
 //
-//	"github.com/primait/pulumi-litellm/sdk/go/litellm"
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+// The declaration only registers the class name. The proxy loads the file when it creates or restores the rule from the database. The constructor receives the settings in `litellmParams`.
 //
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			tmpJSON0, err := json.Marshal([]string{
-//				"pre_call",
-//				"post_call",
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			json0 := string(tmpJSON0)
-//			_, err = litellm.NewGuardrail(ctx, "pii_guard", &litellm.GuardrailArgs{
-//				GuardrailName: pulumi.String("presidio-pii"),
-//				Guardrail:     pulumi.String("presidio"),
-//				Mode:          pulumi.String(json0),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
+// Rules saved before their class was registered stay inactive after a restart, including rules with `defaultOn` enabled. To activate one, change its Terraform configuration and apply, or explicitly replace the resource with `pulumi up -replace=litellm_guardrail.order_mask`. An apply with no changes sends no update. After a successful create or update, other workers can restore the rule from the database.
 //
 // ## Import
 //
