@@ -86,6 +86,9 @@
             "litellm_mcp_server": {
                 "current": "litellm:index/mcpServer:McpServer",
                 "fields": {
+                    "allowed_tools": {
+                        "maxItemsOne": false
+                    },
                     "args": {
                         "maxItemsOne": false
                     },
@@ -174,6 +177,9 @@
                     "budget_limits": {
                         "maxItemsOne": false
                     },
+                    "clear_fields": {
+                        "maxItemsOne": false
+                    },
                     "guardrails": {
                         "maxItemsOne": false
                     },
@@ -185,6 +191,16 @@
                     },
                     "prompts": {
                         "maxItemsOne": false
+                    },
+                    "router_settings_fallbacks": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "fallback_models": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
                     },
                     "soft_budget_alerting_emails": {
                         "maxItemsOne": false
@@ -582,6 +598,16 @@
                 "fields": {
                     "models": {
                         "maxItemsOne": false
+                    },
+                    "router_settings_fallbacks": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "fallback_models": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
                     },
                     "soft_budget_alerting_emails": {
                         "maxItemsOne": false
