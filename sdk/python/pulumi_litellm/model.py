@@ -31,6 +31,8 @@ class ModelArgs:
                  aws_secret_access_key_wo: pulumi.Input[Optional[_builtins.str]] = None,
                  aws_secret_access_key_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  aws_session_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 cache_creation_input_cost_per_million_tokens: pulumi.Input[Optional[_builtins.float]] = None,
+                 cache_read_input_cost_per_million_tokens: pulumi.Input[Optional[_builtins.float]] = None,
                  display_name: pulumi.Input[Optional[_builtins.str]] = None,
                  input_cost_per_million_tokens: pulumi.Input[Optional[_builtins.float]] = None,
                  input_cost_per_pixel: pulumi.Input[Optional[_builtins.float]] = None,
@@ -106,8 +108,10 @@ class ModelArgs:
         :param pulumi.Input[_builtins.str] aws_secret_access_key_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Write-only alternative to aws_secret_access_key: sent to the proxy on every apply and never written to plan or state. Requires Terraform 1.11 or later. Bump aws_secret_access_key_wo_version to push a new value.
         :param pulumi.Input[_builtins.int] aws_secret_access_key_wo_version: Version of aws_secret_access_key_wo. Change it whenever aws_secret_access_key_wo changes to trigger an update.
+        :param pulumi.Input[_builtins.float] cache_creation_input_cost_per_million_tokens: float. Cost per million cache-creation input tokens. The provider converts this to a per-token cost (`cache_creation_input_token_cost`) sent to the API and reads it back for drift detection. Supports explicit `0`.
+        :param pulumi.Input[_builtins.float] cache_read_input_cost_per_million_tokens: float. Cost per million cache-read input tokens. The provider converts this to a per-token cost (`cache_read_input_token_cost`) sent to the API and reads it back for drift detection. Supports explicit `0`.
         :param pulumi.Input[_builtins.str] display_name: string. Human-readable name stored in `model_info.display_name` and returned as `display_name` by `/v1/models`, so clients such as Claude Code and Claude Desktop show it in their model picker instead of `model_name`. When unset, clients fall back to `model_name`.
-        :param pulumi.Input[_builtins.float] input_cost_per_million_tokens: float. Cost per million input tokens. The provider converts this to a per-token cost sent to the API.
+        :param pulumi.Input[_builtins.float] input_cost_per_million_tokens: float. Cost per million input tokens. The provider converts this to a per-token cost (`input_cost_per_token`) sent to the API and reads it back for drift detection. Supports explicit `0`.
         :param pulumi.Input[_builtins.float] input_cost_per_pixel: float. Cost applied per input pixel for models that charge by image size.
         :param pulumi.Input[_builtins.float] input_cost_per_second: float. Cost applied per input second for audio/transcription models.
         :param pulumi.Input[_builtins.str] litellm_credential_name: string. Name of a LiteLLM credential to use for this model.
@@ -118,7 +122,7 @@ class ModelArgs:
         :param pulumi.Input[_builtins.str] model_api_key_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                string (Sensitive). Same as `model_api_key`, but sent to the proxy on every apply and never written to plan or state. Requires Terraform 1.11 or later and `model_api_key_wo_version`.
         :param pulumi.Input[_builtins.int] model_api_key_wo_version: integer. Bump it whenever `model_api_key_wo` changes to trigger an update, since write-only values produce no diff on their own.
-        :param pulumi.Input[_builtins.float] output_cost_per_million_tokens: float. Cost per million output tokens. The provider converts this to a per-token cost sent to the API.
+        :param pulumi.Input[_builtins.float] output_cost_per_million_tokens: float. Cost per million output tokens. The provider converts this to a per-token cost (`output_cost_per_token`) sent to the API and reads it back for drift detection. Supports explicit `0`.
         :param pulumi.Input[_builtins.float] output_cost_per_pixel: float. Cost applied per output pixel for image-generation models.
         :param pulumi.Input[_builtins.float] output_cost_per_second: float. Cost applied per output second for audio/transcription models.
         :param pulumi.Input[_builtins.str] pricing_base_model: string. A pricing key fed to `model_info.base_model` **independently of routing**. When set, `litellm_params.model` still routes via `base_model`, but LiteLLM looks up cost against this key. Useful when the routing/deployment name differs from the cost-map key — e.g. an Azure deployment routed as `azure/gpt-4.1` whose real tier is Data Zone: set `pricing_base_model = "us/gpt-4.1-2025-04-14"` so it is billed at the Data Zone rate. When unset, `base_model` drives pricing as before.
@@ -157,6 +161,10 @@ class ModelArgs:
             pulumi.set(__self__, "aws_secret_access_key_wo_version", aws_secret_access_key_wo_version)
         if aws_session_name is not None:
             pulumi.set(__self__, "aws_session_name", aws_session_name)
+        if cache_creation_input_cost_per_million_tokens is not None:
+            pulumi.set(__self__, "cache_creation_input_cost_per_million_tokens", cache_creation_input_cost_per_million_tokens)
+        if cache_read_input_cost_per_million_tokens is not None:
+            pulumi.set(__self__, "cache_read_input_cost_per_million_tokens", cache_read_input_cost_per_million_tokens)
         if display_name is not None:
             pulumi.set(__self__, "display_name", display_name)
         if input_cost_per_million_tokens is not None:
@@ -380,6 +388,30 @@ class ModelArgs:
         pulumi.set(self, "aws_session_name", value)
 
     @_builtins.property
+    @pulumi.getter(name="cacheCreationInputCostPerMillionTokens")
+    def cache_creation_input_cost_per_million_tokens(self) -> pulumi.Input[Optional[_builtins.float]]:
+        """
+        float. Cost per million cache-creation input tokens. The provider converts this to a per-token cost (`cache_creation_input_token_cost`) sent to the API and reads it back for drift detection. Supports explicit `0`.
+        """
+        return pulumi.get(self, "cache_creation_input_cost_per_million_tokens")
+
+    @cache_creation_input_cost_per_million_tokens.setter
+    def cache_creation_input_cost_per_million_tokens(self, value: pulumi.Input[Optional[_builtins.float]]):
+        pulumi.set(self, "cache_creation_input_cost_per_million_tokens", value)
+
+    @_builtins.property
+    @pulumi.getter(name="cacheReadInputCostPerMillionTokens")
+    def cache_read_input_cost_per_million_tokens(self) -> pulumi.Input[Optional[_builtins.float]]:
+        """
+        float. Cost per million cache-read input tokens. The provider converts this to a per-token cost (`cache_read_input_token_cost`) sent to the API and reads it back for drift detection. Supports explicit `0`.
+        """
+        return pulumi.get(self, "cache_read_input_cost_per_million_tokens")
+
+    @cache_read_input_cost_per_million_tokens.setter
+    def cache_read_input_cost_per_million_tokens(self, value: pulumi.Input[Optional[_builtins.float]]):
+        pulumi.set(self, "cache_read_input_cost_per_million_tokens", value)
+
+    @_builtins.property
     @pulumi.getter(name="displayName")
     def display_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -395,7 +427,7 @@ class ModelArgs:
     @pulumi.getter(name="inputCostPerMillionTokens")
     def input_cost_per_million_tokens(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
-        float. Cost per million input tokens. The provider converts this to a per-token cost sent to the API.
+        float. Cost per million input tokens. The provider converts this to a per-token cost (`input_cost_per_token`) sent to the API and reads it back for drift detection. Supports explicit `0`.
         """
         return pulumi.get(self, "input_cost_per_million_tokens")
 
@@ -516,7 +548,7 @@ class ModelArgs:
     @pulumi.getter(name="outputCostPerMillionTokens")
     def output_cost_per_million_tokens(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
-        float. Cost per million output tokens. The provider converts this to a per-token cost sent to the API.
+        float. Cost per million output tokens. The provider converts this to a per-token cost (`output_cost_per_token`) sent to the API and reads it back for drift detection. Supports explicit `0`.
         """
         return pulumi.get(self, "output_cost_per_million_tokens")
 
@@ -719,6 +751,8 @@ class _ModelState:
                  aws_secret_access_key_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  aws_session_name: pulumi.Input[Optional[_builtins.str]] = None,
                  base_model: pulumi.Input[Optional[_builtins.str]] = None,
+                 cache_creation_input_cost_per_million_tokens: pulumi.Input[Optional[_builtins.float]] = None,
+                 cache_read_input_cost_per_million_tokens: pulumi.Input[Optional[_builtins.float]] = None,
                  custom_llm_provider: pulumi.Input[Optional[_builtins.str]] = None,
                  display_name: pulumi.Input[Optional[_builtins.str]] = None,
                  input_cost_per_million_tokens: pulumi.Input[Optional[_builtins.float]] = None,
@@ -794,9 +828,11 @@ class _ModelState:
                Write-only alternative to aws_secret_access_key: sent to the proxy on every apply and never written to plan or state. Requires Terraform 1.11 or later. Bump aws_secret_access_key_wo_version to push a new value.
         :param pulumi.Input[_builtins.int] aws_secret_access_key_wo_version: Version of aws_secret_access_key_wo. Change it whenever aws_secret_access_key_wo changes to trigger an update.
         :param pulumi.Input[_builtins.str] base_model: string. The actual model identifier from the provider (e.g., "gpt-4", "claude-2").
+        :param pulumi.Input[_builtins.float] cache_creation_input_cost_per_million_tokens: float. Cost per million cache-creation input tokens. The provider converts this to a per-token cost (`cache_creation_input_token_cost`) sent to the API and reads it back for drift detection. Supports explicit `0`.
+        :param pulumi.Input[_builtins.float] cache_read_input_cost_per_million_tokens: float. Cost per million cache-read input tokens. The provider converts this to a per-token cost (`cache_read_input_token_cost`) sent to the API and reads it back for drift detection. Supports explicit `0`.
         :param pulumi.Input[_builtins.str] custom_llm_provider: string. The LLM provider for this model (e.g., "openai", "anthropic", "azure", "bedrock").
         :param pulumi.Input[_builtins.str] display_name: string. Human-readable name stored in `model_info.display_name` and returned as `display_name` by `/v1/models`, so clients such as Claude Code and Claude Desktop show it in their model picker instead of `model_name`. When unset, clients fall back to `model_name`.
-        :param pulumi.Input[_builtins.float] input_cost_per_million_tokens: float. Cost per million input tokens. The provider converts this to a per-token cost sent to the API.
+        :param pulumi.Input[_builtins.float] input_cost_per_million_tokens: float. Cost per million input tokens. The provider converts this to a per-token cost (`input_cost_per_token`) sent to the API and reads it back for drift detection. Supports explicit `0`.
         :param pulumi.Input[_builtins.float] input_cost_per_pixel: float. Cost applied per input pixel for models that charge by image size.
         :param pulumi.Input[_builtins.float] input_cost_per_second: float. Cost applied per input second for audio/transcription models.
         :param pulumi.Input[_builtins.str] litellm_credential_name: string. Name of a LiteLLM credential to use for this model.
@@ -808,7 +844,7 @@ class _ModelState:
                string (Sensitive). Same as `model_api_key`, but sent to the proxy on every apply and never written to plan or state. Requires Terraform 1.11 or later and `model_api_key_wo_version`.
         :param pulumi.Input[_builtins.int] model_api_key_wo_version: integer. Bump it whenever `model_api_key_wo` changes to trigger an update, since write-only values produce no diff on their own.
         :param pulumi.Input[_builtins.str] model_name: string. The name of the model configuration used to identify the model in API calls.
-        :param pulumi.Input[_builtins.float] output_cost_per_million_tokens: float. Cost per million output tokens. The provider converts this to a per-token cost sent to the API.
+        :param pulumi.Input[_builtins.float] output_cost_per_million_tokens: float. Cost per million output tokens. The provider converts this to a per-token cost (`output_cost_per_token`) sent to the API and reads it back for drift detection. Supports explicit `0`.
         :param pulumi.Input[_builtins.float] output_cost_per_pixel: float. Cost applied per output pixel for image-generation models.
         :param pulumi.Input[_builtins.float] output_cost_per_second: float. Cost applied per output second for audio/transcription models.
         :param pulumi.Input[_builtins.str] pricing_base_model: string. A pricing key fed to `model_info.base_model` **independently of routing**. When set, `litellm_params.model` still routes via `base_model`, but LiteLLM looks up cost against this key. Useful when the routing/deployment name differs from the cost-map key — e.g. an Azure deployment routed as `azure/gpt-4.1` whose real tier is Data Zone: set `pricing_base_model = "us/gpt-4.1-2025-04-14"` so it is billed at the Data Zone rate. When unset, `base_model` drives pricing as before.
@@ -846,6 +882,10 @@ class _ModelState:
             pulumi.set(__self__, "aws_session_name", aws_session_name)
         if base_model is not None:
             pulumi.set(__self__, "base_model", base_model)
+        if cache_creation_input_cost_per_million_tokens is not None:
+            pulumi.set(__self__, "cache_creation_input_cost_per_million_tokens", cache_creation_input_cost_per_million_tokens)
+        if cache_read_input_cost_per_million_tokens is not None:
+            pulumi.set(__self__, "cache_read_input_cost_per_million_tokens", cache_read_input_cost_per_million_tokens)
         if custom_llm_provider is not None:
             pulumi.set(__self__, "custom_llm_provider", custom_llm_provider)
         if display_name is not None:
@@ -1049,6 +1089,30 @@ class _ModelState:
         pulumi.set(self, "base_model", value)
 
     @_builtins.property
+    @pulumi.getter(name="cacheCreationInputCostPerMillionTokens")
+    def cache_creation_input_cost_per_million_tokens(self) -> pulumi.Input[Optional[_builtins.float]]:
+        """
+        float. Cost per million cache-creation input tokens. The provider converts this to a per-token cost (`cache_creation_input_token_cost`) sent to the API and reads it back for drift detection. Supports explicit `0`.
+        """
+        return pulumi.get(self, "cache_creation_input_cost_per_million_tokens")
+
+    @cache_creation_input_cost_per_million_tokens.setter
+    def cache_creation_input_cost_per_million_tokens(self, value: pulumi.Input[Optional[_builtins.float]]):
+        pulumi.set(self, "cache_creation_input_cost_per_million_tokens", value)
+
+    @_builtins.property
+    @pulumi.getter(name="cacheReadInputCostPerMillionTokens")
+    def cache_read_input_cost_per_million_tokens(self) -> pulumi.Input[Optional[_builtins.float]]:
+        """
+        float. Cost per million cache-read input tokens. The provider converts this to a per-token cost (`cache_read_input_token_cost`) sent to the API and reads it back for drift detection. Supports explicit `0`.
+        """
+        return pulumi.get(self, "cache_read_input_cost_per_million_tokens")
+
+    @cache_read_input_cost_per_million_tokens.setter
+    def cache_read_input_cost_per_million_tokens(self, value: pulumi.Input[Optional[_builtins.float]]):
+        pulumi.set(self, "cache_read_input_cost_per_million_tokens", value)
+
+    @_builtins.property
     @pulumi.getter(name="customLlmProvider")
     def custom_llm_provider(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -1076,7 +1140,7 @@ class _ModelState:
     @pulumi.getter(name="inputCostPerMillionTokens")
     def input_cost_per_million_tokens(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
-        float. Cost per million input tokens. The provider converts this to a per-token cost sent to the API.
+        float. Cost per million input tokens. The provider converts this to a per-token cost (`input_cost_per_token`) sent to the API and reads it back for drift detection. Supports explicit `0`.
         """
         return pulumi.get(self, "input_cost_per_million_tokens")
 
@@ -1209,7 +1273,7 @@ class _ModelState:
     @pulumi.getter(name="outputCostPerMillionTokens")
     def output_cost_per_million_tokens(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
-        float. Cost per million output tokens. The provider converts this to a per-token cost sent to the API.
+        float. Cost per million output tokens. The provider converts this to a per-token cost (`output_cost_per_token`) sent to the API and reads it back for drift detection. Supports explicit `0`.
         """
         return pulumi.get(self, "output_cost_per_million_tokens")
 
@@ -1415,6 +1479,8 @@ class Model(pulumi.CustomResource):
                  aws_secret_access_key_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  aws_session_name: pulumi.Input[Optional[_builtins.str]] = None,
                  base_model: pulumi.Input[Optional[_builtins.str]] = None,
+                 cache_creation_input_cost_per_million_tokens: pulumi.Input[Optional[_builtins.float]] = None,
+                 cache_read_input_cost_per_million_tokens: pulumi.Input[Optional[_builtins.float]] = None,
                  custom_llm_provider: pulumi.Input[Optional[_builtins.str]] = None,
                  display_name: pulumi.Input[Optional[_builtins.str]] = None,
                  input_cost_per_million_tokens: pulumi.Input[Optional[_builtins.float]] = None,
@@ -1612,9 +1678,11 @@ class Model(pulumi.CustomResource):
                Write-only alternative to aws_secret_access_key: sent to the proxy on every apply and never written to plan or state. Requires Terraform 1.11 or later. Bump aws_secret_access_key_wo_version to push a new value.
         :param pulumi.Input[_builtins.int] aws_secret_access_key_wo_version: Version of aws_secret_access_key_wo. Change it whenever aws_secret_access_key_wo changes to trigger an update.
         :param pulumi.Input[_builtins.str] base_model: string. The actual model identifier from the provider (e.g., "gpt-4", "claude-2").
+        :param pulumi.Input[_builtins.float] cache_creation_input_cost_per_million_tokens: float. Cost per million cache-creation input tokens. The provider converts this to a per-token cost (`cache_creation_input_token_cost`) sent to the API and reads it back for drift detection. Supports explicit `0`.
+        :param pulumi.Input[_builtins.float] cache_read_input_cost_per_million_tokens: float. Cost per million cache-read input tokens. The provider converts this to a per-token cost (`cache_read_input_token_cost`) sent to the API and reads it back for drift detection. Supports explicit `0`.
         :param pulumi.Input[_builtins.str] custom_llm_provider: string. The LLM provider for this model (e.g., "openai", "anthropic", "azure", "bedrock").
         :param pulumi.Input[_builtins.str] display_name: string. Human-readable name stored in `model_info.display_name` and returned as `display_name` by `/v1/models`, so clients such as Claude Code and Claude Desktop show it in their model picker instead of `model_name`. When unset, clients fall back to `model_name`.
-        :param pulumi.Input[_builtins.float] input_cost_per_million_tokens: float. Cost per million input tokens. The provider converts this to a per-token cost sent to the API.
+        :param pulumi.Input[_builtins.float] input_cost_per_million_tokens: float. Cost per million input tokens. The provider converts this to a per-token cost (`input_cost_per_token`) sent to the API and reads it back for drift detection. Supports explicit `0`.
         :param pulumi.Input[_builtins.float] input_cost_per_pixel: float. Cost applied per input pixel for models that charge by image size.
         :param pulumi.Input[_builtins.float] input_cost_per_second: float. Cost applied per input second for audio/transcription models.
         :param pulumi.Input[_builtins.str] litellm_credential_name: string. Name of a LiteLLM credential to use for this model.
@@ -1626,7 +1694,7 @@ class Model(pulumi.CustomResource):
                string (Sensitive). Same as `model_api_key`, but sent to the proxy on every apply and never written to plan or state. Requires Terraform 1.11 or later and `model_api_key_wo_version`.
         :param pulumi.Input[_builtins.int] model_api_key_wo_version: integer. Bump it whenever `model_api_key_wo` changes to trigger an update, since write-only values produce no diff on their own.
         :param pulumi.Input[_builtins.str] model_name: string. The name of the model configuration used to identify the model in API calls.
-        :param pulumi.Input[_builtins.float] output_cost_per_million_tokens: float. Cost per million output tokens. The provider converts this to a per-token cost sent to the API.
+        :param pulumi.Input[_builtins.float] output_cost_per_million_tokens: float. Cost per million output tokens. The provider converts this to a per-token cost (`output_cost_per_token`) sent to the API and reads it back for drift detection. Supports explicit `0`.
         :param pulumi.Input[_builtins.float] output_cost_per_pixel: float. Cost applied per output pixel for image-generation models.
         :param pulumi.Input[_builtins.float] output_cost_per_second: float. Cost applied per output second for audio/transcription models.
         :param pulumi.Input[_builtins.str] pricing_base_model: string. A pricing key fed to `model_info.base_model` **independently of routing**. When set, `litellm_params.model` still routes via `base_model`, but LiteLLM looks up cost against this key. Useful when the routing/deployment name differs from the cost-map key — e.g. an Azure deployment routed as `azure/gpt-4.1` whose real tier is Data Zone: set `pricing_base_model = "us/gpt-4.1-2025-04-14"` so it is billed at the Data Zone rate. When unset, `base_model` drives pricing as before.
@@ -1797,6 +1865,8 @@ class Model(pulumi.CustomResource):
                  aws_secret_access_key_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  aws_session_name: pulumi.Input[Optional[_builtins.str]] = None,
                  base_model: pulumi.Input[Optional[_builtins.str]] = None,
+                 cache_creation_input_cost_per_million_tokens: pulumi.Input[Optional[_builtins.float]] = None,
+                 cache_read_input_cost_per_million_tokens: pulumi.Input[Optional[_builtins.float]] = None,
                  custom_llm_provider: pulumi.Input[Optional[_builtins.str]] = None,
                  display_name: pulumi.Input[Optional[_builtins.str]] = None,
                  input_cost_per_million_tokens: pulumi.Input[Optional[_builtins.float]] = None,
@@ -1847,6 +1917,8 @@ class Model(pulumi.CustomResource):
             if base_model is None and not opts.urn:
                 raise TypeError("Missing required property 'base_model'")
             __props__.__dict__["base_model"] = base_model
+            __props__.__dict__["cache_creation_input_cost_per_million_tokens"] = cache_creation_input_cost_per_million_tokens
+            __props__.__dict__["cache_read_input_cost_per_million_tokens"] = cache_read_input_cost_per_million_tokens
             if custom_llm_provider is None and not opts.urn:
                 raise TypeError("Missing required property 'custom_llm_provider'")
             __props__.__dict__["custom_llm_provider"] = custom_llm_provider
@@ -1902,6 +1974,8 @@ class Model(pulumi.CustomResource):
             aws_secret_access_key_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
             aws_session_name: pulumi.Input[Optional[_builtins.str]] = None,
             base_model: pulumi.Input[Optional[_builtins.str]] = None,
+            cache_creation_input_cost_per_million_tokens: pulumi.Input[Optional[_builtins.float]] = None,
+            cache_read_input_cost_per_million_tokens: pulumi.Input[Optional[_builtins.float]] = None,
             custom_llm_provider: pulumi.Input[Optional[_builtins.str]] = None,
             display_name: pulumi.Input[Optional[_builtins.str]] = None,
             input_cost_per_million_tokens: pulumi.Input[Optional[_builtins.float]] = None,
@@ -1981,9 +2055,11 @@ class Model(pulumi.CustomResource):
                Write-only alternative to aws_secret_access_key: sent to the proxy on every apply and never written to plan or state. Requires Terraform 1.11 or later. Bump aws_secret_access_key_wo_version to push a new value.
         :param pulumi.Input[_builtins.int] aws_secret_access_key_wo_version: Version of aws_secret_access_key_wo. Change it whenever aws_secret_access_key_wo changes to trigger an update.
         :param pulumi.Input[_builtins.str] base_model: string. The actual model identifier from the provider (e.g., "gpt-4", "claude-2").
+        :param pulumi.Input[_builtins.float] cache_creation_input_cost_per_million_tokens: float. Cost per million cache-creation input tokens. The provider converts this to a per-token cost (`cache_creation_input_token_cost`) sent to the API and reads it back for drift detection. Supports explicit `0`.
+        :param pulumi.Input[_builtins.float] cache_read_input_cost_per_million_tokens: float. Cost per million cache-read input tokens. The provider converts this to a per-token cost (`cache_read_input_token_cost`) sent to the API and reads it back for drift detection. Supports explicit `0`.
         :param pulumi.Input[_builtins.str] custom_llm_provider: string. The LLM provider for this model (e.g., "openai", "anthropic", "azure", "bedrock").
         :param pulumi.Input[_builtins.str] display_name: string. Human-readable name stored in `model_info.display_name` and returned as `display_name` by `/v1/models`, so clients such as Claude Code and Claude Desktop show it in their model picker instead of `model_name`. When unset, clients fall back to `model_name`.
-        :param pulumi.Input[_builtins.float] input_cost_per_million_tokens: float. Cost per million input tokens. The provider converts this to a per-token cost sent to the API.
+        :param pulumi.Input[_builtins.float] input_cost_per_million_tokens: float. Cost per million input tokens. The provider converts this to a per-token cost (`input_cost_per_token`) sent to the API and reads it back for drift detection. Supports explicit `0`.
         :param pulumi.Input[_builtins.float] input_cost_per_pixel: float. Cost applied per input pixel for models that charge by image size.
         :param pulumi.Input[_builtins.float] input_cost_per_second: float. Cost applied per input second for audio/transcription models.
         :param pulumi.Input[_builtins.str] litellm_credential_name: string. Name of a LiteLLM credential to use for this model.
@@ -1995,7 +2071,7 @@ class Model(pulumi.CustomResource):
                string (Sensitive). Same as `model_api_key`, but sent to the proxy on every apply and never written to plan or state. Requires Terraform 1.11 or later and `model_api_key_wo_version`.
         :param pulumi.Input[_builtins.int] model_api_key_wo_version: integer. Bump it whenever `model_api_key_wo` changes to trigger an update, since write-only values produce no diff on their own.
         :param pulumi.Input[_builtins.str] model_name: string. The name of the model configuration used to identify the model in API calls.
-        :param pulumi.Input[_builtins.float] output_cost_per_million_tokens: float. Cost per million output tokens. The provider converts this to a per-token cost sent to the API.
+        :param pulumi.Input[_builtins.float] output_cost_per_million_tokens: float. Cost per million output tokens. The provider converts this to a per-token cost (`output_cost_per_token`) sent to the API and reads it back for drift detection. Supports explicit `0`.
         :param pulumi.Input[_builtins.float] output_cost_per_pixel: float. Cost applied per output pixel for image-generation models.
         :param pulumi.Input[_builtins.float] output_cost_per_second: float. Cost applied per output second for audio/transcription models.
         :param pulumi.Input[_builtins.str] pricing_base_model: string. A pricing key fed to `model_info.base_model` **independently of routing**. When set, `litellm_params.model` still routes via `base_model`, but LiteLLM looks up cost against this key. Useful when the routing/deployment name differs from the cost-map key — e.g. an Azure deployment routed as `azure/gpt-4.1` whose real tier is Data Zone: set `pricing_base_model = "us/gpt-4.1-2025-04-14"` so it is billed at the Data Zone rate. When unset, `base_model` drives pricing as before.
@@ -2027,6 +2103,8 @@ class Model(pulumi.CustomResource):
         __props__.__dict__["aws_secret_access_key_wo_version"] = aws_secret_access_key_wo_version
         __props__.__dict__["aws_session_name"] = aws_session_name
         __props__.__dict__["base_model"] = base_model
+        __props__.__dict__["cache_creation_input_cost_per_million_tokens"] = cache_creation_input_cost_per_million_tokens
+        __props__.__dict__["cache_read_input_cost_per_million_tokens"] = cache_read_input_cost_per_million_tokens
         __props__.__dict__["custom_llm_provider"] = custom_llm_provider
         __props__.__dict__["display_name"] = display_name
         __props__.__dict__["input_cost_per_million_tokens"] = input_cost_per_million_tokens
@@ -2071,6 +2149,8 @@ class Model(pulumi.CustomResource):
             aws_secret_access_key_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
             aws_session_name: pulumi.Input[Optional[_builtins.str]] = None,
             base_model: pulumi.Input[Optional[_builtins.str]] = None,
+            cache_creation_input_cost_per_million_tokens: pulumi.Input[Optional[_builtins.float]] = None,
+            cache_read_input_cost_per_million_tokens: pulumi.Input[Optional[_builtins.float]] = None,
             custom_llm_provider: pulumi.Input[Optional[_builtins.str]] = None,
             display_name: pulumi.Input[Optional[_builtins.str]] = None,
             input_cost_per_million_tokens: pulumi.Input[Optional[_builtins.float]] = None,
@@ -2111,6 +2191,8 @@ class Model(pulumi.CustomResource):
         __props__["awsSecretAccessKeyWoVersion"] = aws_secret_access_key_wo_version
         __props__["awsSessionName"] = aws_session_name
         __props__["baseModel"] = base_model
+        __props__["cacheCreationInputCostPerMillionTokens"] = cache_creation_input_cost_per_million_tokens
+        __props__["cacheReadInputCostPerMillionTokens"] = cache_read_input_cost_per_million_tokens
         __props__["customLlmProvider"] = custom_llm_provider
         __props__["displayName"] = display_name
         __props__["inputCostPerMillionTokens"] = input_cost_per_million_tokens
@@ -2246,6 +2328,22 @@ class Model(pulumi.CustomResource):
         return pulumi.get(self, "base_model")
 
     @_builtins.property
+    @pulumi.getter(name="cacheCreationInputCostPerMillionTokens")
+    def cache_creation_input_cost_per_million_tokens(self) -> pulumi.Output[Optional[_builtins.float]]:
+        """
+        float. Cost per million cache-creation input tokens. The provider converts this to a per-token cost (`cache_creation_input_token_cost`) sent to the API and reads it back for drift detection. Supports explicit `0`.
+        """
+        return pulumi.get(self, "cache_creation_input_cost_per_million_tokens")
+
+    @_builtins.property
+    @pulumi.getter(name="cacheReadInputCostPerMillionTokens")
+    def cache_read_input_cost_per_million_tokens(self) -> pulumi.Output[Optional[_builtins.float]]:
+        """
+        float. Cost per million cache-read input tokens. The provider converts this to a per-token cost (`cache_read_input_token_cost`) sent to the API and reads it back for drift detection. Supports explicit `0`.
+        """
+        return pulumi.get(self, "cache_read_input_cost_per_million_tokens")
+
+    @_builtins.property
     @pulumi.getter(name="customLlmProvider")
     def custom_llm_provider(self) -> pulumi.Output[_builtins.str]:
         """
@@ -2265,7 +2363,7 @@ class Model(pulumi.CustomResource):
     @pulumi.getter(name="inputCostPerMillionTokens")
     def input_cost_per_million_tokens(self) -> pulumi.Output[Optional[_builtins.float]]:
         """
-        float. Cost per million input tokens. The provider converts this to a per-token cost sent to the API.
+        float. Cost per million input tokens. The provider converts this to a per-token cost (`input_cost_per_token`) sent to the API and reads it back for drift detection. Supports explicit `0`.
         """
         return pulumi.get(self, "input_cost_per_million_tokens")
 
@@ -2354,7 +2452,7 @@ class Model(pulumi.CustomResource):
     @pulumi.getter(name="outputCostPerMillionTokens")
     def output_cost_per_million_tokens(self) -> pulumi.Output[Optional[_builtins.float]]:
         """
-        float. Cost per million output tokens. The provider converts this to a per-token cost sent to the API.
+        float. Cost per million output tokens. The provider converts this to a per-token cost (`output_cost_per_token`) sent to the API and reads it back for drift detection. Supports explicit `0`.
         """
         return pulumi.get(self, "output_cost_per_million_tokens")
 

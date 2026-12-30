@@ -89,6 +89,8 @@ type LookupTeamResult struct {
 	Models []string `pulumi:"models"`
 	// Organization the team belongs to.
 	OrganizationId string `pulumi:"organizationId"`
+	// Team-scoped model fallback rules from `router_settings.fallbacks`, each with `model` and `fallbackModels`.
+	RouterSettingsFallbacks []GetTeamRouterSettingsFallback `pulumi:"routerSettingsFallbacks"`
 	// Requests per minute limit.
 	RpmLimit int `pulumi:"rpmLimit"`
 	// Soft budget alert threshold.
@@ -183,6 +185,11 @@ func (o LookupTeamResultOutput) Models() pulumi.StringArrayOutput {
 // Organization the team belongs to.
 func (o LookupTeamResultOutput) OrganizationId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupTeamResult) string { return v.OrganizationId }).(pulumi.StringOutput)
+}
+
+// Team-scoped model fallback rules from `router_settings.fallbacks`, each with `model` and `fallbackModels`.
+func (o LookupTeamResultOutput) RouterSettingsFallbacks() GetTeamRouterSettingsFallbackArrayOutput {
+	return o.ApplyT(func(v LookupTeamResult) []GetTeamRouterSettingsFallback { return v.RouterSettingsFallbacks }).(GetTeamRouterSettingsFallbackArrayOutput)
 }
 
 // Requests per minute limit.

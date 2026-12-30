@@ -172,6 +172,10 @@ namespace Pulumi.Litellm
         /// </summary>
         public readonly string OrganizationId;
         /// <summary>
+        /// Team-scoped model fallback rules from `router_settings.fallbacks`, each with `Model` and `FallbackModels`.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetTeamRouterSettingsFallbackResult> RouterSettingsFallbacks;
+        /// <summary>
         /// Requests per minute limit.
         /// </summary>
         public readonly int RpmLimit;
@@ -229,6 +233,8 @@ namespace Pulumi.Litellm
 
             string organizationId,
 
+            ImmutableArray<Outputs.GetTeamRouterSettingsFallbackResult> routerSettingsFallbacks,
+
             int rpmLimit,
 
             double softBudget,
@@ -258,6 +264,7 @@ namespace Pulumi.Litellm
             Metadata = metadata;
             Models = models;
             OrganizationId = organizationId;
+            RouterSettingsFallbacks = routerSettingsFallbacks;
             RpmLimit = rpmLimit;
             SoftBudget = softBudget;
             SoftBudgetAlertingEmails = softBudgetAlertingEmails;

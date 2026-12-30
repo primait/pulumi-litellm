@@ -234,6 +234,14 @@ export class Model extends pulumi.CustomResource {
      */
     declare public readonly baseModel: pulumi.Output<string>;
     /**
+     * float. Cost per million cache-creation input tokens. The provider converts this to a per-token cost (`cacheCreationInputTokenCost`) sent to the API and reads it back for drift detection. Supports explicit `0`.
+     */
+    declare public readonly cacheCreationInputCostPerMillionTokens: pulumi.Output<number | undefined>;
+    /**
+     * float. Cost per million cache-read input tokens. The provider converts this to a per-token cost (`cacheReadInputTokenCost`) sent to the API and reads it back for drift detection. Supports explicit `0`.
+     */
+    declare public readonly cacheReadInputCostPerMillionTokens: pulumi.Output<number | undefined>;
+    /**
      * string. The LLM provider for this model (e.g., "openai", "anthropic", "azure", "bedrock").
      */
     declare public readonly customLlmProvider: pulumi.Output<string>;
@@ -242,7 +250,7 @@ export class Model extends pulumi.CustomResource {
      */
     declare public readonly displayName: pulumi.Output<string | undefined>;
     /**
-     * float. Cost per million input tokens. The provider converts this to a per-token cost sent to the API.
+     * float. Cost per million input tokens. The provider converts this to a per-token cost (`inputCostPerToken`) sent to the API and reads it back for drift detection. Supports explicit `0`.
      */
     declare public readonly inputCostPerMillionTokens: pulumi.Output<number | undefined>;
     /**
@@ -287,7 +295,7 @@ export class Model extends pulumi.CustomResource {
      */
     declare public readonly modelName: pulumi.Output<string>;
     /**
-     * float. Cost per million output tokens. The provider converts this to a per-token cost sent to the API.
+     * float. Cost per million output tokens. The provider converts this to a per-token cost (`outputCostPerToken`) sent to the API and reads it back for drift detection. Supports explicit `0`.
      */
     declare public readonly outputCostPerMillionTokens: pulumi.Output<number | undefined>;
     /**
@@ -375,6 +383,8 @@ export class Model extends pulumi.CustomResource {
             resourceInputs["awsSecretAccessKeyWoVersion"] = state?.awsSecretAccessKeyWoVersion;
             resourceInputs["awsSessionName"] = state?.awsSessionName;
             resourceInputs["baseModel"] = state?.baseModel;
+            resourceInputs["cacheCreationInputCostPerMillionTokens"] = state?.cacheCreationInputCostPerMillionTokens;
+            resourceInputs["cacheReadInputCostPerMillionTokens"] = state?.cacheReadInputCostPerMillionTokens;
             resourceInputs["customLlmProvider"] = state?.customLlmProvider;
             resourceInputs["displayName"] = state?.displayName;
             resourceInputs["inputCostPerMillionTokens"] = state?.inputCostPerMillionTokens;
@@ -425,6 +435,8 @@ export class Model extends pulumi.CustomResource {
             resourceInputs["awsSecretAccessKeyWoVersion"] = args?.awsSecretAccessKeyWoVersion;
             resourceInputs["awsSessionName"] = args?.awsSessionName ? pulumi.secret(args.awsSessionName) : undefined;
             resourceInputs["baseModel"] = args?.baseModel;
+            resourceInputs["cacheCreationInputCostPerMillionTokens"] = args?.cacheCreationInputCostPerMillionTokens;
+            resourceInputs["cacheReadInputCostPerMillionTokens"] = args?.cacheReadInputCostPerMillionTokens;
             resourceInputs["customLlmProvider"] = args?.customLlmProvider;
             resourceInputs["displayName"] = args?.displayName;
             resourceInputs["inputCostPerMillionTokens"] = args?.inputCostPerMillionTokens;
@@ -531,6 +543,14 @@ export interface ModelState {
      */
     baseModel?: pulumi.Input<string | undefined>;
     /**
+     * float. Cost per million cache-creation input tokens. The provider converts this to a per-token cost (`cacheCreationInputTokenCost`) sent to the API and reads it back for drift detection. Supports explicit `0`.
+     */
+    cacheCreationInputCostPerMillionTokens?: pulumi.Input<number | undefined>;
+    /**
+     * float. Cost per million cache-read input tokens. The provider converts this to a per-token cost (`cacheReadInputTokenCost`) sent to the API and reads it back for drift detection. Supports explicit `0`.
+     */
+    cacheReadInputCostPerMillionTokens?: pulumi.Input<number | undefined>;
+    /**
      * string. The LLM provider for this model (e.g., "openai", "anthropic", "azure", "bedrock").
      */
     customLlmProvider?: pulumi.Input<string | undefined>;
@@ -539,7 +559,7 @@ export interface ModelState {
      */
     displayName?: pulumi.Input<string | undefined>;
     /**
-     * float. Cost per million input tokens. The provider converts this to a per-token cost sent to the API.
+     * float. Cost per million input tokens. The provider converts this to a per-token cost (`inputCostPerToken`) sent to the API and reads it back for drift detection. Supports explicit `0`.
      */
     inputCostPerMillionTokens?: pulumi.Input<number | undefined>;
     /**
@@ -584,7 +604,7 @@ export interface ModelState {
      */
     modelName?: pulumi.Input<string | undefined>;
     /**
-     * float. Cost per million output tokens. The provider converts this to a per-token cost sent to the API.
+     * float. Cost per million output tokens. The provider converts this to a per-token cost (`outputCostPerToken`) sent to the API and reads it back for drift detection. Supports explicit `0`.
      */
     outputCostPerMillionTokens?: pulumi.Input<number | undefined>;
     /**
@@ -719,6 +739,14 @@ export interface ModelArgs {
      */
     baseModel: pulumi.Input<string>;
     /**
+     * float. Cost per million cache-creation input tokens. The provider converts this to a per-token cost (`cacheCreationInputTokenCost`) sent to the API and reads it back for drift detection. Supports explicit `0`.
+     */
+    cacheCreationInputCostPerMillionTokens?: pulumi.Input<number | undefined>;
+    /**
+     * float. Cost per million cache-read input tokens. The provider converts this to a per-token cost (`cacheReadInputTokenCost`) sent to the API and reads it back for drift detection. Supports explicit `0`.
+     */
+    cacheReadInputCostPerMillionTokens?: pulumi.Input<number | undefined>;
+    /**
      * string. The LLM provider for this model (e.g., "openai", "anthropic", "azure", "bedrock").
      */
     customLlmProvider: pulumi.Input<string>;
@@ -727,7 +755,7 @@ export interface ModelArgs {
      */
     displayName?: pulumi.Input<string | undefined>;
     /**
-     * float. Cost per million input tokens. The provider converts this to a per-token cost sent to the API.
+     * float. Cost per million input tokens. The provider converts this to a per-token cost (`inputCostPerToken`) sent to the API and reads it back for drift detection. Supports explicit `0`.
      */
     inputCostPerMillionTokens?: pulumi.Input<number | undefined>;
     /**
@@ -772,7 +800,7 @@ export interface ModelArgs {
      */
     modelName: pulumi.Input<string>;
     /**
-     * float. Cost per million output tokens. The provider converts this to a per-token cost sent to the API.
+     * float. Cost per million output tokens. The provider converts this to a per-token cost (`outputCostPerToken`) sent to the API and reads it back for drift detection. Supports explicit `0`.
      */
     outputCostPerMillionTokens?: pulumi.Input<number | undefined>;
     /**

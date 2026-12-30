@@ -105,3 +105,14 @@ export interface TeamMemberAddMember {
      */
     userId?: pulumi.Input<string | undefined>;
 }
+
+export interface TeamRouterSettingsFallback {
+    /**
+     * Ordered list of at least one fallback model name.
+     */
+    fallbackModels: pulumi.Input<pulumi.Input<string>[]>;
+    /**
+     * Primary model name to configure fallbacks for.
+     */
+    model: pulumi.Input<string>;
+}

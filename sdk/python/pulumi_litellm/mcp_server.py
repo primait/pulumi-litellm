@@ -25,12 +25,22 @@ class McpServerArgs:
                  transport: pulumi.Input[_builtins.str],
                  url: pulumi.Input[_builtins.str],
                  alias: pulumi.Input[Optional[_builtins.str]] = None,
+                 allowed_tools: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  args: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  audience: pulumi.Input[Optional[_builtins.str]] = None,
                  auth_type: pulumi.Input[Optional[_builtins.str]] = None,
                  auth_value_wo: pulumi.Input[Optional[_builtins.str]] = None,
                  auth_value_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  authorization_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 aws_access_key_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 aws_region_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 aws_role_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 aws_secret_access_key_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 aws_secret_access_key_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
+                 aws_service_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 aws_session_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 aws_session_token_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 aws_session_token_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  client_assertion_signing_alg: pulumi.Input[Optional[_builtins.str]] = None,
                  client_id: pulumi.Input[Optional[_builtins.str]] = None,
                  client_private_key_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -67,11 +77,23 @@ class McpServerArgs:
         :param pulumi.Input[_builtins.str] transport: Transport type for the MCP server (http, sse, stdio)
         :param pulumi.Input[_builtins.str] url: URL of the MCP server
         :param pulumi.Input[_builtins.str] alias: Alias for the MCP server
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_tools: List of tool names allowed to be called on this MCP server
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] args: Arguments for the command (stdio transport)
         :param pulumi.Input[_builtins.str] auth_type: Authentication type the proxy uses against this server (none, api_key, bearer_token, basic, authorization, oauth2, aws_sigv4, token, oauth2_token_exchange, oauth2_id_jag, true_passthrough, oauth_delegate)
         :param pulumi.Input[_builtins.str] auth_value_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Write-only credential for api_key, bearer_token, basic and authorization auth types (the token or user:password). Sent to the proxy on every apply and never written to plan or state. Requires Terraform 1.11 or later. Bump auth_value_wo_version to push a new value.
         :param pulumi.Input[_builtins.int] auth_value_wo_version: Version of auth_value_wo. Change it whenever auth_value_wo changes to trigger an update.
+        :param pulumi.Input[_builtins.str] aws_access_key_id: AWS access key ID for aws_sigv4 authentication
+        :param pulumi.Input[_builtins.str] aws_region_name: AWS region name used for aws_sigv4 request signing
+        :param pulumi.Input[_builtins.str] aws_role_name: AWS IAM role ARN to assume via STS for aws_sigv4 authentication
+        :param pulumi.Input[_builtins.str] aws_secret_access_key_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               Write-only AWS secret access key for aws_sigv4 authentication. Sent on creation, when switching to aws_sigv4, or when aws_secret_access_key_wo_version changes. Never written to plan or state. Requires Terraform 1.11 or later.
+        :param pulumi.Input[_builtins.int] aws_secret_access_key_wo_version: Version of aws_secret_access_key_wo. Change it whenever aws_secret_access_key_wo changes to trigger an update.
+        :param pulumi.Input[_builtins.str] aws_service_name: AWS service name used for aws_sigv4 request signing
+        :param pulumi.Input[_builtins.str] aws_session_name: Session name passed to STS AssumeRole when aws_role_name is set
+        :param pulumi.Input[_builtins.str] aws_session_token_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               Write-only AWS session token for temporary aws_sigv4 credentials. Sent on creation, when switching to aws_sigv4, or when aws_session_token_wo_version changes. Never written to plan or state. Requires Terraform 1.11 or later.
+        :param pulumi.Input[_builtins.int] aws_session_token_wo_version: Version of aws_session_token_wo. Change it whenever aws_session_token_wo changes to trigger an update.
         :param pulumi.Input[_builtins.str] client_id: OAuth 2.0 client id the proxy presents to the server's token endpoint (oauth2 auth types)
         :param pulumi.Input[_builtins.str] client_private_key_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
         :param pulumi.Input[_builtins.str] client_secret_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
@@ -90,6 +112,8 @@ class McpServerArgs:
         pulumi.set(__self__, "url", url)
         if alias is not None:
             pulumi.set(__self__, "alias", alias)
+        if allowed_tools is not None:
+            pulumi.set(__self__, "allowed_tools", allowed_tools)
         if args is not None:
             pulumi.set(__self__, "args", args)
         if audience is not None:
@@ -102,6 +126,24 @@ class McpServerArgs:
             pulumi.set(__self__, "auth_value_wo_version", auth_value_wo_version)
         if authorization_url is not None:
             pulumi.set(__self__, "authorization_url", authorization_url)
+        if aws_access_key_id is not None:
+            pulumi.set(__self__, "aws_access_key_id", aws_access_key_id)
+        if aws_region_name is not None:
+            pulumi.set(__self__, "aws_region_name", aws_region_name)
+        if aws_role_name is not None:
+            pulumi.set(__self__, "aws_role_name", aws_role_name)
+        if aws_secret_access_key_wo is not None:
+            pulumi.set(__self__, "aws_secret_access_key_wo", aws_secret_access_key_wo)
+        if aws_secret_access_key_wo_version is not None:
+            pulumi.set(__self__, "aws_secret_access_key_wo_version", aws_secret_access_key_wo_version)
+        if aws_service_name is not None:
+            pulumi.set(__self__, "aws_service_name", aws_service_name)
+        if aws_session_name is not None:
+            pulumi.set(__self__, "aws_session_name", aws_session_name)
+        if aws_session_token_wo is not None:
+            pulumi.set(__self__, "aws_session_token_wo", aws_session_token_wo)
+        if aws_session_token_wo_version is not None:
+            pulumi.set(__self__, "aws_session_token_wo_version", aws_session_token_wo_version)
         if client_assertion_signing_alg is not None:
             pulumi.set(__self__, "client_assertion_signing_alg", client_assertion_signing_alg)
         if client_id is not None:
@@ -210,6 +252,18 @@ class McpServerArgs:
         pulumi.set(self, "alias", value)
 
     @_builtins.property
+    @pulumi.getter(name="allowedTools")
+    def allowed_tools(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        List of tool names allowed to be called on this MCP server
+        """
+        return pulumi.get(self, "allowed_tools")
+
+    @allowed_tools.setter
+    def allowed_tools(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "allowed_tools", value)
+
+    @_builtins.property
     @pulumi.getter
     def args(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
@@ -275,6 +329,116 @@ class McpServerArgs:
     @authorization_url.setter
     def authorization_url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "authorization_url", value)
+
+    @_builtins.property
+    @pulumi.getter(name="awsAccessKeyId")
+    def aws_access_key_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        AWS access key ID for aws_sigv4 authentication
+        """
+        return pulumi.get(self, "aws_access_key_id")
+
+    @aws_access_key_id.setter
+    def aws_access_key_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "aws_access_key_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="awsRegionName")
+    def aws_region_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        AWS region name used for aws_sigv4 request signing
+        """
+        return pulumi.get(self, "aws_region_name")
+
+    @aws_region_name.setter
+    def aws_region_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "aws_region_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="awsRoleName")
+    def aws_role_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        AWS IAM role ARN to assume via STS for aws_sigv4 authentication
+        """
+        return pulumi.get(self, "aws_role_name")
+
+    @aws_role_name.setter
+    def aws_role_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "aws_role_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="awsSecretAccessKeyWo")
+    def aws_secret_access_key_wo(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        Write-only AWS secret access key for aws_sigv4 authentication. Sent on creation, when switching to aws_sigv4, or when aws_secret_access_key_wo_version changes. Never written to plan or state. Requires Terraform 1.11 or later.
+        """
+        return pulumi.get(self, "aws_secret_access_key_wo")
+
+    @aws_secret_access_key_wo.setter
+    def aws_secret_access_key_wo(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "aws_secret_access_key_wo", value)
+
+    @_builtins.property
+    @pulumi.getter(name="awsSecretAccessKeyWoVersion")
+    def aws_secret_access_key_wo_version(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Version of aws_secret_access_key_wo. Change it whenever aws_secret_access_key_wo changes to trigger an update.
+        """
+        return pulumi.get(self, "aws_secret_access_key_wo_version")
+
+    @aws_secret_access_key_wo_version.setter
+    def aws_secret_access_key_wo_version(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "aws_secret_access_key_wo_version", value)
+
+    @_builtins.property
+    @pulumi.getter(name="awsServiceName")
+    def aws_service_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        AWS service name used for aws_sigv4 request signing
+        """
+        return pulumi.get(self, "aws_service_name")
+
+    @aws_service_name.setter
+    def aws_service_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "aws_service_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="awsSessionName")
+    def aws_session_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Session name passed to STS AssumeRole when aws_role_name is set
+        """
+        return pulumi.get(self, "aws_session_name")
+
+    @aws_session_name.setter
+    def aws_session_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "aws_session_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="awsSessionTokenWo")
+    def aws_session_token_wo(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        Write-only AWS session token for temporary aws_sigv4 credentials. Sent on creation, when switching to aws_sigv4, or when aws_session_token_wo_version changes. Never written to plan or state. Requires Terraform 1.11 or later.
+        """
+        return pulumi.get(self, "aws_session_token_wo")
+
+    @aws_session_token_wo.setter
+    def aws_session_token_wo(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "aws_session_token_wo", value)
+
+    @_builtins.property
+    @pulumi.getter(name="awsSessionTokenWoVersion")
+    def aws_session_token_wo_version(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Version of aws_session_token_wo. Change it whenever aws_session_token_wo changes to trigger an update.
+        """
+        return pulumi.get(self, "aws_session_token_wo_version")
+
+    @aws_session_token_wo_version.setter
+    def aws_session_token_wo_version(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "aws_session_token_wo_version", value)
 
     @_builtins.property
     @pulumi.getter(name="clientAssertionSigningAlg")
@@ -576,12 +740,22 @@ class McpServerArgs:
 class _McpServerState:
     def __init__(__self__, *,
                  alias: pulumi.Input[Optional[_builtins.str]] = None,
+                 allowed_tools: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  args: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  audience: pulumi.Input[Optional[_builtins.str]] = None,
                  auth_type: pulumi.Input[Optional[_builtins.str]] = None,
                  auth_value_wo: pulumi.Input[Optional[_builtins.str]] = None,
                  auth_value_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  authorization_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 aws_access_key_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 aws_region_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 aws_role_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 aws_secret_access_key_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 aws_secret_access_key_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
+                 aws_service_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 aws_session_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 aws_session_token_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 aws_session_token_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  client_assertion_signing_alg: pulumi.Input[Optional[_builtins.str]] = None,
                  client_id: pulumi.Input[Optional[_builtins.str]] = None,
                  client_private_key_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -626,11 +800,23 @@ class _McpServerState:
         Input properties used for looking up and filtering McpServer resources.
 
         :param pulumi.Input[_builtins.str] alias: Alias for the MCP server
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_tools: List of tool names allowed to be called on this MCP server
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] args: Arguments for the command (stdio transport)
         :param pulumi.Input[_builtins.str] auth_type: Authentication type the proxy uses against this server (none, api_key, bearer_token, basic, authorization, oauth2, aws_sigv4, token, oauth2_token_exchange, oauth2_id_jag, true_passthrough, oauth_delegate)
         :param pulumi.Input[_builtins.str] auth_value_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Write-only credential for api_key, bearer_token, basic and authorization auth types (the token or user:password). Sent to the proxy on every apply and never written to plan or state. Requires Terraform 1.11 or later. Bump auth_value_wo_version to push a new value.
         :param pulumi.Input[_builtins.int] auth_value_wo_version: Version of auth_value_wo. Change it whenever auth_value_wo changes to trigger an update.
+        :param pulumi.Input[_builtins.str] aws_access_key_id: AWS access key ID for aws_sigv4 authentication
+        :param pulumi.Input[_builtins.str] aws_region_name: AWS region name used for aws_sigv4 request signing
+        :param pulumi.Input[_builtins.str] aws_role_name: AWS IAM role ARN to assume via STS for aws_sigv4 authentication
+        :param pulumi.Input[_builtins.str] aws_secret_access_key_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               Write-only AWS secret access key for aws_sigv4 authentication. Sent on creation, when switching to aws_sigv4, or when aws_secret_access_key_wo_version changes. Never written to plan or state. Requires Terraform 1.11 or later.
+        :param pulumi.Input[_builtins.int] aws_secret_access_key_wo_version: Version of aws_secret_access_key_wo. Change it whenever aws_secret_access_key_wo changes to trigger an update.
+        :param pulumi.Input[_builtins.str] aws_service_name: AWS service name used for aws_sigv4 request signing
+        :param pulumi.Input[_builtins.str] aws_session_name: Session name passed to STS AssumeRole when aws_role_name is set
+        :param pulumi.Input[_builtins.str] aws_session_token_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               Write-only AWS session token for temporary aws_sigv4 credentials. Sent on creation, when switching to aws_sigv4, or when aws_session_token_wo_version changes. Never written to plan or state. Requires Terraform 1.11 or later.
+        :param pulumi.Input[_builtins.int] aws_session_token_wo_version: Version of aws_session_token_wo. Change it whenever aws_session_token_wo changes to trigger an update.
         :param pulumi.Input[_builtins.str] client_id: OAuth 2.0 client id the proxy presents to the server's token endpoint (oauth2 auth types)
         :param pulumi.Input[_builtins.str] client_private_key_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
         :param pulumi.Input[_builtins.str] client_secret_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
@@ -657,6 +843,8 @@ class _McpServerState:
         """
         if alias is not None:
             pulumi.set(__self__, "alias", alias)
+        if allowed_tools is not None:
+            pulumi.set(__self__, "allowed_tools", allowed_tools)
         if args is not None:
             pulumi.set(__self__, "args", args)
         if audience is not None:
@@ -669,6 +857,24 @@ class _McpServerState:
             pulumi.set(__self__, "auth_value_wo_version", auth_value_wo_version)
         if authorization_url is not None:
             pulumi.set(__self__, "authorization_url", authorization_url)
+        if aws_access_key_id is not None:
+            pulumi.set(__self__, "aws_access_key_id", aws_access_key_id)
+        if aws_region_name is not None:
+            pulumi.set(__self__, "aws_region_name", aws_region_name)
+        if aws_role_name is not None:
+            pulumi.set(__self__, "aws_role_name", aws_role_name)
+        if aws_secret_access_key_wo is not None:
+            pulumi.set(__self__, "aws_secret_access_key_wo", aws_secret_access_key_wo)
+        if aws_secret_access_key_wo_version is not None:
+            pulumi.set(__self__, "aws_secret_access_key_wo_version", aws_secret_access_key_wo_version)
+        if aws_service_name is not None:
+            pulumi.set(__self__, "aws_service_name", aws_service_name)
+        if aws_session_name is not None:
+            pulumi.set(__self__, "aws_session_name", aws_session_name)
+        if aws_session_token_wo is not None:
+            pulumi.set(__self__, "aws_session_token_wo", aws_session_token_wo)
+        if aws_session_token_wo_version is not None:
+            pulumi.set(__self__, "aws_session_token_wo_version", aws_session_token_wo_version)
         if client_assertion_signing_alg is not None:
             pulumi.set(__self__, "client_assertion_signing_alg", client_assertion_signing_alg)
         if client_id is not None:
@@ -763,6 +969,18 @@ class _McpServerState:
         pulumi.set(self, "alias", value)
 
     @_builtins.property
+    @pulumi.getter(name="allowedTools")
+    def allowed_tools(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        List of tool names allowed to be called on this MCP server
+        """
+        return pulumi.get(self, "allowed_tools")
+
+    @allowed_tools.setter
+    def allowed_tools(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "allowed_tools", value)
+
+    @_builtins.property
     @pulumi.getter
     def args(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
@@ -828,6 +1046,116 @@ class _McpServerState:
     @authorization_url.setter
     def authorization_url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "authorization_url", value)
+
+    @_builtins.property
+    @pulumi.getter(name="awsAccessKeyId")
+    def aws_access_key_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        AWS access key ID for aws_sigv4 authentication
+        """
+        return pulumi.get(self, "aws_access_key_id")
+
+    @aws_access_key_id.setter
+    def aws_access_key_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "aws_access_key_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="awsRegionName")
+    def aws_region_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        AWS region name used for aws_sigv4 request signing
+        """
+        return pulumi.get(self, "aws_region_name")
+
+    @aws_region_name.setter
+    def aws_region_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "aws_region_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="awsRoleName")
+    def aws_role_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        AWS IAM role ARN to assume via STS for aws_sigv4 authentication
+        """
+        return pulumi.get(self, "aws_role_name")
+
+    @aws_role_name.setter
+    def aws_role_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "aws_role_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="awsSecretAccessKeyWo")
+    def aws_secret_access_key_wo(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        Write-only AWS secret access key for aws_sigv4 authentication. Sent on creation, when switching to aws_sigv4, or when aws_secret_access_key_wo_version changes. Never written to plan or state. Requires Terraform 1.11 or later.
+        """
+        return pulumi.get(self, "aws_secret_access_key_wo")
+
+    @aws_secret_access_key_wo.setter
+    def aws_secret_access_key_wo(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "aws_secret_access_key_wo", value)
+
+    @_builtins.property
+    @pulumi.getter(name="awsSecretAccessKeyWoVersion")
+    def aws_secret_access_key_wo_version(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Version of aws_secret_access_key_wo. Change it whenever aws_secret_access_key_wo changes to trigger an update.
+        """
+        return pulumi.get(self, "aws_secret_access_key_wo_version")
+
+    @aws_secret_access_key_wo_version.setter
+    def aws_secret_access_key_wo_version(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "aws_secret_access_key_wo_version", value)
+
+    @_builtins.property
+    @pulumi.getter(name="awsServiceName")
+    def aws_service_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        AWS service name used for aws_sigv4 request signing
+        """
+        return pulumi.get(self, "aws_service_name")
+
+    @aws_service_name.setter
+    def aws_service_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "aws_service_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="awsSessionName")
+    def aws_session_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Session name passed to STS AssumeRole when aws_role_name is set
+        """
+        return pulumi.get(self, "aws_session_name")
+
+    @aws_session_name.setter
+    def aws_session_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "aws_session_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="awsSessionTokenWo")
+    def aws_session_token_wo(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        Write-only AWS session token for temporary aws_sigv4 credentials. Sent on creation, when switching to aws_sigv4, or when aws_session_token_wo_version changes. Never written to plan or state. Requires Terraform 1.11 or later.
+        """
+        return pulumi.get(self, "aws_session_token_wo")
+
+    @aws_session_token_wo.setter
+    def aws_session_token_wo(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "aws_session_token_wo", value)
+
+    @_builtins.property
+    @pulumi.getter(name="awsSessionTokenWoVersion")
+    def aws_session_token_wo_version(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Version of aws_session_token_wo. Change it whenever aws_session_token_wo changes to trigger an update.
+        """
+        return pulumi.get(self, "aws_session_token_wo_version")
+
+    @aws_session_token_wo_version.setter
+    def aws_session_token_wo_version(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "aws_session_token_wo_version", value)
 
     @_builtins.property
     @pulumi.getter(name="clientAssertionSigningAlg")
@@ -1264,12 +1592,22 @@ class McpServer(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  alias: pulumi.Input[Optional[_builtins.str]] = None,
+                 allowed_tools: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  args: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  audience: pulumi.Input[Optional[_builtins.str]] = None,
                  auth_type: pulumi.Input[Optional[_builtins.str]] = None,
                  auth_value_wo: pulumi.Input[Optional[_builtins.str]] = None,
                  auth_value_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  authorization_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 aws_access_key_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 aws_region_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 aws_role_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 aws_secret_access_key_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 aws_secret_access_key_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
+                 aws_service_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 aws_session_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 aws_session_token_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 aws_session_token_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  client_assertion_signing_alg: pulumi.Input[Optional[_builtins.str]] = None,
                  client_id: pulumi.Input[Optional[_builtins.str]] = None,
                  client_private_key_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1454,6 +1792,22 @@ class McpServer(pulumi.CustomResource):
 
         The proxy encrypts the credentials at rest and never returns them on read, so the only copy outside the proxy is the variable you pass in.
 
+        ### AWS SigV4 MCP Server with Allowed Tools
+
+        ```python
+        import pulumi
+        import pulumi_litellm as litellm
+
+        agentcore = litellm.McpServer("agentcore",
+            server_name="agentcore_gateway",
+            url="https://<gateway-id>.gateway.bedrock-agentcore.us-east-1.amazonaws.com/mcp",
+            transport="http",
+            auth_type="aws_sigv4",
+            aws_region_name="us-east-1",
+            aws_service_name="bedrock-agentcore",
+            allowed_tools=["ws___WebSearch"])
+        ```
+
         ## Transport Types
 
         ### HTTP Transport
@@ -1491,11 +1845,23 @@ class McpServer(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] alias: Alias for the MCP server
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_tools: List of tool names allowed to be called on this MCP server
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] args: Arguments for the command (stdio transport)
         :param pulumi.Input[_builtins.str] auth_type: Authentication type the proxy uses against this server (none, api_key, bearer_token, basic, authorization, oauth2, aws_sigv4, token, oauth2_token_exchange, oauth2_id_jag, true_passthrough, oauth_delegate)
         :param pulumi.Input[_builtins.str] auth_value_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Write-only credential for api_key, bearer_token, basic and authorization auth types (the token or user:password). Sent to the proxy on every apply and never written to plan or state. Requires Terraform 1.11 or later. Bump auth_value_wo_version to push a new value.
         :param pulumi.Input[_builtins.int] auth_value_wo_version: Version of auth_value_wo. Change it whenever auth_value_wo changes to trigger an update.
+        :param pulumi.Input[_builtins.str] aws_access_key_id: AWS access key ID for aws_sigv4 authentication
+        :param pulumi.Input[_builtins.str] aws_region_name: AWS region name used for aws_sigv4 request signing
+        :param pulumi.Input[_builtins.str] aws_role_name: AWS IAM role ARN to assume via STS for aws_sigv4 authentication
+        :param pulumi.Input[_builtins.str] aws_secret_access_key_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               Write-only AWS secret access key for aws_sigv4 authentication. Sent on creation, when switching to aws_sigv4, or when aws_secret_access_key_wo_version changes. Never written to plan or state. Requires Terraform 1.11 or later.
+        :param pulumi.Input[_builtins.int] aws_secret_access_key_wo_version: Version of aws_secret_access_key_wo. Change it whenever aws_secret_access_key_wo changes to trigger an update.
+        :param pulumi.Input[_builtins.str] aws_service_name: AWS service name used for aws_sigv4 request signing
+        :param pulumi.Input[_builtins.str] aws_session_name: Session name passed to STS AssumeRole when aws_role_name is set
+        :param pulumi.Input[_builtins.str] aws_session_token_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               Write-only AWS session token for temporary aws_sigv4 credentials. Sent on creation, when switching to aws_sigv4, or when aws_session_token_wo_version changes. Never written to plan or state. Requires Terraform 1.11 or later.
+        :param pulumi.Input[_builtins.int] aws_session_token_wo_version: Version of aws_session_token_wo. Change it whenever aws_session_token_wo changes to trigger an update.
         :param pulumi.Input[_builtins.str] client_id: OAuth 2.0 client id the proxy presents to the server's token endpoint (oauth2 auth types)
         :param pulumi.Input[_builtins.str] client_private_key_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
         :param pulumi.Input[_builtins.str] client_secret_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
@@ -1669,6 +2035,22 @@ class McpServer(pulumi.CustomResource):
 
         The proxy encrypts the credentials at rest and never returns them on read, so the only copy outside the proxy is the variable you pass in.
 
+        ### AWS SigV4 MCP Server with Allowed Tools
+
+        ```python
+        import pulumi
+        import pulumi_litellm as litellm
+
+        agentcore = litellm.McpServer("agentcore",
+            server_name="agentcore_gateway",
+            url="https://<gateway-id>.gateway.bedrock-agentcore.us-east-1.amazonaws.com/mcp",
+            transport="http",
+            auth_type="aws_sigv4",
+            aws_region_name="us-east-1",
+            aws_service_name="bedrock-agentcore",
+            allowed_tools=["ws___WebSearch"])
+        ```
+
         ## Transport Types
 
         ### HTTP Transport
@@ -1719,12 +2101,22 @@ class McpServer(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  alias: pulumi.Input[Optional[_builtins.str]] = None,
+                 allowed_tools: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  args: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  audience: pulumi.Input[Optional[_builtins.str]] = None,
                  auth_type: pulumi.Input[Optional[_builtins.str]] = None,
                  auth_value_wo: pulumi.Input[Optional[_builtins.str]] = None,
                  auth_value_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  authorization_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 aws_access_key_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 aws_region_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 aws_role_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 aws_secret_access_key_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 aws_secret_access_key_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
+                 aws_service_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 aws_session_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 aws_session_token_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 aws_session_token_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  client_assertion_signing_alg: pulumi.Input[Optional[_builtins.str]] = None,
                  client_id: pulumi.Input[Optional[_builtins.str]] = None,
                  client_private_key_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1767,12 +2159,22 @@ class McpServer(pulumi.CustomResource):
             __props__ = McpServerArgs.__new__(McpServerArgs)
 
             __props__.__dict__["alias"] = alias
+            __props__.__dict__["allowed_tools"] = allowed_tools
             __props__.__dict__["args"] = args
             __props__.__dict__["audience"] = audience
             __props__.__dict__["auth_type"] = auth_type
             __props__.__dict__["auth_value_wo"] = None if auth_value_wo is None else pulumi.Output.secret(auth_value_wo)
             __props__.__dict__["auth_value_wo_version"] = auth_value_wo_version
             __props__.__dict__["authorization_url"] = authorization_url
+            __props__.__dict__["aws_access_key_id"] = None if aws_access_key_id is None else pulumi.Output.secret(aws_access_key_id)
+            __props__.__dict__["aws_region_name"] = aws_region_name
+            __props__.__dict__["aws_role_name"] = aws_role_name
+            __props__.__dict__["aws_secret_access_key_wo"] = None if aws_secret_access_key_wo is None else pulumi.Output.secret(aws_secret_access_key_wo)
+            __props__.__dict__["aws_secret_access_key_wo_version"] = aws_secret_access_key_wo_version
+            __props__.__dict__["aws_service_name"] = aws_service_name
+            __props__.__dict__["aws_session_name"] = aws_session_name
+            __props__.__dict__["aws_session_token_wo"] = None if aws_session_token_wo is None else pulumi.Output.secret(aws_session_token_wo)
+            __props__.__dict__["aws_session_token_wo_version"] = aws_session_token_wo_version
             __props__.__dict__["client_assertion_signing_alg"] = client_assertion_signing_alg
             __props__.__dict__["client_id"] = client_id
             __props__.__dict__["client_private_key_id"] = client_private_key_id
@@ -1819,7 +2221,7 @@ class McpServer(pulumi.CustomResource):
             __props__.__dict__["status"] = None
             __props__.__dict__["updated_at"] = None
             __props__.__dict__["updated_by"] = None
-        secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["authValueWo", "clientPrivateKeyWo", "clientSecretWo", "env", "idJagResourceClientSecretWo"])
+        secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["authValueWo", "awsAccessKeyId", "awsSecretAccessKeyWo", "awsSessionTokenWo", "clientPrivateKeyWo", "clientSecretWo", "env", "idJagResourceClientSecretWo"])
         opts = pulumi.ResourceOptions.merge(opts, secret_opts)
         super(McpServer, __self__).__init__(
             'litellm:index/mcpServer:McpServer',
@@ -1832,12 +2234,22 @@ class McpServer(pulumi.CustomResource):
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             alias: pulumi.Input[Optional[_builtins.str]] = None,
+            allowed_tools: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             args: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             audience: pulumi.Input[Optional[_builtins.str]] = None,
             auth_type: pulumi.Input[Optional[_builtins.str]] = None,
             auth_value_wo: pulumi.Input[Optional[_builtins.str]] = None,
             auth_value_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
             authorization_url: pulumi.Input[Optional[_builtins.str]] = None,
+            aws_access_key_id: pulumi.Input[Optional[_builtins.str]] = None,
+            aws_region_name: pulumi.Input[Optional[_builtins.str]] = None,
+            aws_role_name: pulumi.Input[Optional[_builtins.str]] = None,
+            aws_secret_access_key_wo: pulumi.Input[Optional[_builtins.str]] = None,
+            aws_secret_access_key_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
+            aws_service_name: pulumi.Input[Optional[_builtins.str]] = None,
+            aws_session_name: pulumi.Input[Optional[_builtins.str]] = None,
+            aws_session_token_wo: pulumi.Input[Optional[_builtins.str]] = None,
+            aws_session_token_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
             client_assertion_signing_alg: pulumi.Input[Optional[_builtins.str]] = None,
             client_id: pulumi.Input[Optional[_builtins.str]] = None,
             client_private_key_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1886,11 +2298,23 @@ class McpServer(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] alias: Alias for the MCP server
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_tools: List of tool names allowed to be called on this MCP server
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] args: Arguments for the command (stdio transport)
         :param pulumi.Input[_builtins.str] auth_type: Authentication type the proxy uses against this server (none, api_key, bearer_token, basic, authorization, oauth2, aws_sigv4, token, oauth2_token_exchange, oauth2_id_jag, true_passthrough, oauth_delegate)
         :param pulumi.Input[_builtins.str] auth_value_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Write-only credential for api_key, bearer_token, basic and authorization auth types (the token or user:password). Sent to the proxy on every apply and never written to plan or state. Requires Terraform 1.11 or later. Bump auth_value_wo_version to push a new value.
         :param pulumi.Input[_builtins.int] auth_value_wo_version: Version of auth_value_wo. Change it whenever auth_value_wo changes to trigger an update.
+        :param pulumi.Input[_builtins.str] aws_access_key_id: AWS access key ID for aws_sigv4 authentication
+        :param pulumi.Input[_builtins.str] aws_region_name: AWS region name used for aws_sigv4 request signing
+        :param pulumi.Input[_builtins.str] aws_role_name: AWS IAM role ARN to assume via STS for aws_sigv4 authentication
+        :param pulumi.Input[_builtins.str] aws_secret_access_key_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               Write-only AWS secret access key for aws_sigv4 authentication. Sent on creation, when switching to aws_sigv4, or when aws_secret_access_key_wo_version changes. Never written to plan or state. Requires Terraform 1.11 or later.
+        :param pulumi.Input[_builtins.int] aws_secret_access_key_wo_version: Version of aws_secret_access_key_wo. Change it whenever aws_secret_access_key_wo changes to trigger an update.
+        :param pulumi.Input[_builtins.str] aws_service_name: AWS service name used for aws_sigv4 request signing
+        :param pulumi.Input[_builtins.str] aws_session_name: Session name passed to STS AssumeRole when aws_role_name is set
+        :param pulumi.Input[_builtins.str] aws_session_token_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+               Write-only AWS session token for temporary aws_sigv4 credentials. Sent on creation, when switching to aws_sigv4, or when aws_session_token_wo_version changes. Never written to plan or state. Requires Terraform 1.11 or later.
+        :param pulumi.Input[_builtins.int] aws_session_token_wo_version: Version of aws_session_token_wo. Change it whenever aws_session_token_wo changes to trigger an update.
         :param pulumi.Input[_builtins.str] client_id: OAuth 2.0 client id the proxy presents to the server's token endpoint (oauth2 auth types)
         :param pulumi.Input[_builtins.str] client_private_key_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
         :param pulumi.Input[_builtins.str] client_secret_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
@@ -1920,12 +2344,22 @@ class McpServer(pulumi.CustomResource):
         __props__ = _McpServerState.__new__(_McpServerState)
 
         __props__.__dict__["alias"] = alias
+        __props__.__dict__["allowed_tools"] = allowed_tools
         __props__.__dict__["args"] = args
         __props__.__dict__["audience"] = audience
         __props__.__dict__["auth_type"] = auth_type
         __props__.__dict__["auth_value_wo"] = auth_value_wo
         __props__.__dict__["auth_value_wo_version"] = auth_value_wo_version
         __props__.__dict__["authorization_url"] = authorization_url
+        __props__.__dict__["aws_access_key_id"] = aws_access_key_id
+        __props__.__dict__["aws_region_name"] = aws_region_name
+        __props__.__dict__["aws_role_name"] = aws_role_name
+        __props__.__dict__["aws_secret_access_key_wo"] = aws_secret_access_key_wo
+        __props__.__dict__["aws_secret_access_key_wo_version"] = aws_secret_access_key_wo_version
+        __props__.__dict__["aws_service_name"] = aws_service_name
+        __props__.__dict__["aws_session_name"] = aws_session_name
+        __props__.__dict__["aws_session_token_wo"] = aws_session_token_wo
+        __props__.__dict__["aws_session_token_wo_version"] = aws_session_token_wo_version
         __props__.__dict__["client_assertion_signing_alg"] = client_assertion_signing_alg
         __props__.__dict__["client_id"] = client_id
         __props__.__dict__["client_private_key_id"] = client_private_key_id
@@ -1972,12 +2406,22 @@ class McpServer(pulumi.CustomResource):
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             alias: pulumi.Input[Optional[_builtins.str]] = None,
+            allowed_tools: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             args: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             audience: pulumi.Input[Optional[_builtins.str]] = None,
             auth_type: pulumi.Input[Optional[_builtins.str]] = None,
             auth_value_wo: pulumi.Input[Optional[_builtins.str]] = None,
             auth_value_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
             authorization_url: pulumi.Input[Optional[_builtins.str]] = None,
+            aws_access_key_id: pulumi.Input[Optional[_builtins.str]] = None,
+            aws_region_name: pulumi.Input[Optional[_builtins.str]] = None,
+            aws_role_name: pulumi.Input[Optional[_builtins.str]] = None,
+            aws_secret_access_key_wo: pulumi.Input[Optional[_builtins.str]] = None,
+            aws_secret_access_key_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
+            aws_service_name: pulumi.Input[Optional[_builtins.str]] = None,
+            aws_session_name: pulumi.Input[Optional[_builtins.str]] = None,
+            aws_session_token_wo: pulumi.Input[Optional[_builtins.str]] = None,
+            aws_session_token_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
             client_assertion_signing_alg: pulumi.Input[Optional[_builtins.str]] = None,
             client_id: pulumi.Input[Optional[_builtins.str]] = None,
             client_private_key_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2020,12 +2464,22 @@ class McpServer(pulumi.CustomResource):
             url: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["alias"] = alias
+        __props__["allowedTools"] = allowed_tools
         __props__["args"] = args
         __props__["audience"] = audience
         __props__["authType"] = auth_type
         __props__["authValueWo"] = auth_value_wo
         __props__["authValueWoVersion"] = auth_value_wo_version
         __props__["authorizationUrl"] = authorization_url
+        __props__["awsAccessKeyId"] = aws_access_key_id
+        __props__["awsRegionName"] = aws_region_name
+        __props__["awsRoleName"] = aws_role_name
+        __props__["awsSecretAccessKeyWo"] = aws_secret_access_key_wo
+        __props__["awsSecretAccessKeyWoVersion"] = aws_secret_access_key_wo_version
+        __props__["awsServiceName"] = aws_service_name
+        __props__["awsSessionName"] = aws_session_name
+        __props__["awsSessionTokenWo"] = aws_session_token_wo
+        __props__["awsSessionTokenWoVersion"] = aws_session_token_wo_version
         __props__["clientAssertionSigningAlg"] = client_assertion_signing_alg
         __props__["clientId"] = client_id
         __props__["clientPrivateKeyId"] = client_private_key_id
@@ -2077,6 +2531,14 @@ class McpServer(pulumi.CustomResource):
         return pulumi.get(self, "alias")
 
     @_builtins.property
+    @pulumi.getter(name="allowedTools")
+    def allowed_tools(self) -> pulumi.Output[Sequence[_builtins.str]]:
+        """
+        List of tool names allowed to be called on this MCP server
+        """
+        return pulumi.get(self, "allowed_tools")
+
+    @_builtins.property
     @pulumi.getter
     def args(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
         """
@@ -2118,6 +2580,80 @@ class McpServer(pulumi.CustomResource):
     @pulumi.getter(name="authorizationUrl")
     def authorization_url(self) -> pulumi.Output[_builtins.str]:
         return pulumi.get(self, "authorization_url")
+
+    @_builtins.property
+    @pulumi.getter(name="awsAccessKeyId")
+    def aws_access_key_id(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        AWS access key ID for aws_sigv4 authentication
+        """
+        return pulumi.get(self, "aws_access_key_id")
+
+    @_builtins.property
+    @pulumi.getter(name="awsRegionName")
+    def aws_region_name(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        AWS region name used for aws_sigv4 request signing
+        """
+        return pulumi.get(self, "aws_region_name")
+
+    @_builtins.property
+    @pulumi.getter(name="awsRoleName")
+    def aws_role_name(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        AWS IAM role ARN to assume via STS for aws_sigv4 authentication
+        """
+        return pulumi.get(self, "aws_role_name")
+
+    @_builtins.property
+    @pulumi.getter(name="awsSecretAccessKeyWo")
+    def aws_secret_access_key_wo(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        Write-only AWS secret access key for aws_sigv4 authentication. Sent on creation, when switching to aws_sigv4, or when aws_secret_access_key_wo_version changes. Never written to plan or state. Requires Terraform 1.11 or later.
+        """
+        return pulumi.get(self, "aws_secret_access_key_wo")
+
+    @_builtins.property
+    @pulumi.getter(name="awsSecretAccessKeyWoVersion")
+    def aws_secret_access_key_wo_version(self) -> pulumi.Output[Optional[_builtins.int]]:
+        """
+        Version of aws_secret_access_key_wo. Change it whenever aws_secret_access_key_wo changes to trigger an update.
+        """
+        return pulumi.get(self, "aws_secret_access_key_wo_version")
+
+    @_builtins.property
+    @pulumi.getter(name="awsServiceName")
+    def aws_service_name(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        AWS service name used for aws_sigv4 request signing
+        """
+        return pulumi.get(self, "aws_service_name")
+
+    @_builtins.property
+    @pulumi.getter(name="awsSessionName")
+    def aws_session_name(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        Session name passed to STS AssumeRole when aws_role_name is set
+        """
+        return pulumi.get(self, "aws_session_name")
+
+    @_builtins.property
+    @pulumi.getter(name="awsSessionTokenWo")
+    def aws_session_token_wo(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        Write-only AWS session token for temporary aws_sigv4 credentials. Sent on creation, when switching to aws_sigv4, or when aws_session_token_wo_version changes. Never written to plan or state. Requires Terraform 1.11 or later.
+        """
+        return pulumi.get(self, "aws_session_token_wo")
+
+    @_builtins.property
+    @pulumi.getter(name="awsSessionTokenWoVersion")
+    def aws_session_token_wo_version(self) -> pulumi.Output[Optional[_builtins.int]]:
+        """
+        Version of aws_session_token_wo. Change it whenever aws_session_token_wo changes to trigger an update.
+        """
+        return pulumi.get(self, "aws_session_token_wo_version")
 
     @_builtins.property
     @pulumi.getter(name="clientAssertionSigningAlg")

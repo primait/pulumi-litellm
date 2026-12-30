@@ -1088,6 +1088,112 @@ func (o TeamMemberAddMemberArrayOutput) Index(i pulumi.IntInput) TeamMemberAddMe
 	}).(TeamMemberAddMemberOutput)
 }
 
+type TeamRouterSettingsFallback struct {
+	// Ordered list of at least one fallback model name.
+	FallbackModels []string `pulumi:"fallbackModels"`
+	// Primary model name to configure fallbacks for.
+	Model string `pulumi:"model"`
+}
+
+// TeamRouterSettingsFallbackInput is an input type that accepts TeamRouterSettingsFallbackArgs and TeamRouterSettingsFallbackOutput values.
+// You can construct a concrete instance of `TeamRouterSettingsFallbackInput` via:
+//
+//	TeamRouterSettingsFallbackArgs{...}
+type TeamRouterSettingsFallbackInput interface {
+	pulumi.Input
+
+	ToTeamRouterSettingsFallbackOutput() TeamRouterSettingsFallbackOutput
+	ToTeamRouterSettingsFallbackOutputWithContext(context.Context) TeamRouterSettingsFallbackOutput
+}
+
+type TeamRouterSettingsFallbackArgs struct {
+	// Ordered list of at least one fallback model name.
+	FallbackModels pulumi.StringArrayInput `pulumi:"fallbackModels"`
+	// Primary model name to configure fallbacks for.
+	Model pulumi.StringInput `pulumi:"model"`
+}
+
+func (TeamRouterSettingsFallbackArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TeamRouterSettingsFallback)(nil)).Elem()
+}
+
+func (i TeamRouterSettingsFallbackArgs) ToTeamRouterSettingsFallbackOutput() TeamRouterSettingsFallbackOutput {
+	return i.ToTeamRouterSettingsFallbackOutputWithContext(context.Background())
+}
+
+func (i TeamRouterSettingsFallbackArgs) ToTeamRouterSettingsFallbackOutputWithContext(ctx context.Context) TeamRouterSettingsFallbackOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TeamRouterSettingsFallbackOutput)
+}
+
+// TeamRouterSettingsFallbackArrayInput is an input type that accepts TeamRouterSettingsFallbackArray and TeamRouterSettingsFallbackArrayOutput values.
+// You can construct a concrete instance of `TeamRouterSettingsFallbackArrayInput` via:
+//
+//	TeamRouterSettingsFallbackArray{ TeamRouterSettingsFallbackArgs{...} }
+type TeamRouterSettingsFallbackArrayInput interface {
+	pulumi.Input
+
+	ToTeamRouterSettingsFallbackArrayOutput() TeamRouterSettingsFallbackArrayOutput
+	ToTeamRouterSettingsFallbackArrayOutputWithContext(context.Context) TeamRouterSettingsFallbackArrayOutput
+}
+
+type TeamRouterSettingsFallbackArray []TeamRouterSettingsFallbackInput
+
+func (TeamRouterSettingsFallbackArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]TeamRouterSettingsFallback)(nil)).Elem()
+}
+
+func (i TeamRouterSettingsFallbackArray) ToTeamRouterSettingsFallbackArrayOutput() TeamRouterSettingsFallbackArrayOutput {
+	return i.ToTeamRouterSettingsFallbackArrayOutputWithContext(context.Background())
+}
+
+func (i TeamRouterSettingsFallbackArray) ToTeamRouterSettingsFallbackArrayOutputWithContext(ctx context.Context) TeamRouterSettingsFallbackArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TeamRouterSettingsFallbackArrayOutput)
+}
+
+type TeamRouterSettingsFallbackOutput struct{ *pulumi.OutputState }
+
+func (TeamRouterSettingsFallbackOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TeamRouterSettingsFallback)(nil)).Elem()
+}
+
+func (o TeamRouterSettingsFallbackOutput) ToTeamRouterSettingsFallbackOutput() TeamRouterSettingsFallbackOutput {
+	return o
+}
+
+func (o TeamRouterSettingsFallbackOutput) ToTeamRouterSettingsFallbackOutputWithContext(ctx context.Context) TeamRouterSettingsFallbackOutput {
+	return o
+}
+
+// Ordered list of at least one fallback model name.
+func (o TeamRouterSettingsFallbackOutput) FallbackModels() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v TeamRouterSettingsFallback) []string { return v.FallbackModels }).(pulumi.StringArrayOutput)
+}
+
+// Primary model name to configure fallbacks for.
+func (o TeamRouterSettingsFallbackOutput) Model() pulumi.StringOutput {
+	return o.ApplyT(func(v TeamRouterSettingsFallback) string { return v.Model }).(pulumi.StringOutput)
+}
+
+type TeamRouterSettingsFallbackArrayOutput struct{ *pulumi.OutputState }
+
+func (TeamRouterSettingsFallbackArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]TeamRouterSettingsFallback)(nil)).Elem()
+}
+
+func (o TeamRouterSettingsFallbackArrayOutput) ToTeamRouterSettingsFallbackArrayOutput() TeamRouterSettingsFallbackArrayOutput {
+	return o
+}
+
+func (o TeamRouterSettingsFallbackArrayOutput) ToTeamRouterSettingsFallbackArrayOutputWithContext(ctx context.Context) TeamRouterSettingsFallbackArrayOutput {
+	return o
+}
+
+func (o TeamRouterSettingsFallbackArrayOutput) Index(i pulumi.IntInput) TeamRouterSettingsFallbackOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) TeamRouterSettingsFallback {
+		return vs[0].([]TeamRouterSettingsFallback)[vs[1].(int)]
+	}).(TeamRouterSettingsFallbackOutput)
+}
+
 type GetAccessGroupsAccessGroup struct {
 	// The access group name.
 	AccessGroup string `pulumi:"accessGroup"`
@@ -3900,6 +4006,106 @@ func (o GetTagsTagArrayOutput) Index(i pulumi.IntInput) GetTagsTagOutput {
 	}).(GetTagsTagOutput)
 }
 
+type GetTeamRouterSettingsFallback struct {
+	FallbackModels []string `pulumi:"fallbackModels"`
+	Model          string   `pulumi:"model"`
+}
+
+// GetTeamRouterSettingsFallbackInput is an input type that accepts GetTeamRouterSettingsFallbackArgs and GetTeamRouterSettingsFallbackOutput values.
+// You can construct a concrete instance of `GetTeamRouterSettingsFallbackInput` via:
+//
+//	GetTeamRouterSettingsFallbackArgs{...}
+type GetTeamRouterSettingsFallbackInput interface {
+	pulumi.Input
+
+	ToGetTeamRouterSettingsFallbackOutput() GetTeamRouterSettingsFallbackOutput
+	ToGetTeamRouterSettingsFallbackOutputWithContext(context.Context) GetTeamRouterSettingsFallbackOutput
+}
+
+type GetTeamRouterSettingsFallbackArgs struct {
+	FallbackModels pulumi.StringArrayInput `pulumi:"fallbackModels"`
+	Model          pulumi.StringInput      `pulumi:"model"`
+}
+
+func (GetTeamRouterSettingsFallbackArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTeamRouterSettingsFallback)(nil)).Elem()
+}
+
+func (i GetTeamRouterSettingsFallbackArgs) ToGetTeamRouterSettingsFallbackOutput() GetTeamRouterSettingsFallbackOutput {
+	return i.ToGetTeamRouterSettingsFallbackOutputWithContext(context.Background())
+}
+
+func (i GetTeamRouterSettingsFallbackArgs) ToGetTeamRouterSettingsFallbackOutputWithContext(ctx context.Context) GetTeamRouterSettingsFallbackOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetTeamRouterSettingsFallbackOutput)
+}
+
+// GetTeamRouterSettingsFallbackArrayInput is an input type that accepts GetTeamRouterSettingsFallbackArray and GetTeamRouterSettingsFallbackArrayOutput values.
+// You can construct a concrete instance of `GetTeamRouterSettingsFallbackArrayInput` via:
+//
+//	GetTeamRouterSettingsFallbackArray{ GetTeamRouterSettingsFallbackArgs{...} }
+type GetTeamRouterSettingsFallbackArrayInput interface {
+	pulumi.Input
+
+	ToGetTeamRouterSettingsFallbackArrayOutput() GetTeamRouterSettingsFallbackArrayOutput
+	ToGetTeamRouterSettingsFallbackArrayOutputWithContext(context.Context) GetTeamRouterSettingsFallbackArrayOutput
+}
+
+type GetTeamRouterSettingsFallbackArray []GetTeamRouterSettingsFallbackInput
+
+func (GetTeamRouterSettingsFallbackArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetTeamRouterSettingsFallback)(nil)).Elem()
+}
+
+func (i GetTeamRouterSettingsFallbackArray) ToGetTeamRouterSettingsFallbackArrayOutput() GetTeamRouterSettingsFallbackArrayOutput {
+	return i.ToGetTeamRouterSettingsFallbackArrayOutputWithContext(context.Background())
+}
+
+func (i GetTeamRouterSettingsFallbackArray) ToGetTeamRouterSettingsFallbackArrayOutputWithContext(ctx context.Context) GetTeamRouterSettingsFallbackArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetTeamRouterSettingsFallbackArrayOutput)
+}
+
+type GetTeamRouterSettingsFallbackOutput struct{ *pulumi.OutputState }
+
+func (GetTeamRouterSettingsFallbackOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTeamRouterSettingsFallback)(nil)).Elem()
+}
+
+func (o GetTeamRouterSettingsFallbackOutput) ToGetTeamRouterSettingsFallbackOutput() GetTeamRouterSettingsFallbackOutput {
+	return o
+}
+
+func (o GetTeamRouterSettingsFallbackOutput) ToGetTeamRouterSettingsFallbackOutputWithContext(ctx context.Context) GetTeamRouterSettingsFallbackOutput {
+	return o
+}
+
+func (o GetTeamRouterSettingsFallbackOutput) FallbackModels() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetTeamRouterSettingsFallback) []string { return v.FallbackModels }).(pulumi.StringArrayOutput)
+}
+
+func (o GetTeamRouterSettingsFallbackOutput) Model() pulumi.StringOutput {
+	return o.ApplyT(func(v GetTeamRouterSettingsFallback) string { return v.Model }).(pulumi.StringOutput)
+}
+
+type GetTeamRouterSettingsFallbackArrayOutput struct{ *pulumi.OutputState }
+
+func (GetTeamRouterSettingsFallbackArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetTeamRouterSettingsFallback)(nil)).Elem()
+}
+
+func (o GetTeamRouterSettingsFallbackArrayOutput) ToGetTeamRouterSettingsFallbackArrayOutput() GetTeamRouterSettingsFallbackArrayOutput {
+	return o
+}
+
+func (o GetTeamRouterSettingsFallbackArrayOutput) ToGetTeamRouterSettingsFallbackArrayOutputWithContext(ctx context.Context) GetTeamRouterSettingsFallbackArrayOutput {
+	return o
+}
+
+func (o GetTeamRouterSettingsFallbackArrayOutput) Index(i pulumi.IntInput) GetTeamRouterSettingsFallbackOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetTeamRouterSettingsFallback {
+		return vs[0].([]GetTeamRouterSettingsFallback)[vs[1].(int)]
+	}).(GetTeamRouterSettingsFallbackOutput)
+}
+
 type GetTeamsTeam struct {
 	// Whether the team is blocked.
 	Blocked bool `pulumi:"blocked"`
@@ -4469,6 +4675,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*TeamLoggingCallbackArrayInput)(nil)).Elem(), TeamLoggingCallbackArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TeamMemberAddMemberInput)(nil)).Elem(), TeamMemberAddMemberArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TeamMemberAddMemberArrayInput)(nil)).Elem(), TeamMemberAddMemberArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TeamRouterSettingsFallbackInput)(nil)).Elem(), TeamRouterSettingsFallbackArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TeamRouterSettingsFallbackArrayInput)(nil)).Elem(), TeamRouterSettingsFallbackArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAccessGroupsAccessGroupInput)(nil)).Elem(), GetAccessGroupsAccessGroupArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAccessGroupsAccessGroupArrayInput)(nil)).Elem(), GetAccessGroupsAccessGroupArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAgentsAgentInput)(nil)).Elem(), GetAgentsAgentArgs{})
@@ -4501,6 +4709,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSkillsSkillAuthorArrayInput)(nil)).Elem(), GetSkillsSkillAuthorArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetTagsTagInput)(nil)).Elem(), GetTagsTagArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetTagsTagArrayInput)(nil)).Elem(), GetTagsTagArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetTeamRouterSettingsFallbackInput)(nil)).Elem(), GetTeamRouterSettingsFallbackArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetTeamRouterSettingsFallbackArrayInput)(nil)).Elem(), GetTeamRouterSettingsFallbackArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetTeamsTeamInput)(nil)).Elem(), GetTeamsTeamArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetTeamsTeamArrayInput)(nil)).Elem(), GetTeamsTeamArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetUnifiedAccessGroupsAccessGroupInput)(nil)).Elem(), GetUnifiedAccessGroupsAccessGroupArgs{})
@@ -4523,6 +4733,8 @@ func init() {
 	pulumi.RegisterOutputType(TeamLoggingCallbackArrayOutput{})
 	pulumi.RegisterOutputType(TeamMemberAddMemberOutput{})
 	pulumi.RegisterOutputType(TeamMemberAddMemberArrayOutput{})
+	pulumi.RegisterOutputType(TeamRouterSettingsFallbackOutput{})
+	pulumi.RegisterOutputType(TeamRouterSettingsFallbackArrayOutput{})
 	pulumi.RegisterOutputType(GetAccessGroupsAccessGroupOutput{})
 	pulumi.RegisterOutputType(GetAccessGroupsAccessGroupArrayOutput{})
 	pulumi.RegisterOutputType(GetAgentsAgentOutput{})
@@ -4555,6 +4767,8 @@ func init() {
 	pulumi.RegisterOutputType(GetSkillsSkillAuthorArrayOutput{})
 	pulumi.RegisterOutputType(GetTagsTagOutput{})
 	pulumi.RegisterOutputType(GetTagsTagArrayOutput{})
+	pulumi.RegisterOutputType(GetTeamRouterSettingsFallbackOutput{})
+	pulumi.RegisterOutputType(GetTeamRouterSettingsFallbackArrayOutput{})
 	pulumi.RegisterOutputType(GetTeamsTeamOutput{})
 	pulumi.RegisterOutputType(GetTeamsTeamArrayOutput{})
 	pulumi.RegisterOutputType(GetUnifiedAccessGroupsAccessGroupOutput{})

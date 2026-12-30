@@ -246,6 +246,40 @@ import (
 //
 // The proxy encrypts the credentials at rest and never returns them on read, so the only copy outside the proxy is the variable you pass in.
 //
+// ### AWS SigV4 MCP Server with Allowed Tools
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/primait/pulumi-litellm/sdk/go/litellm"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := litellm.NewMcpServer(ctx, "agentcore", &litellm.McpServerArgs{
+//				ServerName:     pulumi.String("agentcore_gateway"),
+//				Url:            pulumi.String("https://<gateway-id>.gateway.bedrock-agentcore.us-east-1.amazonaws.com/mcp"),
+//				Transport:      pulumi.String("http"),
+//				AuthType:       pulumi.String("aws_sigv4"),
+//				AwsRegionName:  pulumi.String("us-east-1"),
+//				AwsServiceName: pulumi.String("bedrock-agentcore"),
+//				AllowedTools: pulumi.StringArray{
+//					pulumi.String("ws___WebSearch"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
 // ## Transport Types
 //
 // ### HTTP Transport
@@ -283,6 +317,8 @@ type McpServer struct {
 
 	// Alias for the MCP server
 	Alias pulumi.StringOutput `pulumi:"alias"`
+	// List of tool names allowed to be called on this MCP server
+	AllowedTools pulumi.StringArrayOutput `pulumi:"allowedTools"`
 	// Arguments for the command (stdio transport)
 	Args     pulumi.StringArrayOutput `pulumi:"args"`
 	Audience pulumi.StringOutput      `pulumi:"audience"`
@@ -292,8 +328,28 @@ type McpServer struct {
 	// Write-only credential for api_key, bearer_token, basic and authorization auth types (the token or user:password). Sent to the proxy on every apply and never written to plan or state. Requires Terraform 1.11 or later. Bump authValueWoVersion to push a new value.
 	AuthValueWo pulumi.StringPtrOutput `pulumi:"authValueWo"`
 	// Version of auth_value_wo. Change it whenever authValueWo changes to trigger an update.
-	AuthValueWoVersion        pulumi.IntPtrOutput    `pulumi:"authValueWoVersion"`
-	AuthorizationUrl          pulumi.StringOutput    `pulumi:"authorizationUrl"`
+	AuthValueWoVersion pulumi.IntPtrOutput `pulumi:"authValueWoVersion"`
+	AuthorizationUrl   pulumi.StringOutput `pulumi:"authorizationUrl"`
+	// AWS access key ID for awsSigv4 authentication
+	AwsAccessKeyId pulumi.StringPtrOutput `pulumi:"awsAccessKeyId"`
+	// AWS region name used for awsSigv4 request signing
+	AwsRegionName pulumi.StringPtrOutput `pulumi:"awsRegionName"`
+	// AWS IAM role ARN to assume via STS for awsSigv4 authentication
+	AwsRoleName pulumi.StringPtrOutput `pulumi:"awsRoleName"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// Write-only AWS secret access key for awsSigv4 authentication. Sent on creation, when switching to aws_sigv4, or when awsSecretAccessKeyWoVersion changes. Never written to plan or state. Requires Terraform 1.11 or later.
+	AwsSecretAccessKeyWo pulumi.StringPtrOutput `pulumi:"awsSecretAccessKeyWo"`
+	// Version of aws_secret_access_key_wo. Change it whenever awsSecretAccessKeyWo changes to trigger an update.
+	AwsSecretAccessKeyWoVersion pulumi.IntPtrOutput `pulumi:"awsSecretAccessKeyWoVersion"`
+	// AWS service name used for awsSigv4 request signing
+	AwsServiceName pulumi.StringPtrOutput `pulumi:"awsServiceName"`
+	// Session name passed to STS AssumeRole when awsRoleName is set
+	AwsSessionName pulumi.StringPtrOutput `pulumi:"awsSessionName"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// Write-only AWS session token for temporary awsSigv4 credentials. Sent on creation, when switching to aws_sigv4, or when awsSessionTokenWoVersion changes. Never written to plan or state. Requires Terraform 1.11 or later.
+	AwsSessionTokenWo pulumi.StringPtrOutput `pulumi:"awsSessionTokenWo"`
+	// Version of aws_session_token_wo. Change it whenever awsSessionTokenWo changes to trigger an update.
+	AwsSessionTokenWoVersion  pulumi.IntPtrOutput    `pulumi:"awsSessionTokenWoVersion"`
 	ClientAssertionSigningAlg pulumi.StringPtrOutput `pulumi:"clientAssertionSigningAlg"`
 	// OAuth 2.0 client id the proxy presents to the server's token endpoint (oauth2 auth types)
 	ClientId           pulumi.StringPtrOutput `pulumi:"clientId"`
@@ -378,6 +434,15 @@ func NewMcpServer(ctx *pulumi.Context,
 	if args.AuthValueWo != nil {
 		args.AuthValueWo = pulumi.ToSecret(args.AuthValueWo).(pulumi.StringPtrInput)
 	}
+	if args.AwsAccessKeyId != nil {
+		args.AwsAccessKeyId = pulumi.ToSecret(args.AwsAccessKeyId).(pulumi.StringPtrInput)
+	}
+	if args.AwsSecretAccessKeyWo != nil {
+		args.AwsSecretAccessKeyWo = pulumi.ToSecret(args.AwsSecretAccessKeyWo).(pulumi.StringPtrInput)
+	}
+	if args.AwsSessionTokenWo != nil {
+		args.AwsSessionTokenWo = pulumi.ToSecret(args.AwsSessionTokenWo).(pulumi.StringPtrInput)
+	}
 	if args.ClientPrivateKeyWo != nil {
 		args.ClientPrivateKeyWo = pulumi.ToSecret(args.ClientPrivateKeyWo).(pulumi.StringPtrInput)
 	}
@@ -392,6 +457,9 @@ func NewMcpServer(ctx *pulumi.Context,
 	}
 	secrets := pulumi.AdditionalSecretOutputs([]string{
 		"authValueWo",
+		"awsAccessKeyId",
+		"awsSecretAccessKeyWo",
+		"awsSessionTokenWo",
 		"clientPrivateKeyWo",
 		"clientSecretWo",
 		"env",
@@ -423,6 +491,8 @@ func GetMcpServer(ctx *pulumi.Context,
 type mcpServerState struct {
 	// Alias for the MCP server
 	Alias *string `pulumi:"alias"`
+	// List of tool names allowed to be called on this MCP server
+	AllowedTools []string `pulumi:"allowedTools"`
 	// Arguments for the command (stdio transport)
 	Args     []string `pulumi:"args"`
 	Audience *string  `pulumi:"audience"`
@@ -432,8 +502,28 @@ type mcpServerState struct {
 	// Write-only credential for api_key, bearer_token, basic and authorization auth types (the token or user:password). Sent to the proxy on every apply and never written to plan or state. Requires Terraform 1.11 or later. Bump authValueWoVersion to push a new value.
 	AuthValueWo *string `pulumi:"authValueWo"`
 	// Version of auth_value_wo. Change it whenever authValueWo changes to trigger an update.
-	AuthValueWoVersion        *int    `pulumi:"authValueWoVersion"`
-	AuthorizationUrl          *string `pulumi:"authorizationUrl"`
+	AuthValueWoVersion *int    `pulumi:"authValueWoVersion"`
+	AuthorizationUrl   *string `pulumi:"authorizationUrl"`
+	// AWS access key ID for awsSigv4 authentication
+	AwsAccessKeyId *string `pulumi:"awsAccessKeyId"`
+	// AWS region name used for awsSigv4 request signing
+	AwsRegionName *string `pulumi:"awsRegionName"`
+	// AWS IAM role ARN to assume via STS for awsSigv4 authentication
+	AwsRoleName *string `pulumi:"awsRoleName"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// Write-only AWS secret access key for awsSigv4 authentication. Sent on creation, when switching to aws_sigv4, or when awsSecretAccessKeyWoVersion changes. Never written to plan or state. Requires Terraform 1.11 or later.
+	AwsSecretAccessKeyWo *string `pulumi:"awsSecretAccessKeyWo"`
+	// Version of aws_secret_access_key_wo. Change it whenever awsSecretAccessKeyWo changes to trigger an update.
+	AwsSecretAccessKeyWoVersion *int `pulumi:"awsSecretAccessKeyWoVersion"`
+	// AWS service name used for awsSigv4 request signing
+	AwsServiceName *string `pulumi:"awsServiceName"`
+	// Session name passed to STS AssumeRole when awsRoleName is set
+	AwsSessionName *string `pulumi:"awsSessionName"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// Write-only AWS session token for temporary awsSigv4 credentials. Sent on creation, when switching to aws_sigv4, or when awsSessionTokenWoVersion changes. Never written to plan or state. Requires Terraform 1.11 or later.
+	AwsSessionTokenWo *string `pulumi:"awsSessionTokenWo"`
+	// Version of aws_session_token_wo. Change it whenever awsSessionTokenWo changes to trigger an update.
+	AwsSessionTokenWoVersion  *int    `pulumi:"awsSessionTokenWoVersion"`
 	ClientAssertionSigningAlg *string `pulumi:"clientAssertionSigningAlg"`
 	// OAuth 2.0 client id the proxy presents to the server's token endpoint (oauth2 auth types)
 	ClientId           *string `pulumi:"clientId"`
@@ -502,6 +592,8 @@ type mcpServerState struct {
 type McpServerState struct {
 	// Alias for the MCP server
 	Alias pulumi.StringPtrInput
+	// List of tool names allowed to be called on this MCP server
+	AllowedTools pulumi.StringArrayInput
 	// Arguments for the command (stdio transport)
 	Args     pulumi.StringArrayInput
 	Audience pulumi.StringPtrInput
@@ -511,8 +603,28 @@ type McpServerState struct {
 	// Write-only credential for api_key, bearer_token, basic and authorization auth types (the token or user:password). Sent to the proxy on every apply and never written to plan or state. Requires Terraform 1.11 or later. Bump authValueWoVersion to push a new value.
 	AuthValueWo pulumi.StringPtrInput
 	// Version of auth_value_wo. Change it whenever authValueWo changes to trigger an update.
-	AuthValueWoVersion        pulumi.IntPtrInput
-	AuthorizationUrl          pulumi.StringPtrInput
+	AuthValueWoVersion pulumi.IntPtrInput
+	AuthorizationUrl   pulumi.StringPtrInput
+	// AWS access key ID for awsSigv4 authentication
+	AwsAccessKeyId pulumi.StringPtrInput
+	// AWS region name used for awsSigv4 request signing
+	AwsRegionName pulumi.StringPtrInput
+	// AWS IAM role ARN to assume via STS for awsSigv4 authentication
+	AwsRoleName pulumi.StringPtrInput
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// Write-only AWS secret access key for awsSigv4 authentication. Sent on creation, when switching to aws_sigv4, or when awsSecretAccessKeyWoVersion changes. Never written to plan or state. Requires Terraform 1.11 or later.
+	AwsSecretAccessKeyWo pulumi.StringPtrInput
+	// Version of aws_secret_access_key_wo. Change it whenever awsSecretAccessKeyWo changes to trigger an update.
+	AwsSecretAccessKeyWoVersion pulumi.IntPtrInput
+	// AWS service name used for awsSigv4 request signing
+	AwsServiceName pulumi.StringPtrInput
+	// Session name passed to STS AssumeRole when awsRoleName is set
+	AwsSessionName pulumi.StringPtrInput
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// Write-only AWS session token for temporary awsSigv4 credentials. Sent on creation, when switching to aws_sigv4, or when awsSessionTokenWoVersion changes. Never written to plan or state. Requires Terraform 1.11 or later.
+	AwsSessionTokenWo pulumi.StringPtrInput
+	// Version of aws_session_token_wo. Change it whenever awsSessionTokenWo changes to trigger an update.
+	AwsSessionTokenWoVersion  pulumi.IntPtrInput
 	ClientAssertionSigningAlg pulumi.StringPtrInput
 	// OAuth 2.0 client id the proxy presents to the server's token endpoint (oauth2 auth types)
 	ClientId           pulumi.StringPtrInput
@@ -591,6 +703,8 @@ func McpServerExists(ctx *pulumi.Context,
 type mcpServerArgs struct {
 	// Alias for the MCP server
 	Alias *string `pulumi:"alias"`
+	// List of tool names allowed to be called on this MCP server
+	AllowedTools []string `pulumi:"allowedTools"`
 	// Arguments for the command (stdio transport)
 	Args     []string `pulumi:"args"`
 	Audience *string  `pulumi:"audience"`
@@ -600,8 +714,28 @@ type mcpServerArgs struct {
 	// Write-only credential for api_key, bearer_token, basic and authorization auth types (the token or user:password). Sent to the proxy on every apply and never written to plan or state. Requires Terraform 1.11 or later. Bump authValueWoVersion to push a new value.
 	AuthValueWo *string `pulumi:"authValueWo"`
 	// Version of auth_value_wo. Change it whenever authValueWo changes to trigger an update.
-	AuthValueWoVersion        *int    `pulumi:"authValueWoVersion"`
-	AuthorizationUrl          *string `pulumi:"authorizationUrl"`
+	AuthValueWoVersion *int    `pulumi:"authValueWoVersion"`
+	AuthorizationUrl   *string `pulumi:"authorizationUrl"`
+	// AWS access key ID for awsSigv4 authentication
+	AwsAccessKeyId *string `pulumi:"awsAccessKeyId"`
+	// AWS region name used for awsSigv4 request signing
+	AwsRegionName *string `pulumi:"awsRegionName"`
+	// AWS IAM role ARN to assume via STS for awsSigv4 authentication
+	AwsRoleName *string `pulumi:"awsRoleName"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// Write-only AWS secret access key for awsSigv4 authentication. Sent on creation, when switching to aws_sigv4, or when awsSecretAccessKeyWoVersion changes. Never written to plan or state. Requires Terraform 1.11 or later.
+	AwsSecretAccessKeyWo *string `pulumi:"awsSecretAccessKeyWo"`
+	// Version of aws_secret_access_key_wo. Change it whenever awsSecretAccessKeyWo changes to trigger an update.
+	AwsSecretAccessKeyWoVersion *int `pulumi:"awsSecretAccessKeyWoVersion"`
+	// AWS service name used for awsSigv4 request signing
+	AwsServiceName *string `pulumi:"awsServiceName"`
+	// Session name passed to STS AssumeRole when awsRoleName is set
+	AwsSessionName *string `pulumi:"awsSessionName"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// Write-only AWS session token for temporary awsSigv4 credentials. Sent on creation, when switching to aws_sigv4, or when awsSessionTokenWoVersion changes. Never written to plan or state. Requires Terraform 1.11 or later.
+	AwsSessionTokenWo *string `pulumi:"awsSessionTokenWo"`
+	// Version of aws_session_token_wo. Change it whenever awsSessionTokenWo changes to trigger an update.
+	AwsSessionTokenWoVersion  *int    `pulumi:"awsSessionTokenWoVersion"`
 	ClientAssertionSigningAlg *string `pulumi:"clientAssertionSigningAlg"`
 	// OAuth 2.0 client id the proxy presents to the server's token endpoint (oauth2 auth types)
 	ClientId           *string `pulumi:"clientId"`
@@ -655,6 +789,8 @@ type mcpServerArgs struct {
 type McpServerArgs struct {
 	// Alias for the MCP server
 	Alias pulumi.StringPtrInput
+	// List of tool names allowed to be called on this MCP server
+	AllowedTools pulumi.StringArrayInput
 	// Arguments for the command (stdio transport)
 	Args     pulumi.StringArrayInput
 	Audience pulumi.StringPtrInput
@@ -664,8 +800,28 @@ type McpServerArgs struct {
 	// Write-only credential for api_key, bearer_token, basic and authorization auth types (the token or user:password). Sent to the proxy on every apply and never written to plan or state. Requires Terraform 1.11 or later. Bump authValueWoVersion to push a new value.
 	AuthValueWo pulumi.StringPtrInput
 	// Version of auth_value_wo. Change it whenever authValueWo changes to trigger an update.
-	AuthValueWoVersion        pulumi.IntPtrInput
-	AuthorizationUrl          pulumi.StringPtrInput
+	AuthValueWoVersion pulumi.IntPtrInput
+	AuthorizationUrl   pulumi.StringPtrInput
+	// AWS access key ID for awsSigv4 authentication
+	AwsAccessKeyId pulumi.StringPtrInput
+	// AWS region name used for awsSigv4 request signing
+	AwsRegionName pulumi.StringPtrInput
+	// AWS IAM role ARN to assume via STS for awsSigv4 authentication
+	AwsRoleName pulumi.StringPtrInput
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// Write-only AWS secret access key for awsSigv4 authentication. Sent on creation, when switching to aws_sigv4, or when awsSecretAccessKeyWoVersion changes. Never written to plan or state. Requires Terraform 1.11 or later.
+	AwsSecretAccessKeyWo pulumi.StringPtrInput
+	// Version of aws_secret_access_key_wo. Change it whenever awsSecretAccessKeyWo changes to trigger an update.
+	AwsSecretAccessKeyWoVersion pulumi.IntPtrInput
+	// AWS service name used for awsSigv4 request signing
+	AwsServiceName pulumi.StringPtrInput
+	// Session name passed to STS AssumeRole when awsRoleName is set
+	AwsSessionName pulumi.StringPtrInput
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// Write-only AWS session token for temporary awsSigv4 credentials. Sent on creation, when switching to aws_sigv4, or when awsSessionTokenWoVersion changes. Never written to plan or state. Requires Terraform 1.11 or later.
+	AwsSessionTokenWo pulumi.StringPtrInput
+	// Version of aws_session_token_wo. Change it whenever awsSessionTokenWo changes to trigger an update.
+	AwsSessionTokenWoVersion  pulumi.IntPtrInput
 	ClientAssertionSigningAlg pulumi.StringPtrInput
 	// OAuth 2.0 client id the proxy presents to the server's token endpoint (oauth2 auth types)
 	ClientId           pulumi.StringPtrInput
@@ -807,6 +963,11 @@ func (o McpServerOutput) Alias() pulumi.StringOutput {
 	return o.ApplyT(func(v *McpServer) pulumi.StringOutput { return v.Alias }).(pulumi.StringOutput)
 }
 
+// List of tool names allowed to be called on this MCP server
+func (o McpServerOutput) AllowedTools() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *McpServer) pulumi.StringArrayOutput { return v.AllowedTools }).(pulumi.StringArrayOutput)
+}
+
 // Arguments for the command (stdio transport)
 func (o McpServerOutput) Args() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *McpServer) pulumi.StringArrayOutput { return v.Args }).(pulumi.StringArrayOutput)
@@ -834,6 +995,53 @@ func (o McpServerOutput) AuthValueWoVersion() pulumi.IntPtrOutput {
 
 func (o McpServerOutput) AuthorizationUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v *McpServer) pulumi.StringOutput { return v.AuthorizationUrl }).(pulumi.StringOutput)
+}
+
+// AWS access key ID for awsSigv4 authentication
+func (o McpServerOutput) AwsAccessKeyId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *McpServer) pulumi.StringPtrOutput { return v.AwsAccessKeyId }).(pulumi.StringPtrOutput)
+}
+
+// AWS region name used for awsSigv4 request signing
+func (o McpServerOutput) AwsRegionName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *McpServer) pulumi.StringPtrOutput { return v.AwsRegionName }).(pulumi.StringPtrOutput)
+}
+
+// AWS IAM role ARN to assume via STS for awsSigv4 authentication
+func (o McpServerOutput) AwsRoleName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *McpServer) pulumi.StringPtrOutput { return v.AwsRoleName }).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// Write-only AWS secret access key for awsSigv4 authentication. Sent on creation, when switching to aws_sigv4, or when awsSecretAccessKeyWoVersion changes. Never written to plan or state. Requires Terraform 1.11 or later.
+func (o McpServerOutput) AwsSecretAccessKeyWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *McpServer) pulumi.StringPtrOutput { return v.AwsSecretAccessKeyWo }).(pulumi.StringPtrOutput)
+}
+
+// Version of aws_secret_access_key_wo. Change it whenever awsSecretAccessKeyWo changes to trigger an update.
+func (o McpServerOutput) AwsSecretAccessKeyWoVersion() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *McpServer) pulumi.IntPtrOutput { return v.AwsSecretAccessKeyWoVersion }).(pulumi.IntPtrOutput)
+}
+
+// AWS service name used for awsSigv4 request signing
+func (o McpServerOutput) AwsServiceName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *McpServer) pulumi.StringPtrOutput { return v.AwsServiceName }).(pulumi.StringPtrOutput)
+}
+
+// Session name passed to STS AssumeRole when awsRoleName is set
+func (o McpServerOutput) AwsSessionName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *McpServer) pulumi.StringPtrOutput { return v.AwsSessionName }).(pulumi.StringPtrOutput)
+}
+
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// Write-only AWS session token for temporary awsSigv4 credentials. Sent on creation, when switching to aws_sigv4, or when awsSessionTokenWoVersion changes. Never written to plan or state. Requires Terraform 1.11 or later.
+func (o McpServerOutput) AwsSessionTokenWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *McpServer) pulumi.StringPtrOutput { return v.AwsSessionTokenWo }).(pulumi.StringPtrOutput)
+}
+
+// Version of aws_session_token_wo. Change it whenever awsSessionTokenWo changes to trigger an update.
+func (o McpServerOutput) AwsSessionTokenWoVersion() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *McpServer) pulumi.IntPtrOutput { return v.AwsSessionTokenWoVersion }).(pulumi.IntPtrOutput)
 }
 
 func (o McpServerOutput) ClientAssertionSigningAlg() pulumi.StringPtrOutput {

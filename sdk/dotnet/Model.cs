@@ -266,6 +266,18 @@ namespace Pulumi.Litellm
         public Output<string> BaseModel { get; private set; } = null!;
 
         /// <summary>
+        /// float. Cost per million cache-creation input tokens. The provider converts this to a per-token cost (`CacheCreationInputTokenCost`) sent to the API and reads it back for drift detection. Supports explicit `0`.
+        /// </summary>
+        [Output("cacheCreationInputCostPerMillionTokens")]
+        public Output<double?> CacheCreationInputCostPerMillionTokens { get; private set; } = null!;
+
+        /// <summary>
+        /// float. Cost per million cache-read input tokens. The provider converts this to a per-token cost (`CacheReadInputTokenCost`) sent to the API and reads it back for drift detection. Supports explicit `0`.
+        /// </summary>
+        [Output("cacheReadInputCostPerMillionTokens")]
+        public Output<double?> CacheReadInputCostPerMillionTokens { get; private set; } = null!;
+
+        /// <summary>
         /// string. The LLM provider for this model (e.g., "openai", "anthropic", "azure", "bedrock").
         /// </summary>
         [Output("customLlmProvider")]
@@ -278,7 +290,7 @@ namespace Pulumi.Litellm
         public Output<string?> DisplayName { get; private set; } = null!;
 
         /// <summary>
-        /// float. Cost per million input tokens. The provider converts this to a per-token cost sent to the API.
+        /// float. Cost per million input tokens. The provider converts this to a per-token cost (`InputCostPerToken`) sent to the API and reads it back for drift detection. Supports explicit `0`.
         /// </summary>
         [Output("inputCostPerMillionTokens")]
         public Output<double?> InputCostPerMillionTokens { get; private set; } = null!;
@@ -345,7 +357,7 @@ namespace Pulumi.Litellm
         public Output<string> ModelName { get; private set; } = null!;
 
         /// <summary>
-        /// float. Cost per million output tokens. The provider converts this to a per-token cost sent to the API.
+        /// float. Cost per million output tokens. The provider converts this to a per-token cost (`OutputCostPerToken`) sent to the API and reads it back for drift detection. Supports explicit `0`.
         /// </summary>
         [Output("outputCostPerMillionTokens")]
         public Output<double?> OutputCostPerMillionTokens { get; private set; } = null!;
@@ -647,6 +659,18 @@ namespace Pulumi.Litellm
         public Input<string> BaseModel { get; set; } = null!;
 
         /// <summary>
+        /// float. Cost per million cache-creation input tokens. The provider converts this to a per-token cost (`CacheCreationInputTokenCost`) sent to the API and reads it back for drift detection. Supports explicit `0`.
+        /// </summary>
+        [Input("cacheCreationInputCostPerMillionTokens")]
+        public Input<double>? CacheCreationInputCostPerMillionTokens { get; set; }
+
+        /// <summary>
+        /// float. Cost per million cache-read input tokens. The provider converts this to a per-token cost (`CacheReadInputTokenCost`) sent to the API and reads it back for drift detection. Supports explicit `0`.
+        /// </summary>
+        [Input("cacheReadInputCostPerMillionTokens")]
+        public Input<double>? CacheReadInputCostPerMillionTokens { get; set; }
+
+        /// <summary>
         /// string. The LLM provider for this model (e.g., "openai", "anthropic", "azure", "bedrock").
         /// </summary>
         [Input("customLlmProvider", required: true)]
@@ -659,7 +683,7 @@ namespace Pulumi.Litellm
         public Input<string>? DisplayName { get; set; }
 
         /// <summary>
-        /// float. Cost per million input tokens. The provider converts this to a per-token cost sent to the API.
+        /// float. Cost per million input tokens. The provider converts this to a per-token cost (`InputCostPerToken`) sent to the API and reads it back for drift detection. Supports explicit `0`.
         /// </summary>
         [Input("inputCostPerMillionTokens")]
         public Input<double>? InputCostPerMillionTokens { get; set; }
@@ -746,7 +770,7 @@ namespace Pulumi.Litellm
         public Input<string> ModelName { get; set; } = null!;
 
         /// <summary>
-        /// float. Cost per million output tokens. The provider converts this to a per-token cost sent to the API.
+        /// float. Cost per million output tokens. The provider converts this to a per-token cost (`OutputCostPerToken`) sent to the API and reads it back for drift detection. Supports explicit `0`.
         /// </summary>
         [Input("outputCostPerMillionTokens")]
         public Input<double>? OutputCostPerMillionTokens { get; set; }
@@ -1035,6 +1059,18 @@ namespace Pulumi.Litellm
         public Input<string>? BaseModel { get; set; }
 
         /// <summary>
+        /// float. Cost per million cache-creation input tokens. The provider converts this to a per-token cost (`CacheCreationInputTokenCost`) sent to the API and reads it back for drift detection. Supports explicit `0`.
+        /// </summary>
+        [Input("cacheCreationInputCostPerMillionTokens")]
+        public Input<double>? CacheCreationInputCostPerMillionTokens { get; set; }
+
+        /// <summary>
+        /// float. Cost per million cache-read input tokens. The provider converts this to a per-token cost (`CacheReadInputTokenCost`) sent to the API and reads it back for drift detection. Supports explicit `0`.
+        /// </summary>
+        [Input("cacheReadInputCostPerMillionTokens")]
+        public Input<double>? CacheReadInputCostPerMillionTokens { get; set; }
+
+        /// <summary>
         /// string. The LLM provider for this model (e.g., "openai", "anthropic", "azure", "bedrock").
         /// </summary>
         [Input("customLlmProvider")]
@@ -1047,7 +1083,7 @@ namespace Pulumi.Litellm
         public Input<string>? DisplayName { get; set; }
 
         /// <summary>
-        /// float. Cost per million input tokens. The provider converts this to a per-token cost sent to the API.
+        /// float. Cost per million input tokens. The provider converts this to a per-token cost (`InputCostPerToken`) sent to the API and reads it back for drift detection. Supports explicit `0`.
         /// </summary>
         [Input("inputCostPerMillionTokens")]
         public Input<double>? InputCostPerMillionTokens { get; set; }
@@ -1134,7 +1170,7 @@ namespace Pulumi.Litellm
         public Input<string>? ModelName { get; set; }
 
         /// <summary>
-        /// float. Cost per million output tokens. The provider converts this to a per-token cost sent to the API.
+        /// float. Cost per million output tokens. The provider converts this to a per-token cost (`OutputCostPerToken`) sent to the API and reads it back for drift detection. Supports explicit `0`.
         /// </summary>
         [Input("outputCostPerMillionTokens")]
         public Input<double>? OutputCostPerMillionTokens { get; set; }

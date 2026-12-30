@@ -219,6 +219,33 @@ namespace Pulumi.Litellm
     /// 
     /// The proxy encrypts the credentials at rest and never returns them on read, so the only copy outside the proxy is the variable you pass in.
     /// 
+    /// ### AWS SigV4 MCP Server with Allowed Tools
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Litellm = Pulumi.Litellm;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var agentcore = new Litellm.McpServer("agentcore", new()
+    ///     {
+    ///         ServerName = "agentcore_gateway",
+    ///         Url = "https://&lt;gateway-id&gt;.gateway.bedrock-agentcore.us-east-1.amazonaws.com/mcp",
+    ///         Transport = "http",
+    ///         AuthType = "aws_sigv4",
+    ///         AwsRegionName = "us-east-1",
+    ///         AwsServiceName = "bedrock-agentcore",
+    ///         AllowedTools = new[]
+    ///         {
+    ///             "ws___WebSearch",
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
     /// ## Transport Types
     /// 
     /// ### HTTP Transport
@@ -262,6 +289,12 @@ namespace Pulumi.Litellm
         public Output<string> Alias { get; private set; } = null!;
 
         /// <summary>
+        /// List of tool names allowed to be called on this MCP server
+        /// </summary>
+        [Output("allowedTools")]
+        public Output<ImmutableArray<string>> AllowedTools { get; private set; } = null!;
+
+        /// <summary>
         /// Arguments for the command (stdio transport)
         /// </summary>
         [Output("args")]
@@ -291,6 +324,62 @@ namespace Pulumi.Litellm
 
         [Output("authorizationUrl")]
         public Output<string> AuthorizationUrl { get; private set; } = null!;
+
+        /// <summary>
+        /// AWS access key ID for AwsSigv4 authentication
+        /// </summary>
+        [Output("awsAccessKeyId")]
+        public Output<string?> AwsAccessKeyId { get; private set; } = null!;
+
+        /// <summary>
+        /// AWS region name used for AwsSigv4 request signing
+        /// </summary>
+        [Output("awsRegionName")]
+        public Output<string?> AwsRegionName { get; private set; } = null!;
+
+        /// <summary>
+        /// AWS IAM role ARN to assume via STS for AwsSigv4 authentication
+        /// </summary>
+        [Output("awsRoleName")]
+        public Output<string?> AwsRoleName { get; private set; } = null!;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// Write-only AWS secret access key for AwsSigv4 authentication. Sent on creation, when switching to aws_sigv4, or when AwsSecretAccessKeyWoVersion changes. Never written to plan or state. Requires Terraform 1.11 or later.
+        /// </summary>
+        [Output("awsSecretAccessKeyWo")]
+        public Output<string?> AwsSecretAccessKeyWo { get; private set; } = null!;
+
+        /// <summary>
+        /// Version of aws_secret_access_key_wo. Change it whenever AwsSecretAccessKeyWo changes to trigger an update.
+        /// </summary>
+        [Output("awsSecretAccessKeyWoVersion")]
+        public Output<int?> AwsSecretAccessKeyWoVersion { get; private set; } = null!;
+
+        /// <summary>
+        /// AWS service name used for AwsSigv4 request signing
+        /// </summary>
+        [Output("awsServiceName")]
+        public Output<string?> AwsServiceName { get; private set; } = null!;
+
+        /// <summary>
+        /// Session name passed to STS AssumeRole when AwsRoleName is set
+        /// </summary>
+        [Output("awsSessionName")]
+        public Output<string?> AwsSessionName { get; private set; } = null!;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// Write-only AWS session token for temporary AwsSigv4 credentials. Sent on creation, when switching to aws_sigv4, or when AwsSessionTokenWoVersion changes. Never written to plan or state. Requires Terraform 1.11 or later.
+        /// </summary>
+        [Output("awsSessionTokenWo")]
+        public Output<string?> AwsSessionTokenWo { get; private set; } = null!;
+
+        /// <summary>
+        /// Version of aws_session_token_wo. Change it whenever AwsSessionTokenWo changes to trigger an update.
+        /// </summary>
+        [Output("awsSessionTokenWoVersion")]
+        public Output<int?> AwsSessionTokenWoVersion { get; private set; } = null!;
 
         [Output("clientAssertionSigningAlg")]
         public Output<string?> ClientAssertionSigningAlg { get; private set; } = null!;
@@ -506,6 +595,9 @@ namespace Pulumi.Litellm
                 AdditionalSecretOutputs =
                 {
                     "authValueWo",
+                    "awsAccessKeyId",
+                    "awsSecretAccessKeyWo",
+                    "awsSessionTokenWo",
                     "clientPrivateKeyWo",
                     "clientSecretWo",
                     "env",
@@ -539,6 +631,18 @@ namespace Pulumi.Litellm
         /// </summary>
         [Input("alias")]
         public Input<string>? Alias { get; set; }
+
+        [Input("allowedTools")]
+        private InputList<string>? _allowedTools;
+
+        /// <summary>
+        /// List of tool names allowed to be called on this MCP server
+        /// </summary>
+        public InputList<string> AllowedTools
+        {
+            get => _allowedTools ?? (_allowedTools = new InputList<string>());
+            set => _allowedTools = value;
+        }
 
         [Input("args")]
         private InputList<string>? _args;
@@ -586,6 +690,92 @@ namespace Pulumi.Litellm
 
         [Input("authorizationUrl")]
         public Input<string>? AuthorizationUrl { get; set; }
+
+        [Input("awsAccessKeyId")]
+        private Input<string>? _awsAccessKeyId;
+
+        /// <summary>
+        /// AWS access key ID for AwsSigv4 authentication
+        /// </summary>
+        public Input<string>? AwsAccessKeyId
+        {
+            get => _awsAccessKeyId;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _awsAccessKeyId = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// AWS region name used for AwsSigv4 request signing
+        /// </summary>
+        [Input("awsRegionName")]
+        public Input<string>? AwsRegionName { get; set; }
+
+        /// <summary>
+        /// AWS IAM role ARN to assume via STS for AwsSigv4 authentication
+        /// </summary>
+        [Input("awsRoleName")]
+        public Input<string>? AwsRoleName { get; set; }
+
+        [Input("awsSecretAccessKeyWo")]
+        private Input<string>? _awsSecretAccessKeyWo;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// Write-only AWS secret access key for AwsSigv4 authentication. Sent on creation, when switching to aws_sigv4, or when AwsSecretAccessKeyWoVersion changes. Never written to plan or state. Requires Terraform 1.11 or later.
+        /// </summary>
+        public Input<string>? AwsSecretAccessKeyWo
+        {
+            get => _awsSecretAccessKeyWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _awsSecretAccessKeyWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// Version of aws_secret_access_key_wo. Change it whenever AwsSecretAccessKeyWo changes to trigger an update.
+        /// </summary>
+        [Input("awsSecretAccessKeyWoVersion")]
+        public Input<int>? AwsSecretAccessKeyWoVersion { get; set; }
+
+        /// <summary>
+        /// AWS service name used for AwsSigv4 request signing
+        /// </summary>
+        [Input("awsServiceName")]
+        public Input<string>? AwsServiceName { get; set; }
+
+        /// <summary>
+        /// Session name passed to STS AssumeRole when AwsRoleName is set
+        /// </summary>
+        [Input("awsSessionName")]
+        public Input<string>? AwsSessionName { get; set; }
+
+        [Input("awsSessionTokenWo")]
+        private Input<string>? _awsSessionTokenWo;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// Write-only AWS session token for temporary AwsSigv4 credentials. Sent on creation, when switching to aws_sigv4, or when AwsSessionTokenWoVersion changes. Never written to plan or state. Requires Terraform 1.11 or later.
+        /// </summary>
+        public Input<string>? AwsSessionTokenWo
+        {
+            get => _awsSessionTokenWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _awsSessionTokenWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// Version of aws_session_token_wo. Change it whenever AwsSessionTokenWo changes to trigger an update.
+        /// </summary>
+        [Input("awsSessionTokenWoVersion")]
+        public Input<int>? AwsSessionTokenWoVersion { get; set; }
 
         [Input("clientAssertionSigningAlg")]
         public Input<string>? ClientAssertionSigningAlg { get; set; }
@@ -791,6 +981,18 @@ namespace Pulumi.Litellm
         [Input("alias")]
         public Input<string>? Alias { get; set; }
 
+        [Input("allowedTools")]
+        private InputList<string>? _allowedTools;
+
+        /// <summary>
+        /// List of tool names allowed to be called on this MCP server
+        /// </summary>
+        public InputList<string> AllowedTools
+        {
+            get => _allowedTools ?? (_allowedTools = new InputList<string>());
+            set => _allowedTools = value;
+        }
+
         [Input("args")]
         private InputList<string>? _args;
 
@@ -837,6 +1039,92 @@ namespace Pulumi.Litellm
 
         [Input("authorizationUrl")]
         public Input<string>? AuthorizationUrl { get; set; }
+
+        [Input("awsAccessKeyId")]
+        private Input<string>? _awsAccessKeyId;
+
+        /// <summary>
+        /// AWS access key ID for AwsSigv4 authentication
+        /// </summary>
+        public Input<string>? AwsAccessKeyId
+        {
+            get => _awsAccessKeyId;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _awsAccessKeyId = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// AWS region name used for AwsSigv4 request signing
+        /// </summary>
+        [Input("awsRegionName")]
+        public Input<string>? AwsRegionName { get; set; }
+
+        /// <summary>
+        /// AWS IAM role ARN to assume via STS for AwsSigv4 authentication
+        /// </summary>
+        [Input("awsRoleName")]
+        public Input<string>? AwsRoleName { get; set; }
+
+        [Input("awsSecretAccessKeyWo")]
+        private Input<string>? _awsSecretAccessKeyWo;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// Write-only AWS secret access key for AwsSigv4 authentication. Sent on creation, when switching to aws_sigv4, or when AwsSecretAccessKeyWoVersion changes. Never written to plan or state. Requires Terraform 1.11 or later.
+        /// </summary>
+        public Input<string>? AwsSecretAccessKeyWo
+        {
+            get => _awsSecretAccessKeyWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _awsSecretAccessKeyWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// Version of aws_secret_access_key_wo. Change it whenever AwsSecretAccessKeyWo changes to trigger an update.
+        /// </summary>
+        [Input("awsSecretAccessKeyWoVersion")]
+        public Input<int>? AwsSecretAccessKeyWoVersion { get; set; }
+
+        /// <summary>
+        /// AWS service name used for AwsSigv4 request signing
+        /// </summary>
+        [Input("awsServiceName")]
+        public Input<string>? AwsServiceName { get; set; }
+
+        /// <summary>
+        /// Session name passed to STS AssumeRole when AwsRoleName is set
+        /// </summary>
+        [Input("awsSessionName")]
+        public Input<string>? AwsSessionName { get; set; }
+
+        [Input("awsSessionTokenWo")]
+        private Input<string>? _awsSessionTokenWo;
+
+        /// <summary>
+        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+        /// Write-only AWS session token for temporary AwsSigv4 credentials. Sent on creation, when switching to aws_sigv4, or when AwsSessionTokenWoVersion changes. Never written to plan or state. Requires Terraform 1.11 or later.
+        /// </summary>
+        public Input<string>? AwsSessionTokenWo
+        {
+            get => _awsSessionTokenWo;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _awsSessionTokenWo = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// Version of aws_session_token_wo. Change it whenever AwsSessionTokenWo changes to trigger an update.
+        /// </summary>
+        [Input("awsSessionTokenWoVersion")]
+        public Input<int>? AwsSessionTokenWoVersion { get; set; }
 
         [Input("clientAssertionSigningAlg")]
         public Input<string>? ClientAssertionSigningAlg { get; set; }

@@ -13,6 +13,7 @@ if sys.version_info >= (3, 11):
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from . import _utilities
+from . import outputs
 
 __all__ = [
     'GetTeamResult',
@@ -26,7 +27,7 @@ class GetTeamResult:
     """
     A collection of values returned by getTeam.
     """
-    def __init__(__self__, blocked=None, budget_duration=None, created_at=None, id=None, max_budget=None, max_parallel_requests=None, metadata=None, models=None, organization_id=None, rpm_limit=None, soft_budget=None, soft_budget_alerting_emails=None, spend=None, tags=None, team_alias=None, team_id=None, team_member_permissions=None, tpm_limit=None, updated_at=None):
+    def __init__(__self__, blocked=None, budget_duration=None, created_at=None, id=None, max_budget=None, max_parallel_requests=None, metadata=None, models=None, organization_id=None, router_settings_fallbacks=None, rpm_limit=None, soft_budget=None, soft_budget_alerting_emails=None, spend=None, tags=None, team_alias=None, team_id=None, team_member_permissions=None, tpm_limit=None, updated_at=None):
         if blocked and not isinstance(blocked, bool):
             raise TypeError("Expected argument 'blocked' to be a bool")
         pulumi.set(__self__, "blocked", blocked)
@@ -54,6 +55,9 @@ class GetTeamResult:
         if organization_id and not isinstance(organization_id, str):
             raise TypeError("Expected argument 'organization_id' to be a str")
         pulumi.set(__self__, "organization_id", organization_id)
+        if router_settings_fallbacks and not isinstance(router_settings_fallbacks, list):
+            raise TypeError("Expected argument 'router_settings_fallbacks' to be a list")
+        pulumi.set(__self__, "router_settings_fallbacks", router_settings_fallbacks)
         if rpm_limit and not isinstance(rpm_limit, int):
             raise TypeError("Expected argument 'rpm_limit' to be a int")
         pulumi.set(__self__, "rpm_limit", rpm_limit)
@@ -158,6 +162,14 @@ class GetTeamResult:
         return pulumi.get(self, "organization_id")
 
     @_builtins.property
+    @pulumi.getter(name="routerSettingsFallbacks")
+    def router_settings_fallbacks(self) -> Sequence['outputs.GetTeamRouterSettingsFallbackResult']:
+        """
+        Team-scoped model fallback rules from `router_settings.fallbacks`, each with `model` and `fallback_models`.
+        """
+        return pulumi.get(self, "router_settings_fallbacks")
+
+    @_builtins.property
     @pulumi.getter(name="rpmLimit")
     def rpm_limit(self) -> _builtins.int:
         """
@@ -250,6 +262,7 @@ class AwaitableGetTeamResult(GetTeamResult):
             metadata=self.metadata,
             models=self.models,
             organization_id=self.organization_id,
+            router_settings_fallbacks=self.router_settings_fallbacks,
             rpm_limit=self.rpm_limit,
             soft_budget=self.soft_budget,
             soft_budget_alerting_emails=self.soft_budget_alerting_emails,
@@ -297,6 +310,7 @@ def get_team(team_id: Optional[_builtins.str] = None,
         metadata=pulumi.get(__ret__, 'metadata'),
         models=pulumi.get(__ret__, 'models'),
         organization_id=pulumi.get(__ret__, 'organization_id'),
+        router_settings_fallbacks=pulumi.get(__ret__, 'router_settings_fallbacks'),
         rpm_limit=pulumi.get(__ret__, 'rpm_limit'),
         soft_budget=pulumi.get(__ret__, 'soft_budget'),
         soft_budget_alerting_emails=pulumi.get(__ret__, 'soft_budget_alerting_emails'),
@@ -341,6 +355,7 @@ def get_team_output(team_id: pulumi.Input[Optional[_builtins.str]] = None,
         metadata=pulumi.get(__response__, 'metadata'),
         models=pulumi.get(__response__, 'models'),
         organization_id=pulumi.get(__response__, 'organization_id'),
+        router_settings_fallbacks=pulumi.get(__response__, 'router_settings_fallbacks'),
         rpm_limit=pulumi.get(__response__, 'rpm_limit'),
         soft_budget=pulumi.get(__response__, 'soft_budget'),
         soft_budget_alerting_emails=pulumi.get(__response__, 'soft_budget_alerting_emails'),

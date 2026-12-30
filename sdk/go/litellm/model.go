@@ -280,11 +280,15 @@ type Model struct {
 	AwsSessionName              pulumi.StringPtrOutput `pulumi:"awsSessionName"`
 	// string. The actual model identifier from the provider (e.g., "gpt-4", "claude-2").
 	BaseModel pulumi.StringOutput `pulumi:"baseModel"`
+	// float. Cost per million cache-creation input tokens. The provider converts this to a per-token cost (`cacheCreationInputTokenCost`) sent to the API and reads it back for drift detection. Supports explicit `0`.
+	CacheCreationInputCostPerMillionTokens pulumi.Float64PtrOutput `pulumi:"cacheCreationInputCostPerMillionTokens"`
+	// float. Cost per million cache-read input tokens. The provider converts this to a per-token cost (`cacheReadInputTokenCost`) sent to the API and reads it back for drift detection. Supports explicit `0`.
+	CacheReadInputCostPerMillionTokens pulumi.Float64PtrOutput `pulumi:"cacheReadInputCostPerMillionTokens"`
 	// string. The LLM provider for this model (e.g., "openai", "anthropic", "azure", "bedrock").
 	CustomLlmProvider pulumi.StringOutput `pulumi:"customLlmProvider"`
 	// string. Human-readable name stored in `model_info.display_name` and returned as `displayName` by `/v1/models`, so clients such as Claude Code and Claude Desktop show it in their model picker instead of `modelName`. When unset, clients fall back to `modelName`.
 	DisplayName pulumi.StringPtrOutput `pulumi:"displayName"`
-	// float. Cost per million input tokens. The provider converts this to a per-token cost sent to the API.
+	// float. Cost per million input tokens. The provider converts this to a per-token cost (`inputCostPerToken`) sent to the API and reads it back for drift detection. Supports explicit `0`.
 	InputCostPerMillionTokens pulumi.Float64PtrOutput `pulumi:"inputCostPerMillionTokens"`
 	// float. Cost applied per input pixel for models that charge by image size.
 	InputCostPerPixel pulumi.Float64PtrOutput `pulumi:"inputCostPerPixel"`
@@ -307,7 +311,7 @@ type Model struct {
 	ModelApiKeyWoVersion pulumi.IntPtrOutput `pulumi:"modelApiKeyWoVersion"`
 	// string. The name of the model configuration used to identify the model in API calls.
 	ModelName pulumi.StringOutput `pulumi:"modelName"`
-	// float. Cost per million output tokens. The provider converts this to a per-token cost sent to the API.
+	// float. Cost per million output tokens. The provider converts this to a per-token cost (`outputCostPerToken`) sent to the API and reads it back for drift detection. Supports explicit `0`.
 	OutputCostPerMillionTokens pulumi.Float64PtrOutput `pulumi:"outputCostPerMillionTokens"`
 	// float. Cost applied per output pixel for image-generation models.
 	OutputCostPerPixel pulumi.Float64PtrOutput `pulumi:"outputCostPerPixel"`
@@ -494,11 +498,15 @@ type modelState struct {
 	AwsSessionName              *string `pulumi:"awsSessionName"`
 	// string. The actual model identifier from the provider (e.g., "gpt-4", "claude-2").
 	BaseModel *string `pulumi:"baseModel"`
+	// float. Cost per million cache-creation input tokens. The provider converts this to a per-token cost (`cacheCreationInputTokenCost`) sent to the API and reads it back for drift detection. Supports explicit `0`.
+	CacheCreationInputCostPerMillionTokens *float64 `pulumi:"cacheCreationInputCostPerMillionTokens"`
+	// float. Cost per million cache-read input tokens. The provider converts this to a per-token cost (`cacheReadInputTokenCost`) sent to the API and reads it back for drift detection. Supports explicit `0`.
+	CacheReadInputCostPerMillionTokens *float64 `pulumi:"cacheReadInputCostPerMillionTokens"`
 	// string. The LLM provider for this model (e.g., "openai", "anthropic", "azure", "bedrock").
 	CustomLlmProvider *string `pulumi:"customLlmProvider"`
 	// string. Human-readable name stored in `model_info.display_name` and returned as `displayName` by `/v1/models`, so clients such as Claude Code and Claude Desktop show it in their model picker instead of `modelName`. When unset, clients fall back to `modelName`.
 	DisplayName *string `pulumi:"displayName"`
-	// float. Cost per million input tokens. The provider converts this to a per-token cost sent to the API.
+	// float. Cost per million input tokens. The provider converts this to a per-token cost (`inputCostPerToken`) sent to the API and reads it back for drift detection. Supports explicit `0`.
 	InputCostPerMillionTokens *float64 `pulumi:"inputCostPerMillionTokens"`
 	// float. Cost applied per input pixel for models that charge by image size.
 	InputCostPerPixel *float64 `pulumi:"inputCostPerPixel"`
@@ -521,7 +529,7 @@ type modelState struct {
 	ModelApiKeyWoVersion *int `pulumi:"modelApiKeyWoVersion"`
 	// string. The name of the model configuration used to identify the model in API calls.
 	ModelName *string `pulumi:"modelName"`
-	// float. Cost per million output tokens. The provider converts this to a per-token cost sent to the API.
+	// float. Cost per million output tokens. The provider converts this to a per-token cost (`outputCostPerToken`) sent to the API and reads it back for drift detection. Supports explicit `0`.
 	OutputCostPerMillionTokens *float64 `pulumi:"outputCostPerMillionTokens"`
 	// float. Cost applied per output pixel for image-generation models.
 	OutputCostPerPixel *float64 `pulumi:"outputCostPerPixel"`
@@ -623,11 +631,15 @@ type ModelState struct {
 	AwsSessionName              pulumi.StringPtrInput
 	// string. The actual model identifier from the provider (e.g., "gpt-4", "claude-2").
 	BaseModel pulumi.StringPtrInput
+	// float. Cost per million cache-creation input tokens. The provider converts this to a per-token cost (`cacheCreationInputTokenCost`) sent to the API and reads it back for drift detection. Supports explicit `0`.
+	CacheCreationInputCostPerMillionTokens pulumi.Float64PtrInput
+	// float. Cost per million cache-read input tokens. The provider converts this to a per-token cost (`cacheReadInputTokenCost`) sent to the API and reads it back for drift detection. Supports explicit `0`.
+	CacheReadInputCostPerMillionTokens pulumi.Float64PtrInput
 	// string. The LLM provider for this model (e.g., "openai", "anthropic", "azure", "bedrock").
 	CustomLlmProvider pulumi.StringPtrInput
 	// string. Human-readable name stored in `model_info.display_name` and returned as `displayName` by `/v1/models`, so clients such as Claude Code and Claude Desktop show it in their model picker instead of `modelName`. When unset, clients fall back to `modelName`.
 	DisplayName pulumi.StringPtrInput
-	// float. Cost per million input tokens. The provider converts this to a per-token cost sent to the API.
+	// float. Cost per million input tokens. The provider converts this to a per-token cost (`inputCostPerToken`) sent to the API and reads it back for drift detection. Supports explicit `0`.
 	InputCostPerMillionTokens pulumi.Float64PtrInput
 	// float. Cost applied per input pixel for models that charge by image size.
 	InputCostPerPixel pulumi.Float64PtrInput
@@ -650,7 +662,7 @@ type ModelState struct {
 	ModelApiKeyWoVersion pulumi.IntPtrInput
 	// string. The name of the model configuration used to identify the model in API calls.
 	ModelName pulumi.StringPtrInput
-	// float. Cost per million output tokens. The provider converts this to a per-token cost sent to the API.
+	// float. Cost per million output tokens. The provider converts this to a per-token cost (`outputCostPerToken`) sent to the API and reads it back for drift detection. Supports explicit `0`.
 	OutputCostPerMillionTokens pulumi.Float64PtrInput
 	// float. Cost applied per output pixel for image-generation models.
 	OutputCostPerPixel pulumi.Float64PtrInput
@@ -762,11 +774,15 @@ type modelArgs struct {
 	AwsSessionName              *string `pulumi:"awsSessionName"`
 	// string. The actual model identifier from the provider (e.g., "gpt-4", "claude-2").
 	BaseModel string `pulumi:"baseModel"`
+	// float. Cost per million cache-creation input tokens. The provider converts this to a per-token cost (`cacheCreationInputTokenCost`) sent to the API and reads it back for drift detection. Supports explicit `0`.
+	CacheCreationInputCostPerMillionTokens *float64 `pulumi:"cacheCreationInputCostPerMillionTokens"`
+	// float. Cost per million cache-read input tokens. The provider converts this to a per-token cost (`cacheReadInputTokenCost`) sent to the API and reads it back for drift detection. Supports explicit `0`.
+	CacheReadInputCostPerMillionTokens *float64 `pulumi:"cacheReadInputCostPerMillionTokens"`
 	// string. The LLM provider for this model (e.g., "openai", "anthropic", "azure", "bedrock").
 	CustomLlmProvider string `pulumi:"customLlmProvider"`
 	// string. Human-readable name stored in `model_info.display_name` and returned as `displayName` by `/v1/models`, so clients such as Claude Code and Claude Desktop show it in their model picker instead of `modelName`. When unset, clients fall back to `modelName`.
 	DisplayName *string `pulumi:"displayName"`
-	// float. Cost per million input tokens. The provider converts this to a per-token cost sent to the API.
+	// float. Cost per million input tokens. The provider converts this to a per-token cost (`inputCostPerToken`) sent to the API and reads it back for drift detection. Supports explicit `0`.
 	InputCostPerMillionTokens *float64 `pulumi:"inputCostPerMillionTokens"`
 	// float. Cost applied per input pixel for models that charge by image size.
 	InputCostPerPixel *float64 `pulumi:"inputCostPerPixel"`
@@ -789,7 +805,7 @@ type modelArgs struct {
 	ModelApiKeyWoVersion *int `pulumi:"modelApiKeyWoVersion"`
 	// string. The name of the model configuration used to identify the model in API calls.
 	ModelName string `pulumi:"modelName"`
-	// float. Cost per million output tokens. The provider converts this to a per-token cost sent to the API.
+	// float. Cost per million output tokens. The provider converts this to a per-token cost (`outputCostPerToken`) sent to the API and reads it back for drift detection. Supports explicit `0`.
 	OutputCostPerMillionTokens *float64 `pulumi:"outputCostPerMillionTokens"`
 	// float. Cost applied per output pixel for image-generation models.
 	OutputCostPerPixel *float64 `pulumi:"outputCostPerPixel"`
@@ -892,11 +908,15 @@ type ModelArgs struct {
 	AwsSessionName              pulumi.StringPtrInput
 	// string. The actual model identifier from the provider (e.g., "gpt-4", "claude-2").
 	BaseModel pulumi.StringInput
+	// float. Cost per million cache-creation input tokens. The provider converts this to a per-token cost (`cacheCreationInputTokenCost`) sent to the API and reads it back for drift detection. Supports explicit `0`.
+	CacheCreationInputCostPerMillionTokens pulumi.Float64PtrInput
+	// float. Cost per million cache-read input tokens. The provider converts this to a per-token cost (`cacheReadInputTokenCost`) sent to the API and reads it back for drift detection. Supports explicit `0`.
+	CacheReadInputCostPerMillionTokens pulumi.Float64PtrInput
 	// string. The LLM provider for this model (e.g., "openai", "anthropic", "azure", "bedrock").
 	CustomLlmProvider pulumi.StringInput
 	// string. Human-readable name stored in `model_info.display_name` and returned as `displayName` by `/v1/models`, so clients such as Claude Code and Claude Desktop show it in their model picker instead of `modelName`. When unset, clients fall back to `modelName`.
 	DisplayName pulumi.StringPtrInput
-	// float. Cost per million input tokens. The provider converts this to a per-token cost sent to the API.
+	// float. Cost per million input tokens. The provider converts this to a per-token cost (`inputCostPerToken`) sent to the API and reads it back for drift detection. Supports explicit `0`.
 	InputCostPerMillionTokens pulumi.Float64PtrInput
 	// float. Cost applied per input pixel for models that charge by image size.
 	InputCostPerPixel pulumi.Float64PtrInput
@@ -919,7 +939,7 @@ type ModelArgs struct {
 	ModelApiKeyWoVersion pulumi.IntPtrInput
 	// string. The name of the model configuration used to identify the model in API calls.
 	ModelName pulumi.StringInput
-	// float. Cost per million output tokens. The provider converts this to a per-token cost sent to the API.
+	// float. Cost per million output tokens. The provider converts this to a per-token cost (`outputCostPerToken`) sent to the API and reads it back for drift detection. Supports explicit `0`.
 	OutputCostPerMillionTokens pulumi.Float64PtrInput
 	// float. Cost applied per output pixel for image-generation models.
 	OutputCostPerPixel pulumi.Float64PtrInput
@@ -1140,6 +1160,16 @@ func (o ModelOutput) BaseModel() pulumi.StringOutput {
 	return o.ApplyT(func(v *Model) pulumi.StringOutput { return v.BaseModel }).(pulumi.StringOutput)
 }
 
+// float. Cost per million cache-creation input tokens. The provider converts this to a per-token cost (`cacheCreationInputTokenCost`) sent to the API and reads it back for drift detection. Supports explicit `0`.
+func (o ModelOutput) CacheCreationInputCostPerMillionTokens() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *Model) pulumi.Float64PtrOutput { return v.CacheCreationInputCostPerMillionTokens }).(pulumi.Float64PtrOutput)
+}
+
+// float. Cost per million cache-read input tokens. The provider converts this to a per-token cost (`cacheReadInputTokenCost`) sent to the API and reads it back for drift detection. Supports explicit `0`.
+func (o ModelOutput) CacheReadInputCostPerMillionTokens() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *Model) pulumi.Float64PtrOutput { return v.CacheReadInputCostPerMillionTokens }).(pulumi.Float64PtrOutput)
+}
+
 // string. The LLM provider for this model (e.g., "openai", "anthropic", "azure", "bedrock").
 func (o ModelOutput) CustomLlmProvider() pulumi.StringOutput {
 	return o.ApplyT(func(v *Model) pulumi.StringOutput { return v.CustomLlmProvider }).(pulumi.StringOutput)
@@ -1150,7 +1180,7 @@ func (o ModelOutput) DisplayName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Model) pulumi.StringPtrOutput { return v.DisplayName }).(pulumi.StringPtrOutput)
 }
 
-// float. Cost per million input tokens. The provider converts this to a per-token cost sent to the API.
+// float. Cost per million input tokens. The provider converts this to a per-token cost (`inputCostPerToken`) sent to the API and reads it back for drift detection. Supports explicit `0`.
 func (o ModelOutput) InputCostPerMillionTokens() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v *Model) pulumi.Float64PtrOutput { return v.InputCostPerMillionTokens }).(pulumi.Float64PtrOutput)
 }
@@ -1206,7 +1236,7 @@ func (o ModelOutput) ModelName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Model) pulumi.StringOutput { return v.ModelName }).(pulumi.StringOutput)
 }
 
-// float. Cost per million output tokens. The provider converts this to a per-token cost sent to the API.
+// float. Cost per million output tokens. The provider converts this to a per-token cost (`outputCostPerToken`) sent to the API and reads it back for drift detection. Supports explicit `0`.
 func (o ModelOutput) OutputCostPerMillionTokens() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v *Model) pulumi.Float64PtrOutput { return v.OutputCostPerMillionTokens }).(pulumi.Float64PtrOutput)
 }

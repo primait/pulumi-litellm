@@ -677,6 +677,11 @@ export interface GetTagsTag {
     updatedAt: string;
 }
 
+export interface GetTeamRouterSettingsFallback {
+    fallbackModels: string[];
+    model: string;
+}
+
 export interface GetTeamsTeam {
     /**
      * Whether the team is blocked.
@@ -893,5 +898,16 @@ export interface TeamMemberAddMember {
      * The ID of the user to add to the team.
      */
     userId?: string;
+}
+
+export interface TeamRouterSettingsFallback {
+    /**
+     * Ordered list of at least one fallback model name.
+     */
+    fallbackModels: string[];
+    /**
+     * Primary model name to configure fallbacks for.
+     */
+    model: string;
 }
 
