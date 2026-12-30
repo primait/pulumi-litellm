@@ -24,6 +24,7 @@ __all__ = [
     'TeamBudgetLimit',
     'TeamLoggingCallback',
     'TeamMemberAddMember',
+    'TeamRouterSettingsFallback',
     'GetAccessGroupsAccessGroupResult',
     'GetAgentsAgentResult',
     'GetBudgetsBudgetResult',
@@ -40,6 +41,7 @@ __all__ = [
     'GetSkillsSkillResult',
     'GetSkillsSkillAuthorResult',
     'GetTagsTagResult',
+    'GetTeamRouterSettingsFallbackResult',
     'GetTeamsTeamResult',
     'GetUnifiedAccessGroupsAccessGroupResult',
     'GetUsersUserResult',
@@ -493,6 +495,52 @@ class TeamMemberAddMember(dict):
         The ID of the user to add to the team.
         """
         return pulumi.get(self, "user_id")
+
+
+@pulumi.output_type
+class TeamRouterSettingsFallback(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "fallbackModels":
+            suggest = "fallback_models"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in TeamRouterSettingsFallback. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        TeamRouterSettingsFallback.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        TeamRouterSettingsFallback.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 fallback_models: Sequence[_builtins.str],
+                 model: _builtins.str):
+        """
+        :param Sequence[_builtins.str] fallback_models: Ordered list of at least one fallback model name.
+        :param _builtins.str model: Primary model name to configure fallbacks for.
+        """
+        pulumi.set(__self__, "fallback_models", fallback_models)
+        pulumi.set(__self__, "model", model)
+
+    @_builtins.property
+    @pulumi.getter(name="fallbackModels")
+    def fallback_models(self) -> Sequence[_builtins.str]:
+        """
+        Ordered list of at least one fallback model name.
+        """
+        return pulumi.get(self, "fallback_models")
+
+    @_builtins.property
+    @pulumi.getter
+    def model(self) -> _builtins.str:
+        """
+        Primary model name to configure fallbacks for.
+        """
+        return pulumi.get(self, "model")
 
 
 @pulumi.output_type
@@ -2321,6 +2369,25 @@ class GetTagsTagResult(dict):
         Timestamp when the tag was last updated
         """
         return pulumi.get(self, "updated_at")
+
+
+@pulumi.output_type
+class GetTeamRouterSettingsFallbackResult(dict):
+    def __init__(__self__, *,
+                 fallback_models: Sequence[_builtins.str],
+                 model: _builtins.str):
+        pulumi.set(__self__, "fallback_models", fallback_models)
+        pulumi.set(__self__, "model", model)
+
+    @_builtins.property
+    @pulumi.getter(name="fallbackModels")
+    def fallback_models(self) -> Sequence[_builtins.str]:
+        return pulumi.get(self, "fallback_models")
+
+    @_builtins.property
+    @pulumi.getter
+    def model(self) -> _builtins.str:
+        return pulumi.get(self, "model")
 
 
 @pulumi.output_type

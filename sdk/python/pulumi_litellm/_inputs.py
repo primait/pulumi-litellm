@@ -31,6 +31,8 @@ __all__ = [
     'TeamLoggingCallbackArgsDict',
     'TeamMemberAddMemberArgs',
     'TeamMemberAddMemberArgsDict',
+    'TeamRouterSettingsFallbackArgs',
+    'TeamRouterSettingsFallbackArgsDict',
 ]
 
 class KeyLoggingCallbackArgsDict(TypedDict):
@@ -527,5 +529,52 @@ class TeamMemberAddMemberArgs:
     @user_id.setter
     def user_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "user_id", value)
+
+
+class TeamRouterSettingsFallbackArgsDict(TypedDict):
+    fallback_models: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    Ordered list of at least one fallback model name.
+    """
+    model: pulumi.Input[_builtins.str]
+    """
+    Primary model name to configure fallbacks for.
+    """
+
+@pulumi.input_type
+class TeamRouterSettingsFallbackArgs:
+    def __init__(__self__, *,
+                 fallback_models: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 model: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] fallback_models: Ordered list of at least one fallback model name.
+        :param pulumi.Input[_builtins.str] model: Primary model name to configure fallbacks for.
+        """
+        pulumi.set(__self__, "fallback_models", fallback_models)
+        pulumi.set(__self__, "model", model)
+
+    @_builtins.property
+    @pulumi.getter(name="fallbackModels")
+    def fallback_models(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        Ordered list of at least one fallback model name.
+        """
+        return pulumi.get(self, "fallback_models")
+
+    @fallback_models.setter
+    def fallback_models(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "fallback_models", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def model(self) -> pulumi.Input[_builtins.str]:
+        """
+        Primary model name to configure fallbacks for.
+        """
+        return pulumi.get(self, "model")
+
+    @model.setter
+    def model(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "model", value)
 
 

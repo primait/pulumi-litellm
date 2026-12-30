@@ -2,6 +2,8 @@
 // *** Do not edit by hand unless you're certain you know what you are doing! ***
 
 import * as pulumi from "@pulumi/pulumi";
+import * as inputs from "./types/input";
+import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
 /**
@@ -79,6 +81,10 @@ export interface GetTeamResult {
      * Organization the team belongs to.
      */
     readonly organizationId: string;
+    /**
+     * Team-scoped model fallback rules from `router_settings.fallbacks`, each with `model` and `fallbackModels`.
+     */
+    readonly routerSettingsFallbacks: outputs.GetTeamRouterSettingsFallback[];
     /**
      * Requests per minute limit.
      */

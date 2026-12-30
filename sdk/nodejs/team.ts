@@ -137,6 +137,29 @@ import * as utilities from "./utilities";
  *
  * The team has a lifetime cap of $1,000 and separate daily and monthly caps.
  *
+ * ### Team with Scoped Router Fallbacks
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as litellm from "@pulumi/litellm";
+ *
+ * const engineering = new litellm.Team("engineering", {
+ *     routerSettingsFallbacks: [{
+ *         model: "gpt-4",
+ *         fallbackModels: [
+ *             "gpt-4o",
+ *             "claude-3-5-sonnet",
+ *         ],
+ *     }],
+ *     teamAlias: "engineering",
+ *     models: [
+ *         "gpt-4",
+ *         "gpt-4o",
+ *         "claude-3-5-sonnet",
+ *     ],
+ * });
+ * ```
+ *
  * ### Team with Per-Member Model Budgets
  *
  * ```typescript
@@ -157,6 +180,25 @@ import * as utilities from "./utilities";
  *             time_period: "1d",
  *         },
  *     }),
+ * });
+ * ```
+ *
+ * ### Clearing Limits vs. Preserving UI-Managed Values
+ *
+ * Budget, limit, and model attributes on `litellm.Team` are optional and computed. Omitting an attribute leaves whatever value the proxy currently holds untouched, with no diff on future plans. Setting a numeric limit to `0` sends `0` to the proxy. To explicitly clear a limit or budget on the proxy, list the attribute name in `clearFields` (or set collection attributes to `[]` or `{}`):
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as litellm from "@pulumi/litellm";
+ *
+ * const engineering = new litellm.Team("engineering", {
+ *     teamAlias: "engineering",
+ *     clearFields: [
+ *         "tpm_limit",
+ *         "rpm_limit",
+ *         "max_budget",
+ *         "budget_duration",
+ *     ],
  * });
  * ```
  *
@@ -249,11 +291,15 @@ export class Team extends pulumi.CustomResource {
     /**
      * Duration for the budget cycle. Valid values are:
      */
-    declare public readonly budgetDuration: pulumi.Output<string | undefined>;
+    declare public readonly budgetDuration: pulumi.Output<string>;
     /**
-     * List of concurrent team budget windows. Each entry requires a `budgetDuration` (for example `1d` or `1mo`) and a `maxBudget` in USD. The proxy manages each window's reset time. Remove the argument or set it to `[]` to clear the windows.
+     * List of concurrent team budget windows. Each entry requires a `budgetDuration` (for example `1d` or `1mo`) and a `maxBudget` in USD. The proxy manages each window's reset time. Set it to `[]` or include `"budgetLimits"` in `clearFields` to clear the windows. Omitting it leaves the proxy value unchanged.
      */
-    declare public readonly budgetLimits: pulumi.Output<outputs.TeamBudgetLimit[] | undefined>;
+    declare public readonly budgetLimits: pulumi.Output<outputs.TeamBudgetLimit[]>;
+    /**
+     * Set of team budget, limit, or model attribute names to explicitly clear on the proxy (`tpmLimit`, `rpmLimit`, `maxBudget`, `softBudget`, `budgetDuration`, `budgetLimits`, `models`, `teamMemberBudget`, `teamMemberBudgetDuration`, `teamMemberRpmLimit`, `teamMemberTpmLimit`, `teamMemberKeyDuration`, `teamMemberModelMaxBudget`, `modelRpmLimit`, or `modelTpmLimit`). An attribute listed here cannot also be configured in the same resource block. Omitting an attribute without listing it in `clearFields` preserves the value managed outside Terraform.
+     */
+    declare public readonly clearFields: pulumi.Output<string[] | undefined>;
     /**
      * List of guardrails applied to every request made by this team.
      */
@@ -265,9 +311,9 @@ export class Team extends pulumi.CustomResource {
     /**
      * Maximum budget allocated to the team.
      */
-    declare public readonly maxBudget: pulumi.Output<number | undefined>;
+    declare public readonly maxBudget: pulumi.Output<number>;
     /**
-     * A map of string metadata key-value pairs associated with the team. `tags` and `softBudgetAlertingEmails` are stored by the proxy under metadata but are managed through their own attributes below, not this map.
+     * A map of string metadata key-value pairs associated with the team. `tags` and `softBudgetAlertingEmails` are stored by the proxy under metadata but are managed through their own attributes below, not this map. Only declared keys are tracked in `metadata`; undeclared keys are exposed in `serverMetadata`. Updates send only the declared keys (and `null` for keys removed from configuration) as an RFC 7386 merge patch via `PATCH /team/{team_id}` (proxy v1.100.0+), falling back to `POST /team/update` on older proxies or when a caller lacks route access to `PATCH /team/{team_id}` so undeclared server metadata is preserved.
      */
     declare public readonly metadata: pulumi.Output<{[key: string]: string} | undefined>;
     /**
@@ -277,15 +323,15 @@ export class Team extends pulumi.CustomResource {
     /**
      * Map of model name to requests per minute limit for that model.
      */
-    declare public readonly modelRpmLimit: pulumi.Output<{[key: string]: number} | undefined>;
+    declare public readonly modelRpmLimit: pulumi.Output<{[key: string]: number}>;
     /**
      * Map of model name to tokens per minute limit for that model.
      */
-    declare public readonly modelTpmLimit: pulumi.Output<{[key: string]: number} | undefined>;
+    declare public readonly modelTpmLimit: pulumi.Output<{[key: string]: number}>;
     /**
      * List of model names that this team can access.
      */
-    declare public readonly models: pulumi.Output<string[] | undefined>;
+    declare public readonly models: pulumi.Output<string[]>;
     /**
      * The ID of the organization this team belongs to.
      */
@@ -295,17 +341,25 @@ export class Team extends pulumi.CustomResource {
      */
     declare public readonly prompts: pulumi.Output<string[] | undefined>;
     /**
+     * Team-scoped model fallback rules stored under `router_settings.fallbacks`. Updating or removing this block merges against the team's current `routerSettings` from `/team/info` so other keys in `routerSettings` are preserved. Each block supports:
+     */
+    declare public readonly routerSettingsFallbacks: pulumi.Output<outputs.TeamRouterSettingsFallback[] | undefined>;
+    /**
      * Team-wide requests per minute limit.
      */
-    declare public readonly rpmLimit: pulumi.Output<number | undefined>;
+    declare public readonly rpmLimit: pulumi.Output<number>;
     /**
      * How the RPM limit is enforced: `guaranteedThroughput` or `bestEffortThroughput`. Changing this forces a new team to be created.
      */
     declare public readonly rpmLimitType: pulumi.Output<string | undefined>;
     /**
+     * Read-only map of metadata stored by the proxy, including entries not declared in `metadata`. Entries already exposed as their own attributes and `teamMemberBudgetId` are omitted and non-string values are JSON encoded. Callback variable values and legacy string-valued callback configurations are omitted.
+     */
+    declare public /*out*/ readonly serverMetadata: pulumi.Output<{[key: string]: string}>;
+    /**
      * Spend threshold at which the proxy sends a soft budget alert without blocking requests.
      */
-    declare public readonly softBudget: pulumi.Output<number | undefined>;
+    declare public readonly softBudget: pulumi.Output<number>;
     /**
      * List of email addresses notified when the team's spend crosses `softBudget`.
      */
@@ -325,19 +379,19 @@ export class Team extends pulumi.CustomResource {
     /**
      * Budget (in USD) applied to each individual team member.
      */
-    declare public readonly teamMemberBudget: pulumi.Output<number | undefined>;
+    declare public readonly teamMemberBudget: pulumi.Output<number>;
     /**
      * Reset cycle for the per-member budget (e.g. `30d`, `1mo`).
      */
-    declare public readonly teamMemberBudgetDuration: pulumi.Output<string | undefined>;
+    declare public readonly teamMemberBudgetDuration: pulumi.Output<string>;
     /**
      * Lifetime for keys created by team members (e.g. `1d`, `1w`).
      */
-    declare public readonly teamMemberKeyDuration: pulumi.Output<string | undefined>;
+    declare public readonly teamMemberKeyDuration: pulumi.Output<string>;
     /**
-     * JSON string of per-model budgets applied to each individual team member, e.g. `jsonencode({"claude-opus" = {budget_limit = 400, timePeriod = "1d"}})`. Each model maps to an object with `budgetLimit` (or `maxBudget`) and `timePeriod` (or `budgetDuration`). The proxy rejects `tpmLimit` and `rpmLimit` on team budgets, so the provider rejects them at plan time. A member who reaches a model's cap is blocked on that model only and can keep calling the team's other models until `teamMemberBudget` runs out. The key is matched against the model name on the request, so for a router alias the cap applies to the alias, not the model the router picks. Remove the attribute to clear every per-model member budget. Requires a LiteLLM Enterprise license on the proxy, and a proxy that includes [#43887](https://github.com/BerriAI/litellm/pull/43887). Older proxies, including v1.105.0 and v1.106.0-rc.1, accept the field but silently drop it, so every plan shows a diff.
+     * JSON string of per-model budgets applied to each individual team member, e.g. `jsonencode({"claude-opus" = {budget_limit = 400, timePeriod = "1d"}})`. Each model maps to an object with `budgetLimit` (or `maxBudget`) and `timePeriod` (or `budgetDuration`). The proxy rejects `tpmLimit` and `rpmLimit` on team budgets, so the provider rejects them at plan time. A member who reaches a model's cap is blocked on that model only and can keep calling the team's other models until `teamMemberBudget` runs out. The key is matched against the model name on the request, so for a router alias the cap applies to the alias, not the model the router picks. Set it to `"{}"` or include `"teamMemberModelMaxBudget"` in `clearFields` to clear every per-model member budget. Requires a LiteLLM Enterprise license on the proxy, and a proxy that includes [#43887](https://github.com/BerriAI/litellm/pull/43887). Older proxies, including v1.105.0 and v1.106.0-rc.1, accept the field but silently drop it, so every plan shows a diff.
      */
-    declare public readonly teamMemberModelMaxBudget: pulumi.Output<string | undefined>;
+    declare public readonly teamMemberModelMaxBudget: pulumi.Output<string>;
     /**
      * List of permissions granted to team members. This controls what actions team members can perform within the team context.
      */
@@ -345,15 +399,15 @@ export class Team extends pulumi.CustomResource {
     /**
      * Requests per minute limit applied to each individual team member.
      */
-    declare public readonly teamMemberRpmLimit: pulumi.Output<number | undefined>;
+    declare public readonly teamMemberRpmLimit: pulumi.Output<number>;
     /**
      * Tokens per minute limit applied to each individual team member.
      */
-    declare public readonly teamMemberTpmLimit: pulumi.Output<number | undefined>;
+    declare public readonly teamMemberTpmLimit: pulumi.Output<number>;
     /**
      * Team-wide tokens per minute limit.
      */
-    declare public readonly tpmLimit: pulumi.Output<number | undefined>;
+    declare public readonly tpmLimit: pulumi.Output<number>;
     /**
      * How the TPM limit is enforced: `guaranteedThroughput` or `bestEffortThroughput`. Changing this forces a new team to be created.
      */
@@ -376,6 +430,7 @@ export class Team extends pulumi.CustomResource {
             resourceInputs["blocked"] = state?.blocked;
             resourceInputs["budgetDuration"] = state?.budgetDuration;
             resourceInputs["budgetLimits"] = state?.budgetLimits;
+            resourceInputs["clearFields"] = state?.clearFields;
             resourceInputs["guardrails"] = state?.guardrails;
             resourceInputs["loggingCallbacks"] = state?.loggingCallbacks;
             resourceInputs["maxBudget"] = state?.maxBudget;
@@ -386,8 +441,10 @@ export class Team extends pulumi.CustomResource {
             resourceInputs["models"] = state?.models;
             resourceInputs["organizationId"] = state?.organizationId;
             resourceInputs["prompts"] = state?.prompts;
+            resourceInputs["routerSettingsFallbacks"] = state?.routerSettingsFallbacks;
             resourceInputs["rpmLimit"] = state?.rpmLimit;
             resourceInputs["rpmLimitType"] = state?.rpmLimitType;
+            resourceInputs["serverMetadata"] = state?.serverMetadata;
             resourceInputs["softBudget"] = state?.softBudget;
             resourceInputs["softBudgetAlertingEmails"] = state?.softBudgetAlertingEmails;
             resourceInputs["tags"] = state?.tags;
@@ -411,6 +468,7 @@ export class Team extends pulumi.CustomResource {
             resourceInputs["blocked"] = args?.blocked;
             resourceInputs["budgetDuration"] = args?.budgetDuration;
             resourceInputs["budgetLimits"] = args?.budgetLimits;
+            resourceInputs["clearFields"] = args?.clearFields;
             resourceInputs["guardrails"] = args?.guardrails;
             resourceInputs["loggingCallbacks"] = args?.loggingCallbacks;
             resourceInputs["maxBudget"] = args?.maxBudget;
@@ -421,6 +479,7 @@ export class Team extends pulumi.CustomResource {
             resourceInputs["models"] = args?.models;
             resourceInputs["organizationId"] = args?.organizationId;
             resourceInputs["prompts"] = args?.prompts;
+            resourceInputs["routerSettingsFallbacks"] = args?.routerSettingsFallbacks;
             resourceInputs["rpmLimit"] = args?.rpmLimit;
             resourceInputs["rpmLimitType"] = args?.rpmLimitType;
             resourceInputs["softBudget"] = args?.softBudget;
@@ -437,6 +496,7 @@ export class Team extends pulumi.CustomResource {
             resourceInputs["teamMemberTpmLimit"] = args?.teamMemberTpmLimit;
             resourceInputs["tpmLimit"] = args?.tpmLimit;
             resourceInputs["tpmLimitType"] = args?.tpmLimitType;
+            resourceInputs["serverMetadata"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(Team.__pulumiType, name, resourceInputs, opts);
@@ -460,9 +520,13 @@ export interface TeamState {
      */
     budgetDuration?: pulumi.Input<string | undefined>;
     /**
-     * List of concurrent team budget windows. Each entry requires a `budgetDuration` (for example `1d` or `1mo`) and a `maxBudget` in USD. The proxy manages each window's reset time. Remove the argument or set it to `[]` to clear the windows.
+     * List of concurrent team budget windows. Each entry requires a `budgetDuration` (for example `1d` or `1mo`) and a `maxBudget` in USD. The proxy manages each window's reset time. Set it to `[]` or include `"budgetLimits"` in `clearFields` to clear the windows. Omitting it leaves the proxy value unchanged.
      */
     budgetLimits?: pulumi.Input<pulumi.Input<inputs.TeamBudgetLimit>[] | undefined>;
+    /**
+     * Set of team budget, limit, or model attribute names to explicitly clear on the proxy (`tpmLimit`, `rpmLimit`, `maxBudget`, `softBudget`, `budgetDuration`, `budgetLimits`, `models`, `teamMemberBudget`, `teamMemberBudgetDuration`, `teamMemberRpmLimit`, `teamMemberTpmLimit`, `teamMemberKeyDuration`, `teamMemberModelMaxBudget`, `modelRpmLimit`, or `modelTpmLimit`). An attribute listed here cannot also be configured in the same resource block. Omitting an attribute without listing it in `clearFields` preserves the value managed outside Terraform.
+     */
+    clearFields?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * List of guardrails applied to every request made by this team.
      */
@@ -476,7 +540,7 @@ export interface TeamState {
      */
     maxBudget?: pulumi.Input<number | undefined>;
     /**
-     * A map of string metadata key-value pairs associated with the team. `tags` and `softBudgetAlertingEmails` are stored by the proxy under metadata but are managed through their own attributes below, not this map.
+     * A map of string metadata key-value pairs associated with the team. `tags` and `softBudgetAlertingEmails` are stored by the proxy under metadata but are managed through their own attributes below, not this map. Only declared keys are tracked in `metadata`; undeclared keys are exposed in `serverMetadata`. Updates send only the declared keys (and `null` for keys removed from configuration) as an RFC 7386 merge patch via `PATCH /team/{team_id}` (proxy v1.100.0+), falling back to `POST /team/update` on older proxies or when a caller lacks route access to `PATCH /team/{team_id}` so undeclared server metadata is preserved.
      */
     metadata?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
@@ -504,6 +568,10 @@ export interface TeamState {
      */
     prompts?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
+     * Team-scoped model fallback rules stored under `router_settings.fallbacks`. Updating or removing this block merges against the team's current `routerSettings` from `/team/info` so other keys in `routerSettings` are preserved. Each block supports:
+     */
+    routerSettingsFallbacks?: pulumi.Input<pulumi.Input<inputs.TeamRouterSettingsFallback>[] | undefined>;
+    /**
      * Team-wide requests per minute limit.
      */
     rpmLimit?: pulumi.Input<number | undefined>;
@@ -511,6 +579,10 @@ export interface TeamState {
      * How the RPM limit is enforced: `guaranteedThroughput` or `bestEffortThroughput`. Changing this forces a new team to be created.
      */
     rpmLimitType?: pulumi.Input<string | undefined>;
+    /**
+     * Read-only map of metadata stored by the proxy, including entries not declared in `metadata`. Entries already exposed as their own attributes and `teamMemberBudgetId` are omitted and non-string values are JSON encoded. Callback variable values and legacy string-valued callback configurations are omitted.
+     */
+    serverMetadata?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * Spend threshold at which the proxy sends a soft budget alert without blocking requests.
      */
@@ -544,7 +616,7 @@ export interface TeamState {
      */
     teamMemberKeyDuration?: pulumi.Input<string | undefined>;
     /**
-     * JSON string of per-model budgets applied to each individual team member, e.g. `jsonencode({"claude-opus" = {budget_limit = 400, timePeriod = "1d"}})`. Each model maps to an object with `budgetLimit` (or `maxBudget`) and `timePeriod` (or `budgetDuration`). The proxy rejects `tpmLimit` and `rpmLimit` on team budgets, so the provider rejects them at plan time. A member who reaches a model's cap is blocked on that model only and can keep calling the team's other models until `teamMemberBudget` runs out. The key is matched against the model name on the request, so for a router alias the cap applies to the alias, not the model the router picks. Remove the attribute to clear every per-model member budget. Requires a LiteLLM Enterprise license on the proxy, and a proxy that includes [#43887](https://github.com/BerriAI/litellm/pull/43887). Older proxies, including v1.105.0 and v1.106.0-rc.1, accept the field but silently drop it, so every plan shows a diff.
+     * JSON string of per-model budgets applied to each individual team member, e.g. `jsonencode({"claude-opus" = {budget_limit = 400, timePeriod = "1d"}})`. Each model maps to an object with `budgetLimit` (or `maxBudget`) and `timePeriod` (or `budgetDuration`). The proxy rejects `tpmLimit` and `rpmLimit` on team budgets, so the provider rejects them at plan time. A member who reaches a model's cap is blocked on that model only and can keep calling the team's other models until `teamMemberBudget` runs out. The key is matched against the model name on the request, so for a router alias the cap applies to the alias, not the model the router picks. Set it to `"{}"` or include `"teamMemberModelMaxBudget"` in `clearFields` to clear every per-model member budget. Requires a LiteLLM Enterprise license on the proxy, and a proxy that includes [#43887](https://github.com/BerriAI/litellm/pull/43887). Older proxies, including v1.105.0 and v1.106.0-rc.1, accept the field but silently drop it, so every plan shows a diff.
      */
     teamMemberModelMaxBudget?: pulumi.Input<string | undefined>;
     /**
@@ -586,9 +658,13 @@ export interface TeamArgs {
      */
     budgetDuration?: pulumi.Input<string | undefined>;
     /**
-     * List of concurrent team budget windows. Each entry requires a `budgetDuration` (for example `1d` or `1mo`) and a `maxBudget` in USD. The proxy manages each window's reset time. Remove the argument or set it to `[]` to clear the windows.
+     * List of concurrent team budget windows. Each entry requires a `budgetDuration` (for example `1d` or `1mo`) and a `maxBudget` in USD. The proxy manages each window's reset time. Set it to `[]` or include `"budgetLimits"` in `clearFields` to clear the windows. Omitting it leaves the proxy value unchanged.
      */
     budgetLimits?: pulumi.Input<pulumi.Input<inputs.TeamBudgetLimit>[] | undefined>;
+    /**
+     * Set of team budget, limit, or model attribute names to explicitly clear on the proxy (`tpmLimit`, `rpmLimit`, `maxBudget`, `softBudget`, `budgetDuration`, `budgetLimits`, `models`, `teamMemberBudget`, `teamMemberBudgetDuration`, `teamMemberRpmLimit`, `teamMemberTpmLimit`, `teamMemberKeyDuration`, `teamMemberModelMaxBudget`, `modelRpmLimit`, or `modelTpmLimit`). An attribute listed here cannot also be configured in the same resource block. Omitting an attribute without listing it in `clearFields` preserves the value managed outside Terraform.
+     */
+    clearFields?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * List of guardrails applied to every request made by this team.
      */
@@ -602,7 +678,7 @@ export interface TeamArgs {
      */
     maxBudget?: pulumi.Input<number | undefined>;
     /**
-     * A map of string metadata key-value pairs associated with the team. `tags` and `softBudgetAlertingEmails` are stored by the proxy under metadata but are managed through their own attributes below, not this map.
+     * A map of string metadata key-value pairs associated with the team. `tags` and `softBudgetAlertingEmails` are stored by the proxy under metadata but are managed through their own attributes below, not this map. Only declared keys are tracked in `metadata`; undeclared keys are exposed in `serverMetadata`. Updates send only the declared keys (and `null` for keys removed from configuration) as an RFC 7386 merge patch via `PATCH /team/{team_id}` (proxy v1.100.0+), falling back to `POST /team/update` on older proxies or when a caller lacks route access to `PATCH /team/{team_id}` so undeclared server metadata is preserved.
      */
     metadata?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
@@ -629,6 +705,10 @@ export interface TeamArgs {
      * List of prompt IDs the team is allowed to use.
      */
     prompts?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Team-scoped model fallback rules stored under `router_settings.fallbacks`. Updating or removing this block merges against the team's current `routerSettings` from `/team/info` so other keys in `routerSettings` are preserved. Each block supports:
+     */
+    routerSettingsFallbacks?: pulumi.Input<pulumi.Input<inputs.TeamRouterSettingsFallback>[] | undefined>;
     /**
      * Team-wide requests per minute limit.
      */
@@ -670,7 +750,7 @@ export interface TeamArgs {
      */
     teamMemberKeyDuration?: pulumi.Input<string | undefined>;
     /**
-     * JSON string of per-model budgets applied to each individual team member, e.g. `jsonencode({"claude-opus" = {budget_limit = 400, timePeriod = "1d"}})`. Each model maps to an object with `budgetLimit` (or `maxBudget`) and `timePeriod` (or `budgetDuration`). The proxy rejects `tpmLimit` and `rpmLimit` on team budgets, so the provider rejects them at plan time. A member who reaches a model's cap is blocked on that model only and can keep calling the team's other models until `teamMemberBudget` runs out. The key is matched against the model name on the request, so for a router alias the cap applies to the alias, not the model the router picks. Remove the attribute to clear every per-model member budget. Requires a LiteLLM Enterprise license on the proxy, and a proxy that includes [#43887](https://github.com/BerriAI/litellm/pull/43887). Older proxies, including v1.105.0 and v1.106.0-rc.1, accept the field but silently drop it, so every plan shows a diff.
+     * JSON string of per-model budgets applied to each individual team member, e.g. `jsonencode({"claude-opus" = {budget_limit = 400, timePeriod = "1d"}})`. Each model maps to an object with `budgetLimit` (or `maxBudget`) and `timePeriod` (or `budgetDuration`). The proxy rejects `tpmLimit` and `rpmLimit` on team budgets, so the provider rejects them at plan time. A member who reaches a model's cap is blocked on that model only and can keep calling the team's other models until `teamMemberBudget` runs out. The key is matched against the model name on the request, so for a router alias the cap applies to the alias, not the model the router picks. Set it to `"{}"` or include `"teamMemberModelMaxBudget"` in `clearFields` to clear every per-model member budget. Requires a LiteLLM Enterprise license on the proxy, and a proxy that includes [#43887](https://github.com/BerriAI/litellm/pull/43887). Older proxies, including v1.105.0 and v1.106.0-rc.1, accept the field but silently drop it, so every plan shows a diff.
      */
     teamMemberModelMaxBudget?: pulumi.Input<string | undefined>;
     /**
